@@ -1,0 +1,5 @@
+const fs = require('fs')
+process.chdir(__dirname)
+const read = f=>fs.readFileSync(f,'utf8')
+const html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>').replace('<script defer src="site.js"></script>', '').replace('</body>',()=>'<script>'+read('site.js')+'</script></body>').replace(/assets\/[\w-]+\.svg/g,p=>'data:image/svg+xml;base64,'+fs.readFileSync(p).toString('base64'))
+fs.writeFileSync('The-Missing-Network.html',html)

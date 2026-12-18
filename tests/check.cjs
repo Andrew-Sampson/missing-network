@@ -1,0 +1,154 @@
+// Run both production builds, then generate a self-contained browser test page.
+const { execFileSync } = require('node:child_process');
+const { readFileSync, writeFileSync } = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const site = path.join(root, 'site');
+const assert = require('node:assert/strict');
+const demo = 'https://themissing.network/#demo';
+const story = 'https://thepenguinproblem.org/';
+const previews = [];
+for (const [project, url] of [['site', new URL(demo).origin + '/'], ['penguins', story]]) {
+  execFileSync(process.execPath, [path.join(root, 'build.cjs'), project]);
+  const dir = path.join(root, 'dist', project);
+  const html = readFileSync(path.join(dir, 'index.html'), 'utf8');
+  const tags = Object.fromEntries([...html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)"/g)]
+    .map(match => match.slice(1)));
+  assert.equal(tags['og:url'], url);
+  assert(html.includes('<link rel="canonical" href="' + url + '">'));
+  assert.equal(tags['twitter:card'], 'summary_large_image');
+  for (const key of ['title', 'description', 'image', 'image:alt']) {
+    assert(tags['og:' + key]);
+    assert.equal(tags['og:' + key], tags['twitter:' + key]);
+  }
+  const image = new URL(tags['og:image']);
+  assert.equal(tags['og:type'], 'website');
+  assert.equal(tags['og:image:type'], 'image/png');
+  assert.equal(tags['og:site_name'], project === 'site' ? 'The Missing Network' : 'The Penguin Problem');
+  previews.push(tags);
+  assert.equal(image.origin + '/', url);
+  const png = readFileSync(path.join(dir, image.pathname));
+  assert.equal(png.toString('ascii', 1, 4), 'PNG');
+  assert.equal(png.readUInt32BE(16), +tags['og:image:width']);
+  assert.equal(png.readUInt32BE(20), +tags['og:image:height']);
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 627);
+  console.log('Verified sharing metadata for ' + url);
+}
+for (const key of ['og:title', 'og:description', 'og:image']) {
+  assert.notEqual(previews[0][key], previews[1][key]);
+}
+execFileSync(process.execPath, [path.join(site, 'standalone.cjs')]);
+const source = readFileSync(path.join(site, 'The-Missing-Network.html'), 'utf8');
+const penguins = path.join(root, 'dist/penguins');
+const read = file => readFileSync(path.join(penguins, file), 'utf8');
+const storySource = read('index.html')
+  .replace('<link rel="stylesheet" href="story.css">', () => '<style>' + read('story.css') + '</style>')
+  .replace('<script src="story.js" defer></script>', '')
+  .replace('</body>', () => '<script>' + read('story.js') + '</script></body>')
+  .replace(/assets\/[\w-]+\.svg/g, file => 'data:image/svg+xml;base64,' + readFileSync(path.join(penguins, file)).toString('base64'));
+
+async function check(source, storySource, story, demo) {
+  const output = document.querySelector('pre');
+  const frame = document.querySelector('iframe');
+  for (const width of [320, 360, 390, 480, 481, 768, 800, 801, 1024, 1051, 1440]) {
+    frame.width = width;
+    frame.height = width < 400 ? 690 : 900;
+    const loaded = new Promise(resolve => frame.onload = resolve);
+    frame.srcdoc = source;
+    await loaded;
+    let d = frame.contentDocument;
+    const get = selector => d.querySelector(selector);
+    const expect = (ok, step) => { if (!ok) throw Error(step); };
+    const fits = () => {
+      expect(d.documentElement.scrollWidth <= width, 'horizontal overflow');
+      for (const el of d.querySelectorAll('a,button,summary,input,dialog[open]')) {
+        if (!el.getClientRects().length) continue;
+        const box = el.getBoundingClientRect();
+        expect(box.left >= -1 && box.right <= width + 1, 'clipped control ' + el.textContent.trim().slice(0,30));
+      }
+    };
+    const click = selector => { get(selector).click(); fits(); };
+    const panel = text => expect(get('#panel').textContent.includes(text), text);
+    try {
+      fits();
+      expect([...d.images].every(img => img.naturalWidth), 'illustrations');
+      expect([...d.links].every(a => !a.hash || d.getElementById(a.hash.slice(1))), 'anchors');
+      expect(get('.intro .actions a:first-child').getAttribute('href') === '#demo', 'primary action');
+      expect(get('.intro .play').href === story, 'story link');
+      expect(get('.byline a').getAttribute('aria-label').includes('LinkedIn'), 'profile label');
+      expect(get('.byline a').href === 'https://www.linkedin.com/in/andrew-r-sampson/', 'profile destination');
+      expect(get('.byline a').href === get('footer a[href*="linkedin.com"]').href, 'footer profile');
+      expect(get('footer a[href="https://github.com/Andrew-Sampson/missing-network"]'), 'repository');
+      expect(get('#story a[href="https://ourcircle.org"]'), 'origin story');
+      if (width <= 800) {
+        get('.menu').focus();
+        click('.menu');
+        expect(get('nav').offsetHeight, 'menu');
+        get('.mobile-pilot').focus();
+        click('.mobile-pilot');
+      } else click('.navy');
+      expect(get('#pilot').open, 'pilot');
+      click('.close-plan');
+      expect(!get('#pilot').open, 'close pilot');
+      if (width <= 800) expect(d.activeElement === get('.menu'), 'menu focus');
+      get('.explain').focus();
+      click('.explain');
+      expect(get('#penguins').open, 'penguins');
+      click('#penguins .close');
+      expect(!get('#penguins').open, 'close penguins');
+      expect(d.activeElement === get('.explain'), 'explanation focus');
+      click('[name=time]');
+      click('#next');
+      panel('Saturday won’t work');
+      click('#next');
+      click('[name=time]');
+      click('[name=quiet]');
+      click('#next');
+      panel('quiet side room');
+      click('#back');
+      panel('passed');
+      click('#next');
+      click('#next');
+      click('#next');
+      panel('Quiet side room');
+      expect(!get('.painting').hidden, 'art');
+      click('#next');
+      click('[name=kids]');
+      click('[name=quiet]');
+      click('#next');
+      panel('Come on your own');
+      click('#next');
+      panel('Children’s wing');
+      const ready = new Promise(resolve => frame.onload = resolve);
+      frame.srcdoc = storySource;
+      await ready;
+      d = frame.contentDocument;
+      fits();
+      expect([...d.images].every(img => img.naturalWidth), 'story illustrations');
+      expect(get('footer .demo-link').href === demo, 'always available demo');
+      const birds = [...d.querySelectorAll('[data-name]')];
+      for (const bird of birds) {
+        bird.focus();
+        click('[data-name="' + bird.dataset.name + '"]');
+        expect(bird.getAttribute('aria-pressed') === 'true', 'choice');
+      }
+      const labels = birds.map(bird => bird.querySelector('span').getBoundingClientRect());
+      expect(labels.every((box, i) => box.left >= 0 && box.right <= width && (!i || box.left >= labels[i-1].right)), 'penguin labels');
+      expect(!get('#next').hidden, 'signal');
+      click('#next');
+      click('#next');
+      expect(d.activeElement === get('#visit') && get('#visit').href === demo, 'demo focus and link');
+      click('#reset');
+      expect(d.activeElement === get('h1') && get('#visit').hidden, 'restart focus');
+      output.textContent += width + ' px passed\n';
+    } catch (error) {
+      output.textContent += width + ' px FAILED ' + error.message + '\n';
+    }
+  }
+  frame.remove();
+  output.textContent += 'Finished';
+}
+writeFileSync(path.join(__dirname, 'check.html'),
+  '<!doctype html><meta charset="utf-8"><title>Walkthrough checks</title><pre></pre><iframe></iframe><script>(' +
+  check.toString() + ')(...' + JSON.stringify([source, storySource, story, demo]).replaceAll('<', '\\u003c') + ')</script>');

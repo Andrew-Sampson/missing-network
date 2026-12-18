@@ -1,0 +1,16 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const project = process.argv[2];
+if (!['site', 'penguins'].includes(project)) throw Error('Specify site or penguins');
+process.chdir(__dirname);
+const out = path.join('dist', project);
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+const primary = project === 'site';
+const card = primary ? 'network-social.png' : 'penguins-social.png';
+fs.copyFileSync(card, path.join(out, 'assets', card));
+const files = primary ? ['index.html','site.js','style.css'] : ['index.html','story.js','story.css'];
+for (const file of files) fs.copyFileSync(path.join(project,file),path.join(out,file));
+const images = ['poppy','kit','pip'];
+if (primary) images.push('library','the-crossing','art-morning','mark');
+for (const image of images) fs.copyFileSync('site/assets/'+image+'.svg',path.join(out,'assets',image+'.svg'));

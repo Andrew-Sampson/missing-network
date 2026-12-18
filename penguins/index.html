@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#182251">
+<title>The Penguin Problem | Who jumps first?</title>
+<link rel="canonical" href="https://thepenguinproblem.org/">
+<meta name="description" content="Three penguins, two ice floes and one very quiet standoff. Find out what each penguin is waiting for.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Penguin Problem">
+<meta property="og:url" content="https://thepenguinproblem.org/">
+<meta property="og:title" content="The Penguin Problem | An interactive story about going first">
+<meta property="og:description" content="Three penguins want to swim. Each is waiting for someone else to jump. Hear their thoughts and help them take the plunge.">
+<meta property="og:image" content="https://thepenguinproblem.org/assets/penguins-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Three penguins face each other on two ice floes under a full moon. Who jumps first?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Penguin Problem | An interactive story about going first">
+<meta name="twitter:description" content="Three penguins want to swim. Each is waiting for someone else to jump. Hear their thoughts and help them take the plunge.">
+<meta name="twitter:image" content="https://thepenguinproblem.org/assets/penguins-social.png">
+<meta name="twitter:image:alt" content="Three penguins face each other on two ice floes under a full moon. Who jumps first?">
+<link rel="icon" href="assets/kit.svg" type="image/svg+xml">
+<link rel="stylesheet" href="story.css">
+<script src="story.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="./" class="title"><img src="assets/kit.svg" alt="">The Penguin Problem</a>
+  <button id="reset" hidden><span aria-hidden="true">↶</span> Start over</button>
+</header>
+<main>
+  <div class="story" aria-live="polite" aria-atomic="true">
+    <h1 tabindex="-1">Who jumps first?</h1>
+    <p id="line">Three penguins want to swim. Nobody moves.<br>Choose a penguin to hear what’s on their mind.</p>
+  </div>
+  <div class="scene">
+    <svg viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="#73dada"/><stop offset=".55" stop-color="#246b99"/><stop offset="1" stop-color="#112450"/>
+        </linearGradient>
+        <linearGradient id="ice" x2=".1" y2="1">
+          <stop stop-color="#95edf3"/><stop offset="1" stop-color="#518abe"/>
+        </linearGradient>
+      </defs>
+      <path fill="#7788c0" d="M0 24 105 68 246 21 337 62 470 45 622 103 768 124 904 99 1082 25 1220 71 1334 14 1440 0V180H0Z"/>
+      <path fill="#b5c9e8" d="M0 24 105 68 246 21 180 76 330 106 470 45 441 85 551 123 0 156ZM904 99 1082 25 1006 84 1140 130 1334 14 1277 77 1440 99V155H875Z"/>
+      <path fill="#50649e" d="M0 52 220 107 374 85 614 139H840L981 97 1165 119 1440 60V180H0Z"/>
+      <path fill="url(#water)" d="M0 138H1440V430H0Z"/>
+      <g fill="#ffe7ae" opacity=".78">
+        <path d="M621 140h197l-78 4 66 4-167 3 43-6ZM661 158l117-3-24 4 54 3-184 2ZM636 174l186-5-57 6 84 3-245 3ZM618 197l204-6-64 7 106 4-286 1ZM646 222l166-3-68 8Z"/>
+      </g>
+      <g stroke="#95e5f7" stroke-linecap="round" stroke-width="3" opacity=".65">
+        <path d="M25 158h92m50 11h109m233 6h58m-32 14h61m250-32h57m340 9h102M84 338h126m-15 17h51m108-26h74m130-36h88m-51 12h140m62 18h96m-212 23h65m242-8h100m71-23h186M528 249h64m233 12h63"/>
+      </g>
+      <g id="floes">
+        <path fill="#123969" opacity=".6" d="M0 230 550 240 570 293 476 330 0 351ZM1440 218 883 244 853 302 1033 337 1440 346Z"/>
+        <path fill="url(#ice)" d="M0 220 563 205 540 280 461 312 194 315 0 293ZM1440 200 872 210 887 281 1023 314 1350 310 1440 293Z"/>
+        <path fill="#5593c6" d="M457 249 563 205 540 280 461 312ZM872 210 1010 250 1023 314 887 281ZM1180 240 1280 237 1220 312Z"/>
+        <path fill="#c5f5ff" d="M189 234 247 240 205 313ZM950 230 991 245 994 302Z"/>
+        <path fill="#f0feff" d="M0 178 320 166 501 177 563 205 457 249 169 241 0 220ZM1440 173 1048 165 924 179 872 210 1010 250 1317 242 1440 217Z"/>
+      </g>
+    </svg>
+    <div class="moon"></div>
+    <div class="birds" role="group" aria-label="Hear each penguin’s thoughts">
+      <button data-name="Poppy"><img src="assets/poppy.svg" alt=""><span>Poppy</span></button>
+      <button data-name="Kit"><img src="assets/kit.svg" alt=""><span>Kit</span></button>
+      <button data-name="Pip"><img src="assets/pip.svg" alt=""><span>Pip</span></button>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="action" id="next" hidden>Give them a signal</button>
+    <a class="action" id="visit" href="https://themissing.network/#demo" hidden>Try a Saturday at the library <span aria-hidden="true">→</span></a>
+    <p id="hint">Hear all three to find a way in.</p>
+  </div>
+  <noscript>Each penguin would jump if a friend joined in. A shared invitation can help people take the first step, too.</noscript>
+</main>
+<footer><span>A story from <a href="https://themissing.network/">The Missing Network</a></span>
+<a class="demo-link" href="https://themissing.network/#demo">Try the demo <span aria-hidden="true">→</span></a></footer>
+</body>
+</html>
