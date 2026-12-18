@@ -12,14 +12,15 @@ header,footer{padding:20px 5vw;display:flex;justify-content:space-between;align-
 .title img{width:38px}
 #reset{min-height:44px}
 #reset span{font-size:1.4em;vertical-align:middle}
-main{flex:1;display:flex;flex-direction:column}
-.story{padding:clamp(14px,4svh,70px) 18px 0;min-height:clamp(204px,28svh,320px)}
+main{--scene-height:clamp(285px,44svh,620px);--moon-size:min(19vw,24svh);--moon-base:.39;flex:1;display:flex;flex-direction:column}
+/* Reserve the part of the moon above the scene, plus clear sky below the last line. */
+.story{padding:clamp(14px,4svh,70px) 18px max(16px,calc(28px + var(--moon-size) - var(--scene-height) * var(--moon-base)));min-height:clamp(204px,28svh,320px)}
 h1{margin:0;font:700 clamp(48px,min(7.2vw,10svh),122px)/1.04 Georgia,serif;letter-spacing:-.05em;text-wrap:balance}
 h1:focus{outline:none}
 #line{font-size:clamp(18px,1.6vw,25px);max-width:34em;margin:18px auto 0;text-wrap:balance}
-.scene{position:relative;height:clamp(285px,44svh,620px);margin-top:auto;background:linear-gradient(transparent 26%,#fcb8b3 32%,#112450 33%)}
+.scene{position:relative;height:var(--scene-height);margin-top:auto;background:linear-gradient(transparent 26%,#fcb8b3 32%,#112450 33%)}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
-.moon{position:absolute;bottom:61%;left:50%;translate:-50%;width:min(19vw,24svh);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff8cd,#ffd282);box-shadow:0 0 0 1.7vw #fff7b215,0 0 0 3.8vw #fff7b20c,0 0 6vw #ffd18660;z-index:-1}
+.moon{position:absolute;bottom:calc(100% - var(--moon-base) * 100%);left:50%;translate:-50%;width:var(--moon-size);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff8cd,#ffd282);box-shadow:0 0 0 1.7vw #fff7b215,0 0 0 3.8vw #fff7b20c,0 0 6vw #ffd18660;z-index:-1}
 .birds button{--x:27%;--end:41%;--size:min(15vw,22svh);position:absolute;left:var(--x);bottom:51%;translate:-50%;width:var(--size);border-radius:35%}
 .birds button+button{--x:70%;--end:50%;--size:min(10vw,16svh)}
 .birds button:last-child{--x:83%;--end:59%;--size:min(11vw,18svh)}
@@ -48,13 +49,12 @@ header{padding:12px 4vw;font-size:14px;min-height:70px}
 .story{padding-top:3svh;min-height:225px}
 h1{font-size:clamp(40px,11vw,64px)}
 #line{font-size:17px;max-width:24em;text-wrap:pretty}
-.scene{height:clamp(260px,38svh,420px)}
+main{--scene-height:clamp(260px,38svh,420px);--moon-size:26vw}
 .birds button{--x:21%;--size:28vw;--end:33%}
 .birds button+button{--x:68%;--size:18vw}
 .birds button:last-child{--x:89%;--size:20vw;--end:67%}
 .birds span{font-size:13px;min-width:54px;padding:8px 7px;white-space:nowrap}
 .swimming button:disabled{width:16vw}
-.moon{width:26vw}
 .action{font-size:16px;padding:13px 18px}#hint{font-size:14px}footer{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

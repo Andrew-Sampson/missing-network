@@ -51,9 +51,9 @@ const storySource = read('index.html')
 async function check(source, storySource, story, demo) {
   const output = document.querySelector('pre');
   const frame = document.querySelector('iframe');
-  for (const width of [320, 360, 390, 480, 481, 768, 800, 801, 1024, 1051, 1440]) {
+  for (const width of [320, 360, 390, 480, 481, 700, 701, 768, 800, 801, 1024, 1051, 1440, 1655, 1920]) {
     frame.width = width;
-    frame.height = width < 400 ? 690 : 900;
+    frame.height = width < 400 ? 690 : width === 700 ? 390 : width === 1655 ? 1009 : 900;
     const loaded = new Promise(resolve => frame.onload = resolve);
     frame.srcdoc = source;
     await loaded;
@@ -62,6 +62,10 @@ async function check(source, storySource, story, demo) {
     const expect = (ok, step) => { if (!ok) throw Error(step); };
     const fits = () => {
       expect(d.documentElement.scrollWidth <= width, 'horizontal overflow');
+      if (get('.moon')) {
+        const gap = get('.moon').getBoundingClientRect().top - get('#line').getBoundingClientRect().bottom;
+        expect(gap >= 24, 'moon too close to story text (' + gap + ' px)');
+      }
       for (const el of d.querySelectorAll('a,button,summary,input,dialog[open]')) {
         if (!el.getClientRects().length) continue;
         const box = el.getBoundingClientRect();
