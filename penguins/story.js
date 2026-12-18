@@ -2,7 +2,7 @@ const find = selector => document.querySelector(selector);
 const thoughts = {
   Poppy: '“I packed my scarf at sunrise. What if I jump and nobody follows?”',
   Kit: '“I’d swim all day with Poppy. I think she just came to look at the moon.”',
-  Pip: '“I’ve been counting to three for ten minutes. I keep getting stuck on two.”'
+  Pip: '“One, two… Give me a nod if you’ll jump with me on three.”'
 };
 const heard = new Set();
 const birds = [...document.querySelectorAll('[data-name]')];
@@ -32,7 +32,7 @@ next.onclick = () => {
     document.body.classList.add('swimming');
     for (const bird of birds) bird.disabled = true;
     title.textContent = 'One, two, three!';
-    line.textContent = 'Poppy waves. Kit nods. Pip finally gets to three. All three hit the water at once.';
+    line.textContent = 'Poppy waves. Kit nods. Pip calls out “Three!” They all jump together.';
     next.textContent = 'What about people?';
     hint.textContent = 'Nobody had to go first.';
   } else {

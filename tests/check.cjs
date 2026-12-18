@@ -56,9 +56,16 @@ const storySource = read('index.html')
 async function check(source, storySource, story, demo) {
   const output = document.querySelector('pre');
   const frame = document.querySelector('iframe');
-  for (const width of [320, 360, 390, 480, 481, 700, 701, 768, 800, 801, 1024, 1051, 1440, 1655, 1920]) {
+  const viewports = [
+    [320,568], [360,690], [375,667], [390,844], [480,900], [481,900],
+    [568,320], [700,390], [701,900], [768,1024], [800,900], [801,900], [844,390],
+    [1024,640], [1051,900], [1280,720], [1366,768], [1440,900], [1655,1009], [1920,1080]
+  ];
+  for (const [width, height] of viewports) {
     frame.width = width;
-    frame.height = width < 400 ? 690 : width === 700 ? 390 : width === 1655 ? 1009 : 900;
+    frame.height = height;
+    const size = width + ' × ' + height;
+    let sceneTop, controlsTop;
     const loaded = new Promise(resolve => frame.onload = resolve);
     frame.srcdoc = source;
     await loaded;
@@ -68,6 +75,13 @@ async function check(source, storySource, story, demo) {
     const fits = () => {
       expect(d.documentElement.scrollWidth <= width, 'horizontal overflow');
       if (get('.moon')) {
+        const scene = get('.scene').getBoundingClientRect().top;
+        const controls = get('.controls').getBoundingClientRect().top;
+        sceneTop ??= scene;
+        controlsTop ??= controls;
+        expect(d.documentElement.scrollHeight <= height, 'story scrolls vertically');
+        expect(Math.abs(scene - sceneTop) < 1, 'scene moved after changing dialogue');
+        expect(Math.abs(controls - controlsTop) < 1, 'controls moved after changing dialogue');
         const gap = get('.moon').getBoundingClientRect().top - get('#line').getBoundingClientRect().bottom;
         expect(gap >= 24, 'moon too close to story text (' + gap + ' px)');
       }
@@ -150,9 +164,9 @@ async function check(source, storySource, story, demo) {
       expect(d.activeElement === get('#visit') && get('#visit').href === demo, 'demo focus and link');
       click('#reset');
       expect(d.activeElement === get('h1') && get('#visit').hidden, 'restart focus');
-      output.textContent += width + ' px passed\n';
+      output.textContent += size + ' passed\n';
     } catch (error) {
-      output.textContent += width + ' px FAILED ' + error.message + '\n';
+      output.textContent += size + ' FAILED ' + error.message + '\n';
     }
   }
   frame.remove();
