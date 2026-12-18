@@ -12,6 +12,11 @@ for (const [project, url] of [['site', new URL(demo).origin + '/'], ['penguins',
   execFileSync(process.execPath, [path.join(root, 'build.cjs'), project]);
   const dir = path.join(root, 'dist', project);
   const html = readFileSync(path.join(dir, 'index.html'), 'utf8');
+  for (const file of project === 'site' ? ['style.css', 'site.js'] : ['story.css', 'story.js']) {
+    const bytes = readFileSync(path.join(dir, file));
+    const version = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    assert(html.includes('"' + file + '?v=' + version + '"'), 'Missing asset version for ' + file);
+  }
   const tags = Object.fromEntries([...html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)"/g)]
     .map(match => match.slice(1)));
   assert.equal(tags['og:url'], url);
@@ -43,8 +48,8 @@ const source = readFileSync(path.join(site, 'The-Missing-Network.html'), 'utf8')
 const penguins = path.join(root, 'dist/penguins');
 const read = file => readFileSync(path.join(penguins, file), 'utf8');
 const storySource = read('index.html')
-  .replace('<link rel="stylesheet" href="story.css">', () => '<style>' + read('story.css') + '</style>')
-  .replace('<script src="story.js" defer></script>', '')
+  .replace(/<link rel="stylesheet" href="story\.css\?v=[a-f0-9]+">/, () => '<style>' + read('story.css') + '</style>')
+  .replace(/<script src="story\.js\?v=[a-f0-9]+" defer><\/script>/, '')
   .replace('</body>', () => '<script>' + read('story.js') + '</script></body>')
   .replace(/assets\/[\w-]+\.svg/g, file => 'data:image/svg+xml;base64,' + readFileSync(path.join(penguins, file)).toString('base64'));
 
