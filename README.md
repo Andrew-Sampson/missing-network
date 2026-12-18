@@ -31,6 +31,14 @@ No single group had the whole picture. Together they could create a plan that no
 Imagine one caregiver using Our Circle, another replying to a nonprofit by email and a third using a neighborhood app. The library could offer a room through its own calendar. **The missing piece is a common way to ask, offer, confirm and change a plan.**
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 440
+    rankSpacing: 26
+    nodeSpacing: 24
+    padding: 12
+---
 flowchart TD
     A["Our Circle"] --> P
     B["Public libraries"] --> P
