@@ -4,14 +4,14 @@ Open `index.html` locally to use the demo. For deployment, run `node build.cjs s
 
 ## Source files
 
-- `index.html` contains the home page, family story, proposed pilot and initial form.
+- `index.html` contains the home page, network diagram, family story, proposed pilot and initial form.
 - `style.css` defines the layout and reduced-motion rules.
-- `site.js` handles the fictional invitation, menu and dialogs.
-- `assets/` contains the seven SVG illustrations shared across the builds.
+- `site.js` handles the fictional invitation, network interactions, menu and dialogs.
+- `assets/` contains SVGs for the two sites. The five `network-*.svg` files belong to the main site.
 
 ## Illustrations
 
-Poppy wears the red scarf, Kit the yellow hat and Pip the teal hat. From this directory, run `node illustrations.cjs` to regenerate all seven SVGs. This overwrites manual edits to those files.
+Poppy wears the red scarf, Kit the yellow hat and Pip the teal hat. From this directory, run `node illustrations.cjs` to regenerate the SVGs, including the islands and lighthouse drawn in `network-art.cjs`. This overwrites manual edits to those files.
 
 ## Offline copy
 

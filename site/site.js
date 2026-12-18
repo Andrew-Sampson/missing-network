@@ -86,3 +86,61 @@ next.onclick = () => {
     '<p><strong>Saturday, 10 to 11 a.m.<br>Riverbend Library · '+(quiet.checked?'Quiet side room':'Children’s wing')+'</strong></p><p>Join us for coffee and watercolors. You can paint or just chat. All supplies are provided. Kids are welcome with their caregivers.</p><p>Your own group delivers the invitation. The library never receives a list of members.</p>',
     'Try again','Your invitation stays private.',true);
 };
+
+// The lighthouse and islands share one live description.
+const networkMap = $('.network-map');
+const mapButtons = networkMap.querySelectorAll('[data-part]');
+const detail = $('#network-detail');
+const promptText = detail.textContent;
+const descriptions = {
+  people: [
+    "Everyone brings something to the network. An interest, an idea, a little free time or simply a desire to meet someone new. People decide what they're comfortable sharing and which invitations they'd like to accept."
+  ],
+  organizations: [
+    'Nonprofits, schools, faith communities and local groups could discover opportunities to bring people together beyond their existing membership, while preserving the trust and privacy of the communities they serve.'
+  ],
+  places: [
+    'A quiet room. An unused basketball court. A restaurant with an empty patio. A community garden looking for volunteers. Spaces and resources that might otherwise go unused could become the setting for new connections.'
+  ],
+  apps: [
+    'Existing apps, social networks and digital communities could participate through a common, open protocol. Developers could build entirely new experiences, and people could continue using the platforms they already know and trust.'
+  ],
+  protocol: [
+    'Imagine three people using three different apps, each interested in something they could enjoy together. Somewhere nearby, a space is available.',
+    'The Missing Network could help these independent systems discover that possibility, coordinate the details and privately invite everyone involved.',
+    'Each community keeps its own member list. Each person decides whether to participate.'
+  ]
+};
+function selectPart(selected) {
+  for (const button of mapButtons) button.setAttribute('aria-pressed', String(button === selected));
+  if (!selected) {
+    detail.textContent = promptText;
+    return;
+  }
+  const paragraphs = descriptions[selected.dataset.part].map(text => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    return paragraph;
+  });
+  detail.replaceChildren(...paragraphs);
+  // Keep the active control visible if possible, even with the longer explanation.
+  const bounds = detail.getBoundingClientRect();
+  const available = selected.getBoundingClientRect().bottom - 44;
+  const scroll = Math.min(bounds.bottom + 16 - window.innerHeight, available);
+  if (scroll > 0) window.scrollBy({top:scroll});
+}
+for (const button of mapButtons) {
+  button.onclick = () => selectPart(button.getAttribute('aria-pressed') === 'true' ? null : button);
+  button.onkeydown = event => {
+    if (event.key === 'Escape') selectPart(null);
+  };
+}
+if ('IntersectionObserver' in window) {
+  const entrance = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      networkMap.classList.add('in-view');
+      entrance.disconnect();
+    }
+  }, {threshold:0.12});
+  entrance.observe(networkMap);
+}

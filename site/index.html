@@ -31,7 +31,7 @@
 <header>
 <a class="brand" href="#idea"><img src="assets/mark.svg" alt="">The Missing Network</a>
 <button class="menu" aria-label="Navigation menu" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
-<nav id="links" aria-label="Main"><a href="#why">The problem</a><a href="#demo">How it works</a><a href="#story">Our story</a><button class="mobile-pilot" data-open="pilot">Explore the pilot ↗</button></nav>
+<nav id="links" aria-label="Main"><a href="#why">The problem</a><a href="#demo">How it works</a><a href="#network">The network</a><a href="#story">Our story</a><button class="mobile-pilot" data-open="pilot">Explore the pilot ↗</button></nav>
 <button class="pill navy" data-open="pilot">Explore the pilot <span aria-hidden="true">↗</span></button>
 </header>
 <div class="intro" id="main">
@@ -80,6 +80,65 @@
 <details><summary>What would the groups share?</summary><p>In the proposed pilot, each group would keep its own member list. With permission, a group could tell the host that a Saturday meetup needs a quiet room, without attaching a name. Even a small detail can identify someone in a small group. Paid caregiver advisors would decide what can be shared and could pause the pilot.</p></details>
 <details><summary>Where would AI come in?</summary><p>An optional AI assistant could turn a conversation into preferences you can check and suggest activities nobody asked for by name. A plain form would work, too. The host would confirm the room, and you’d decide whether to accept. This demo uses simple rules and runs entirely on your device.</p></details>
 <details><summary>Who would the gatherings be for?</summary><p>We’re starting with caregivers raising children with special needs. The adults are the ones meeting each other. Kids are welcome, stay with their caregivers and don’t need to be identified. There are no child profiles.</p></details>
+</div>
+</section>
+<section class="network wrap" id="network" aria-labelledby="network-title">
+<div class="little"><b></b>The bigger picture<b></b></div>
+<h2 id="network-title">What if our communities could talk to each other?</h2>
+<div class="lead">
+<p>Imagine discovering an opportunity to meet people that nobody had thought to organize. A neighborhood dinner. A weekend hiking group. A few strangers getting together to make music.</p>
+<p>The people, places and resources to make these moments possible may already exist. They're just scattered across communities and platforms that have no way of working together.</p>
+<p><strong>What if we could change that?</strong></p>
+</div>
+
+<figure class="network-map" aria-label="How communities could work together">
+<div class="islands">
+<svg class="routes wide-route" viewBox="0 0 1100 430" aria-hidden="true">
+  <defs>
+    <path id="route-people" pathLength="100" d="M255 106C347 94 362 228 454 221"/>
+    <path id="route-organizations" pathLength="100" d="M845 106C753 94 738 228 646 221"/>
+    <path id="route-places" pathLength="100" d="M247 350C328 351 342 274 422 273"/>
+    <path id="route-apps" pathLength="100" d="M853 350C772 351 758 274 678 273"/>
+  </defs>
+  <g class="tracks"><use href="#route-people"/><use href="#route-organizations"/><use href="#route-places"/><use href="#route-apps"/></g>
+  <g class="signals"><use href="#route-people"/><use href="#route-organizations"/><use href="#route-places"/><use href="#route-apps"/></g>
+</svg>
+<svg class="routes narrow-route" viewBox="0 0 360 530" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <path id="mobile-people" pathLength="100" d="M66 135C34 195 76 236 119 244"/>
+    <path id="mobile-organizations" pathLength="100" d="M294 135C326 195 284 236 241 244"/>
+    <path id="mobile-places" pathLength="100" d="M71 384C-4 332 -2 258 105 257"/>
+    <path id="mobile-apps" pathLength="100" d="M289 384C364 332 362 258 255 257"/>
+  </defs>
+  <g class="tracks"><use href="#mobile-people"/><use href="#mobile-organizations"/><use href="#mobile-places"/><use href="#mobile-apps"/></g>
+  <g class="signals"><use href="#mobile-people"/><use href="#mobile-organizations"/><use href="#mobile-places"/><use href="#mobile-apps"/></g>
+</svg>
+<button class="island" data-part="people" aria-controls="network-detail" aria-pressed="false">
+  <img src="assets/network-people.svg" alt=""><span>People &amp; communities</span>
+</button>
+<button class="island" data-part="organizations" aria-controls="network-detail" aria-pressed="false">
+  <img src="assets/network-organizations.svg" alt=""><span>Organizations</span>
+</button>
+<button class="island" data-part="places" aria-controls="network-detail" aria-pressed="false">
+  <img src="assets/network-places.svg" alt=""><span>Places &amp; spaces</span>
+</button>
+<button class="island" data-part="apps" aria-controls="network-detail" aria-pressed="false">
+  <img src="assets/network-apps.svg" alt=""><span>Apps &amp; platforms</span>
+</button>
+<button class="beacon" data-part="protocol" aria-controls="network-detail" aria-pressed="false">
+  <img src="assets/network-light.svg" alt="Lighthouse">
+  <strong>The Missing Network</strong>
+  <span>An open protocol for real-world connection</span>
+</button>
+</div>
+<figcaption id="network-detail" aria-live="polite" aria-atomic="true">Select the lighthouse or an island to explore its role.</figcaption>
+</figure>
+<div class="network-close">
+<h3>A network anyone could help build.</h3>
+<p>Our vision is an open standard for bringing people together in the real world. One that any developer could build on, any organization could participate in and any community could run independently.</p>
+<p>We’re starting with caregivers and a local library. Where it goes from there should be up to the communities that use it.</p>
+<a href="https://github.com/Andrew-Sampson/missing-network">Explore the project on GitHub <span aria-hidden="true">↗</span></a>
+<p class="network-status">The Missing Network is currently in development. The illustration represents a proposed architecture. No live integrations exist yet.</p>
 </div>
 </section>
 <section id="story" class="story wrap">

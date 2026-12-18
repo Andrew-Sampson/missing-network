@@ -150,3 +150,92 @@ dialog{padding:29px 23px}.mini{margin:-29px -23px 26px}dialog h2{font-size:33px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 .sky:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:white;pointer-events:none}
+
+/* The proposed network. The map scales against the same 1100px column as the demo. */
+.network{text-align:center;padding:clamp(58px,7vw,98px) 0;border-bottom:1px solid #d5e9e9}
+.network h2{max-width:17em;margin:auto}
+.network .lead{max-width:760px;text-wrap:balance}
+.network .lead p,.network-close p{text-wrap:balance}
+.network .lead p+p,.network-close p+p{margin-top:12px}
+.network .lead strong{font-weight:600;color:var(--green)}
+.network-map{margin:clamp(34px,4vw,54px) auto 0;container-type:inline-size}
+.islands{position:relative;aspect-ratio:1100/430}
+.routes{position:absolute;inset:0;width:100%;pointer-events:none}
+.narrow-route{display:none}
+.tracks,.signals{fill:none;stroke-linecap:round}
+.tracks{stroke:#6bbab7;stroke-width:2.5;stroke-dasharray:1 3.6}
+.signals{stroke:var(--green);stroke-width:8;stroke-dasharray:.1 99.9}
+.signals use:nth-child(2n){stroke:#ed7859}
+.island,.beacon{display:flex;flex-direction:column;align-items:center;position:absolute;translate:-50%;line-height:1.24}
+.island{width:28%;top:0;left:15%;font-size:clamp(14px,1.8cqw,20px);font-weight:700;letter-spacing:-.025em;border-radius:14px}
+.island[data-part=organizations]{left:85%}
+.island[data-part=places]{top:56%;left:14%}
+.island[data-part=apps]{top:56%;left:86%}
+.island img{width:57%;margin-bottom:9px}
+.island span:after,.beacon strong:after{content:"+" / "";display:inline-grid;place-items:center;color:#006c65;background:#dff4f1;font:bold .95em/1 var(--font);width:1.15em;height:1.15em;margin-left:.4em;border-radius:50%;vertical-align:.02em}
+.network-map button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--green);text-decoration:none}
+.network-map button:is(:hover,:focus-visible,[aria-pressed=true]) :is(span,strong):after{background:var(--green);color:white}
+.island[aria-pressed=true] span:after,.beacon[aria-pressed=true] strong:after{content:"−" / ""}
+.beacon{left:50%;top:11%;width:44%;border-radius:14px}
+.beacon strong:after{font-size:.6em;vertical-align:.18em;letter-spacing:0}
+.beacon img{width:100%;margin-bottom:6px}
+.beacon strong{font-weight:700;font-size:clamp(22px,3.12cqw,35px);letter-spacing:-.04em}
+.beacon span{text-wrap:balance;color:var(--green);font-size:clamp(14px,1.55cqw,18px);letter-spacing:-.015em;font-weight:600;margin-top:4px}
+.network-map figcaption{display:grid;align-content:center;gap:10px;min-height:3.2em;margin:10px auto 0;max-width:680px;color:#496575;font-size:16px;text-wrap:balance}
+.network-map figcaption:has(p){min-height:4.8em;font-size:17px}
+.network-map figcaption p{text-wrap:balance}
+.network-map figcaption p+p:last-child{color:var(--green);font-weight:600}
+.network-close{margin:clamp(32px,3.5vw,50px) auto 0;max-width:720px}
+.network-close h3{margin-bottom:16px}
+.network-close a{display:inline-flex;align-items:center;gap:.4em;color:var(--green);font-size:16px;font-weight:600;min-height:44px;margin-top:8px}
+.network-close .network-status{max-width:550px;margin:11px auto 0;font-size:14px;line-height:1.55;color:#526b7a}
+@media(min-width:801px) and (max-width:1120px){nav{gap:2.1vw}}
+@media(max-width:1020px){
+  .network{width:92%}
+  .network .lead,.network-close{width:93%}
+}
+/* Keep the wide map on short landscape screens so the caption remains in view. */
+@media(min-width:568px) and (max-width:740px) and (max-height:500px){
+  .network-map{margin-top:32px}
+  .island{font-size:13px}
+  .island img{margin-bottom:4px}
+  .island span{text-wrap:balance}
+  .beacon strong{font-size:20px}
+  .beacon span{font-size:12px}
+  .network-map figcaption,.network-map figcaption:has(p){font-size:15px}
+}
+@media(max-width:567px), (max-width:740px) and (min-height:501px){
+  .network-map{max-width:470px}
+  .network .lead{font-size:17px}
+  .network .lead p,.network-close p{text-wrap:pretty}
+  .network h2{font-size:clamp(30px,7.7vw,38px)}
+  .wide-route{display:none}
+  .narrow-route{display:block;height:100%}
+  .islands{aspect-ratio:auto;height:calc(108cqw + 144px)}
+  .island,.island[data-part=places]{width:49%;left:24.5%;font-size:clamp(14px,4cqw,17px)}
+  .island[data-part=organizations],.island[data-part=apps]{left:75.5%}
+  .island[data-part=places],.island[data-part=apps]{top:73%}
+  .island img{width:64%;margin-bottom:6px}
+  .island span{text-wrap:balance}
+  .beacon{width:76%;top:27%}
+  .beacon strong{font-size:clamp(20px,6.8cqw,29px)}
+  .beacon span{font-size:clamp(12px,3.5cqw,15px)}
+  .network-map figcaption{font-size:15px;min-height:3.2em;margin-top:0}
+  .network-map figcaption:has(p){font-size:16px;min-height:9.6em;width:93%}
+  .network-map figcaption p{text-align:left;text-wrap:pretty}
+  .network-close{max-width:500px;margin-top:38px}
+  .network-close h3{font-size:26px;text-wrap:balance}
+}
+@media(max-width:359px){
+  .network-map figcaption:has(p){font-size:15px;line-height:1.5;min-height:9em;width:96%}
+}
+/* One pulse of the light, then the signal travels out towards each island. */
+@media(prefers-reduced-motion:no-preference){
+  .in-view .beacon:after{content:"";position:absolute;top:0;left:50%;translate:-50% 5%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff9cb 4%,#ffcf55a3 24%,transparent 70%);opacity:0;animation:beacon-glow 3s ease-in-out}
+  .in-view .signals use{animation:send-signal 1.9s ease-in-out .2s backwards}
+  .in-view .signals use:nth-child(4){animation-delay:1.1s}
+  .in-view .signals use:nth-child(2){animation-delay:2s}
+  .in-view .signals use:nth-child(3){animation-delay:2.9s}
+}
+@keyframes beacon-glow{40%{opacity:.95}}
+@keyframes send-signal{from{stroke-dashoffset:-100}to{stroke-dashoffset:0}}

@@ -22,4 +22,5 @@ for (const file of files) {
 fs.writeFileSync(path.join(out, 'index.html'), html);
 const images = ['poppy','kit','pip'];
 if (primary) images.push('library','the-crossing','art-morning','mark');
+if (primary) images.push(...['people','organizations','places','apps','light'].map(name => 'network-' + name));
 for (const image of images) fs.copyFileSync('site/assets/'+image+'.svg',path.join(out,'assets',image+'.svg'));

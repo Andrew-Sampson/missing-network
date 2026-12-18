@@ -12,6 +12,9 @@ for (const [project, url] of [['site', new URL(demo).origin + '/'], ['penguins',
   execFileSync(process.execPath, [path.join(root, 'build.cjs'), project]);
   const dir = path.join(root, 'dist', project);
   const html = readFileSync(path.join(dir, 'index.html'), 'utf8');
+  for (const [, file] of html.matchAll(/(?:src|href)="(assets\/[\w.-]+)"/g)) {
+    assert(readFileSync(path.join(dir, file)).length, 'Missing illustration ' + file);
+  }
   for (const file of project === 'site' ? ['style.css', 'site.js'] : ['story.css', 'story.js']) {
     const bytes = readFileSync(path.join(dir, file));
     const version = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -104,6 +107,10 @@ async function check(source, storySource, story, demo) {
       expect(get('.byline a').href === get('footer a[href*="linkedin.com"]').href, 'footer profile');
       expect(get('footer a[href="https://github.com/Andrew-Sampson/missing-network"]'), 'repository');
       expect(get('#story a[href="https://ourcircle.org"]'), 'origin story');
+      expect(get('#demo + #network + #story') && d.querySelectorAll('#demo details').length === 3, 'network placement');
+      expect(get('nav a[href="#demo"] + a[href="#network"] + a[href="#story"]'), 'network navigation');
+      expect(get('#network a[href="https://github.com/Andrew-Sampson/missing-network"]'), 'network project link');
+      expect(get('#network .network-status').textContent.includes('No live integrations exist yet.'), 'proposal disclosure');
       if (width <= 800) {
         get('.menu').focus();
         click('.menu');
@@ -143,6 +150,27 @@ async function check(source, storySource, story, demo) {
       panel('Come on your own');
       click('#next');
       panel('Children’s wing');
+      const parts = d.querySelectorAll('#network [data-part]');
+      const detail = get('#network-detail');
+      const hint = detail.textContent;
+      const descriptions = new Set();
+      expect(parts.length === 5 && d.querySelectorAll('#network .island').length === 4 &&
+        parts[4] === get('button.beacon[data-part="protocol"]') && !get('#network .sequence'), 'lighthouse and four islands');
+      for (const part of parts) {
+        part.focus();
+        click('[data-part="' + part.dataset.part + '"]');
+        expect(part.getAttribute('aria-controls') === detail.id && d.activeElement === part, 'inline details');
+        expect(get('#network [aria-pressed="true"]') === part &&
+          d.querySelectorAll('#network [aria-pressed="true"]').length === 1, 'one selected part');
+        expect(detail.textContent && detail.textContent !== hint, 'contribution');
+        if (part.dataset.part === 'protocol') {
+          expect(detail.querySelectorAll('p').length === 3 && detail.textContent.includes('Each community keeps its own member list.'), 'protocol and privacy');
+        }
+        descriptions.add(detail.textContent);
+      }
+      expect(descriptions.size === 5, 'distinct contributions');
+      click('#network [aria-pressed="true"]');
+      expect(!get('#network [aria-pressed="true"]') && detail.textContent === hint, 'clear selection');
       const ready = new Promise(resolve => frame.onload = resolve);
       frame.srcdoc = storySource;
       await ready;
