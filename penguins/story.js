@@ -1,6 +1,6 @@
 const find = selector => document.querySelector(selector);
 const thoughts = {
-  Poppy: '“I packed my scarf at sunrise. What if I jump and nobody follows?”',
+  Poppy: '“I’ve been wanting to go swimming all day. What if I jump and nobody follows?”',
   Kit: '“I’d swim all day with Poppy. I think she just came to look at the moon.”',
   Pip: '“One, two… Give me a nod if you’ll jump with me on three.”'
 };
