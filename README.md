@@ -86,9 +86,9 @@ Caregivers are where we’re starting. Imagine a veterans’ group and a senior 
 
 Three penguins want to swim. Each would jump if a friend went first. [Give them a signal](https://thepenguinproblem.org/) and see what changes.
 
-When my son turned four, he wished for a friend. No other children came to his party. My wife and I started Our Circle to help families like ours find each other. Through connections we made there, 26 kids came to his fifth birthday.
+When my son turned four, he wished for a friend. We didn’t know anyone to invite. My wife and I started Our Circle to help families like ours find each other. Through connections we made there, 26 kids came to his fifth birthday.
 
-I still remember sending the invitation and waiting. Finding each other was only part of the work.
+Finding each other was only part of the work.
 
 [Andrew Sampson](https://www.linkedin.com/in/andrew-r-sampson/) · The Missing Network is an independent project.
 
