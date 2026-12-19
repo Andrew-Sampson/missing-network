@@ -17,6 +17,8 @@
 
 | Question | Proposed responsibility | Limit |
 | --- | --- | --- |
+| Who can join this gathering? | The organizer states the audience before inviting. Each participating group decides whether to take part. Individuals can propose or join open events directly. | One group cannot widen another’s private invitation. An invitation to meet confers no membership or ongoing contact rights. |
+| Who can arrange introductions? | Each adult opts in separately. Agree on a trusted intermediary and an independent contact for concerns. | Either adult can stop messages without losing access to the activity. |
 | What may leave a group? | The adult decides what to allow. The local group and community advisors can impose stricter limits. | A repository decision cannot authorize disclosure. |
 | Can a gathering go ahead? | The host confirms the offer. Affected adults choose whether to participate. | An implementation cannot promise an unverified venue condition. |
 | Can a pilot start or resume? | A named local lead and community advisors review safeguards, unresolved concerns and relevant oversight. | Any participant can stop their own involvement. An organizer or advisor can pause an unsafe exchange. |
@@ -38,7 +40,7 @@ Do not put participant information, raw interviews, private disputes, incident r
 ## Proposed review process
 
 1. **Describe the problem.** Record the current behavior, affected people, possible alternatives and what would justify leaving things alone. Disclose relevant vendor, funding or organizational interests.
-2. **Seek different perspectives.** For a substantive change, ask an affected community reviewer and someone independent of the proposer to assess it. For technical changes, include a second implementer. Offer an accessible way to comment outside GitHub and obtain permission before summarizing feedback. Plan compensation before requesting sustained advisory work.
+2. **Seek different perspectives.** For a substantive change, ask an affected community reviewer and someone independent of the proposer to assess it. For open participation, include people who do not belong to a partner group. For technical changes, include a second implementer. Offer an accessible way to comment outside GitHub and obtain permission before summarizing feedback. Plan compensation before requesting sustained advisory work.
 3. **Record the decision.** Explain the scope, supporting evidence, dissent, reviewer roles, date, alternatives rejected and conditions for reopening. Record unresolved privacy objections explicitly in general terms. Defer adoption of the affected rule if review is missing or risk remains unresolved.
 4. **Allow reconsideration.** Link new evidence or a counterexample to the decision. Ask an uninvolved reviewer to assess contested decisions. Keep the earlier rationale and publish corrections. A documentation edit should not silently change compatibility expectations.
 5. **Plan for succession.** Before a supported release, publish maintainer selection, removal, conflict resolution and release procedures. Test that another maintainer can reproduce the release from public instructions. Keep organizational control of a particular deployment separate from participation in the protocol.

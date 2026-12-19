@@ -2,17 +2,66 @@
 
 # The Missing Network
 
-**What if you could join a gathering nobody had thought to organize yet?**
+**What if the people you’d love to meet are making the same plans in a different group?**
 
-A walking club has a volunteer guide but nowhere accessible to start. A senior center has a level courtyard, benches and nobody to lead a walk. Neither has an outing on the calendar. Who would spot the possibility and make the first call?
+Imagine four moms in the same town. Each belongs to a different local parenting group on Facebook. In four separate conversations, each says some version of “I’d love to take the kids to the park on Saturday if another parent wants to come.” A fifth mom would love to join them. She belongs to none of the groups.
 
-The Missing Network is an **open research project** exploring how independent communities can discover and create opportunities for people to come together while keeping control of their own information.
+They could all be at the same picnic table on Saturday. How would they ever find each other?
 
-The first question is what people can do with a phone call and a shared guide. If their tools still disagree about decisions that matter to participants, could an existing standard or a new **open coordination protocol** help?
+**The Missing Network** is an open research project exploring how to bridge the gaps between local groups. People could turn a shared interest into a gathering within one group, across several groups or without belonging to any group at all.
+
+The idea behind the proposed **open coordination protocol** is simple. People could find each other for one Saturday without having to find, join and follow every group in town.
 
 [**Try a Saturday at the library →**](https://themissing.network/#demo) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Try the paper exercise](practice/rehearsal.md)
 
 > **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is no agreed specification, experimental protocol implementation, interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
+
+## One Saturday, one gathering
+
+One parent gives her organizer permission to ask other groups, “Would anyone like a playground morning on Saturday?” The other organizers can ask their own members. Nobody needs to read another group’s posts or see its member list.
+
+A parent volunteers to bring chalk and meet people at ten. They agree to make this outing open. Each group shares the invitation in its own way. The fifth mom sees it on a local noticeboard and can reply directly.
+
+```mermaid
+flowchart TD
+    A["Group A<br/>Parent forum"] --> I["Shared idea<br/>Saturday at the park"]
+    B["Group B<br/>Neighborhood chat"] --> I
+    C["Group C<br/>Support group"] --> I
+    D["Group D<br/>Email list"] --> I
+    I --> P["A parent confirms the plan<br/>and who can join"]
+    P --> G["Private invitations<br/>through each group"]
+    P --> O["For an open gathering<br/>Local notice and direct reply"]
+    G --> M["One picnic table<br/>Everyone who chooses to come"]
+    O --> M
+    classDef group fill:#e8f5f5,stroke:#378082,color:#102f49
+    classDef plan fill:#102f49,stroke:#102f49,color:#ffffff
+    classDef meeting fill:#ffda80,stroke:#bf8316,color:#102f49
+    class A,B,C,D,G,O group
+    class I,P plan
+    class M meeting
+```
+
+At the table, a mom from A might spend the morning talking with someone from D and the parent who saw the notice. Nobody has to switch groups, join a new one or explain where they heard about it. They can decide for themselves whether to meet again.
+
+### Who can join this time?
+
+| Invitation | How it could work |
+| --- | --- |
+| **Within Group A** | Members want a private conversation with others in their support group. They can find a time and see whether anyone else wants to come, entirely inside A. |
+| **Across selected groups** | A, B, C and D agree to a joint picnic. Anyone invited through those groups can meet at the same table. Each group handles its own invitations and replies. |
+| **Open to individuals** | Anyone interested can propose or find a walk through a local noticeboard and reply directly to the organizer. No group membership is required. |
+
+The choice belongs to each gathering. A group could hold a private conversation on Friday and help organize an open walk on Saturday. Friday’s interest, messages and replies stay private. Saturday starts with a fresh invitation.
+
+### “Will I know anyone when I get there?”
+
+> I’m bringing chalk to the picnic table by the playground at ten. Would you like to say hello to another parent before Saturday? You can also just turn up.
+
+Two parents who plan to go ask for an introduction. With permission from both, an organizer could pass along a note and a reply without giving out phone numbers.
+
+> “It’s my first time too. Want to meet at the gate and walk over together?”
+
+That small exchange could change how it feels to arrive. Another parent might simply say, “Let me know if someone else decides to go.” If everyone is waiting, nobody has committed yet. If another parent confirms and agrees to share that, the organizer could pass the news along without naming them. Plans can still change. [Try those choices on paper](practice/rehearsal.md).
 
 ## Why penguins?
 
@@ -22,49 +71,25 @@ Three penguins want to swim. Each would jump if a friend went first. [Give them 
 
 When my son turned four, he wished for a friend. We didn’t know anyone to invite. My wife and I started Our Circle to help families like ours find each other. Through connections we made there, 26 kids came to his fifth birthday.
 
-A family can want company without wanting to organize an outing. Another parent might be willing to organize but wait until a second family commits. A third might only know on Saturday whether they can come. A welcome from a host helps with some of these problems. It cannot promise a friend will be there.
+That experience is why I’m interested in the distance between wanting company and knowing someone well enough to ask them along.
 
 My goal is for another town to try this under its own name, with its own tools, without relying on Our Circle, these websites or my involvement.
 
 [Andrew Sampson](https://www.linkedin.com/in/andrew-r-sampson/)
 
-## How a gathering could take shape
+## What would an open coordination protocol add?
 
-In the [library illustration](https://themissing.network/#demo), three caregivers would like to meet. One needs to bring the kids. One would enjoy painting. One wants somewhere quiet.
+A phone call might bring four groups together. Now imagine that one uses an app, one keeps a paper calendar and two use email. Could they agree on who may receive an invitation, whether another person has committed and what to do when the plan changes, without pooling their member lists?
 
-Here the librarian goes first. Imagine they already know two organizers, have a staffed hour and can offer a room even if nobody comes. They describe what the library can provide before anyone has to ask for an accommodation.
+Those are questions for a **proposed open coordination protocol**. The first step is to try the work by hand, learn where it breaks down and check whether existing tools already solve the problem.
 
-```mermaid
-flowchart TD
-    H["Library shares available rooms and times"] --> A["Caregiver group<br/>Community app"]
-    H --> B["Neighborhood group<br/>Phone tree"]
-    A -->|"Painting with kids welcome?"| C["Librarian checks access, noise,<br/>staffing and capacity"]
-    B -->|"Somewhere quiet?"| C
-    C -->|"Feasible"| D["Host confirms one offer"]
-    C -->|"Needs conflict"| E["Try separate times or decline"]
-    D --> F["Group A invites privately<br/>Replies stay with A"]
-    D --> G["Group B invites privately<br/>Replies stay with B"]
-    classDef group fill:#e8f5f5,stroke:#378082,color:#102f49
-    classDef host fill:#102f49,stroke:#102f49,color:#ffffff
-    classDef choice fill:#ffda80,stroke:#bf8316,color:#102f49
-    class A,B,F,G group
-    class H,C host
-    class D,E choice
-```
-
-Each group keeps its member list. An organizer asks only a question the person has approved and only when it is safe. Even the timing of a call can reveal who asked. The arrows could be ordinary conversations.
-
-> **Saturday, 10 to 11 a.m. · Riverbend Library**
->
-> A librarian will meet you at the welcome desk. Come paint or talk in the side room. You may hear other families painting. Supplies are free. Children stay with you. Would you like a place? Ask your group to confirm before traveling. It’s fine to pass.
-
-A separate room might still be too noisy. If the room closes, the host cancels that plan and each group handles corrections through agreed channels. A different offer needs a fresh choice.
+The [library illustration](https://themissing.network/#demo) explores one part of that work. A librarian asks two familiar groups about a staffed Saturday hour. Could a room work for parents who want to paint with their children and someone who needs quiet? If it’s still too noisy, separate activities may work better. If the room closes, an earlier yes cannot carry over to a different plan.
 
 ## What would make working together worthwhile?
 
 | Fictional situation | What to try first | What would change the decision? |
 | --- | --- | --- |
-| The walking club and senior center have never met. | Ask who can introduce them and who can authorize a start in the courtyard. | If one call settles it, document how they found each other. |
+| A walking club has a guide. A senior center has a level courtyard and benches. | Ask who can introduce them and who can authorize a start in the courtyard. | If one call settles it, document how they found each other. |
 | A library already offers a quiet, staffed hour. | Let both groups share the existing invitation privately. | If it works for families, keep the offer as it is. |
 | A repair group has tools and a veterans’ group has a workshop. | See if they can staff a mending table together. | If nobody can supervise, record where the plan stopped. |
 | A venue cancels while an old reply is on its way. | Ask the organizer and venue separately what they would tell the visitor. | If a clear guide and ordinary tools still leave visitors traveling to a closed room, investigate the disagreement. |
@@ -75,7 +100,7 @@ The proposed first study focuses on parents and caregivers raising children with
 
 | Start with a question | Read |
 | --- | --- |
-| Can an organizer find a willing host before a deadline? | [Blank calendar and library rehearsal](practice/rehearsal.md) |
+| Could people meet across groups and say hello first? | [Park, blank calendar and library exercises](practice/rehearsal.md) |
 | Who already does this, and what could work more simply? | [Prior work and competing explanations](research/evidence.md) |
 | Could people take part, and who did the work? | [Proposed feasibility study](practice/pilot.md) |
 | Could a neighbor infer who asked? | [Privacy and permission](design/privacy.md) |

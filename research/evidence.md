@@ -2,6 +2,20 @@
 
 **Research brief · Proposed questions and selected external evidence.** This is a focused reading list. The project has no validated pilot or interoperability findings to report. The family story explains the motivation. The websites illustrate a possibility. Neither establishes that the approach works.
 
+## What would help someone walk through the door?
+
+Imagine four parenting groups planning much the same outing in one town. Posting the same event four times might help people hear about it. It tells us little about whether they want to meet each other or how it feels to arrive alone.
+
+Use the [park exercise](../practice/rehearsal.md) with fresh readers. Ask first what would make them hesitate. Hold the time, cost, location and audience constant. Give each reader one fictional invitation and vary just one detail from the basic invitation.
+
+| Detail | Question it can explore |
+| --- | --- |
+| A named host will greet you. | Is knowing who will welcome you enough? |
+| A different parent has agreed to say they plan to come. | Does expecting company matter even without an introduction? |
+| The organizer offers to relay a hello if both adults want one. | Would a conversation before arrival help, feel intrusive or add another task? |
+
+Keep the unmodified invitation as a comparison. Ask what the reader believes is promised, whether they would want to respond and what would happen if plans changed. A preference in a fictional case cannot establish attendance. In a separate round, keep the welcome fixed and vary who can join. Someone may prefer a private support conversation and an open walk in the same week.
+
 ## What existing work can tell us
 
 Start with the strongest alternative. A trusted organizer might spot a possibility, arrange an introduction and then step back. What would a second organization make possible that this organizer could not do with permission and a phone call?
@@ -70,14 +84,15 @@ This comparison tests how a host treats the same information from different sour
 
 ## Proposed listening guide
 
-Before approaching anyone, meet the [pilot safeguards](../practice/pilot.md), including review by local advisors and a tested private reporting route. Invite adults through their own groups, including people who seldom attend. Allow skipping any question. Ask for no child’s name, diagnosis or account history. Use broad notes with permission. Do not publish transcripts.
+Before approaching anyone, meet the [pilot safeguards](../practice/pilot.md), including review by local advisors and a tested private reporting route. Invite adults through their own groups and, for open research invitations, through a direct local route that requires no membership. Include people who seldom attend. Allow skipping any question. Ask for no child’s name, diagnosis or account history. Use broad notes with permission. Do not publish transcripts.
 
 1. Tell me about an outing that worked. Who made it possible? What did you have to arrange yourself?
 2. Think of the last local activity you considered but missed. When did you decide you could not go?
 3. What would have had to change for you to attend? What would you have enjoyed yourself?
-4. Would knowing a host would greet you have mattered? What about seeing another adult you knew?
+4. What did you know about who would be there? How would you have felt about a greeting from the host, hearing that another parent planned to attend or exchanging a message first?
 5. Who could you comfortably ask about a room or an activity? What would you want them to keep to themselves?
-6. How would you want to hear about a change? What should happen if you do not answer?
+6. When would you prefer to stay within a familiar group? When would you want to meet someone outside it?
+7. How would you want to hear about a change? What should happen if you do not answer?
 
 Ask a group that declined a partnership what work or risk they were avoiding. Ask how a person outside both groups could learn about an open activity. Ask organizers, “Could you relay a request from the other group today? Whom would you ask? What permission would you need? Where might the introduction fail?” No names or actual referrals are needed. Ask them to walk through their current method, including failed invitations. Compare the time spent on routine work with the time spent handling changes. Look for an example where sharing less works just as well.
 

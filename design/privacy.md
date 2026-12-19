@@ -1,6 +1,28 @@
-# What can safely leave a group?
+# Who can hear an idea, an invitation or a hello?
 
 **Proposed safeguards for review.** Use fictional people for the exercise. A local organization considering real participation needs its own review, a responsible contact and an agreed response to mistakes.
+
+## Choose the audience for this gathering
+
+Ask two questions separately. Who may hear this person’s idea? Who may attend the eventual gathering? An open event can be suggested privately. A widely shared interest never makes a private event public.
+
+| Audience | What to do with an idea or reply |
+| --- | --- |
+| One group | Keep even signals of interest inside the group. No outside search, tally or hint about a protected conversation. |
+| Selected groups | Name the participating groups to the adult before asking to relay anything. Share only approved details. Check each group’s rules. People can mingle at the same activity without exchanging rosters or wearing group labels. |
+| Open participation | Provide a direct way for individuals to suggest an activity, reply and check for changes. Explain what the organizer will see. Publish only the agreed invitation. Keep the sender, replies and introductions private. |
+
+If a new audience is proposed, leave the original permissions intact. Ask for fresh choices before reusing anything. If organizers cannot agree, keep the narrower boundary or stop. Do not approach a new group with a private idea to find out whether sharing it would have been worthwhile.
+
+## A hello before arrival
+
+Someone can want company without wanting messages from strangers. Try three separate questions, only when relevant.
+
+1. **May I say you plan to come?** Agree on exactly what one recipient can hear and until when. Even “another parent is coming” could identify someone. Use a current, permitted statement of intent only where safe. Never treat a tentative reply, a duplicate invitation or a host’s presence as proof of another guest.
+2. **Would you like an introduction?** Both adults choose privately. Agree on the recipient, the intermediary, what each can see and how either can stop. Relay only the approved text. Keep phone numbers, group affiliations and names out unless independently agreed. Do not add anyone to a chat or disclose who declined.
+3. **What if the meeting changes?** Agree on corrections before arranging to meet. If someone withdraws, stop pending introductions and retire stale assurances. Correct a canceled meeting through agreed routes without revealing the reason. Be clear that a delivered note cannot be recalled. End the relay at the agreed time. Further contact requires a new choice.
+
+Declining an introduction costs nobody a place. Provide a way to stop contact and report unwanted messages without going through the person involved. Never require a public attendee list to make an invitation feel welcoming.
 
 ## Start with the least revealing question
 
@@ -36,7 +58,7 @@ Compare a staffed drop-in with a clear door limit and a voluntary reservation ma
 
 The [paper exercise](../practice/rehearsal.md) tries fixed seat limits as a stress test. Include every visitor in the limit. Each group can check locally whether a party fits. Count occupied places without creating a child profile. Never transfer unused places based on inferred withdrawals. Where safe capacity or the required level of disclosure cannot be established, decline or pause that booking. Fixed allocations can exclude larger families. Review that cost with advisors before choosing them.
 
-Even “the event is off” can reveal a withdrawal if everyone knows the host cancels when the last person declines. Consider a staffed drop-in whose availability does not depend on replies. Do not announce individual attendance as reassurance to others. A shared welcome offers no guarantee of peer attendance.
+Even “the event is off” can reveal a withdrawal if everyone knows the host cancels when the last person declines. Consider a staffed drop-in whose availability does not depend on replies. Keep private replies out of public announcements. A shared welcome offers no guarantee of peer attendance.
 
 ## What exactly changed?
 

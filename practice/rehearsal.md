@@ -1,8 +1,41 @@
-# From a blank calendar to an invitation
+# Who would come, and how would they find each other?
 
 **Fictional exercises.** Use paper, invented replies and a clock. Make no real calls. A facilitator reads each person only their own role and keeps the checks out of sight. If a reader has seen the other roles, label the exercise a guided walkthrough.
 
-## 1. Can anyone find an opportunity?
+## Saturday at the park
+
+Allow ten minutes. Give a different reader each of the five private notes below or have the facilitator play missing roles. The groups use different ways to stay in touch. They have no common directory. The facilitator plays a local noticeboard that accepts ideas and replies by phone. Start without a scheduled outing.
+
+| Private note | What the adult permits |
+| --- | --- |
+| A | “I could bring chalk and meet another parent at the playground Saturday at ten. You can suggest that to the other three groups. Ask me before putting anything in public.” |
+| B | “I’d go if another parent planned to be there. I’d like to say hello first. Please keep my number private.” You permit B to ask the other groups about a playground visit. |
+| C | “I’d love the same outing, but I only want to meet people from C this time.” Keep even this expression of interest inside C. |
+| D | “I can only decide on the day. Tell me about a joint outing, but please don’t introduce me or count me in.” |
+| Local caller | “I don’t belong to a group. Can I suggest a playground morning on the noticeboard and get a call if there’s an open one?” The board may post the idea without a name and handle replies privately. |
+
+**First round.** Each organizer writes the smallest question they can safely ask. Give the caller the same chance to start something as any group. Have a reader compare only the messages that may travel. Which interests can they actually see? Who can take responsibility for the time, meeting place and changes? Leave the plan unconfirmed until someone volunteers.
+
+**Try three separate invitations.** Reset between cases. A reader may volunteer to organize even if nobody else commits. For the open case assume a parent independently agrees to host a public gathering and the noticeboard agrees to relay corrections. Never copy the private notes onto the board.
+
+1. C arranges an outing for C alone. Where can the invitation go?
+2. A, B, C and D agree to offer a joint outing to members. Can the parent in C sit this one out without preventing others in C from joining? Can the caller join on the strength of noticing a similar idea?
+3. A parent posts an open invitation. Who can respond without joining a group? Can the caller propose a different time? Which earlier replies still count?
+
+**Try the first hello.** In the joint case, give A’s parent a new choice. They now plan to come and agree that B’s parent may hear that fact and receive one short note. B’s parent agrees to receive it and chooses to reply. Confirm both adults approve each direction and the exact text before relaying it through their organizers. Try “I’ll be by the gate at ten with the chalk. Want to walk over together?” Write what each person knows before leaving home.
+
+Repeat with one change at a time. A declines the introduction. Both parents say “only if someone else goes.” A cancels after the note is delivered. What can safely be said now? Can either person still attend? Which update route was agreed?
+
+### Check the park case
+
+- C’s private request never contributes to the joint plan, even as a count. Other members of C can independently accept a joint invitation. People who accept meet together across groups. A matching interest gives the caller no access to a restricted event.
+- The caller can start or answer an open offer directly through the board. A proposed time change needs a host decision and fresh replies. No acceptance or contact permission transfers between cases.
+- Two conditional replies leave the plan waiting for a commitment. A willing host and an expected peer are different promises. If an introduction is declined, stop the relay. Keep independent attendance choices intact.
+- If the meeting at the gate falls through, stop presenting it as current. Use the agreed correction route without giving a reason. If receipt is unknown, say so. An introduction cannot guarantee attendance or authorize future messages.
+
+Compare what it took to arrange a shared outing with what it took to make arriving feel possible. The fictional replies establish neither demand nor comfort in a real setting.
+
+## Start with a blank calendar
 
 Start with no booking, activity, venue or introduction. Allow ten minutes and at most four simulated calls. Count unanswered calls. The coordinator knows only that local adults would enjoy spending time together next month, at no cost, with an option to sit. They have a public directory of fictional contacts for a parks office, a volunteer bureau and a neighborhood association. They have no membership data.
 
@@ -23,9 +56,9 @@ Both parties must agree to the same time and conditions before anyone describes 
 
 Repeat with fresh readers when possible. Change one fact privately. In one round the parks office already offers a free, staffed local history hour with seating. In another the only guide is available on a Friday. In a third the association has the same information as the bureau and no referral. Keep the same budget. Compare the choices, including using an existing program or declining. If reusing readers, record prior knowledge. For a separate test of the effect of the messenger, see the [five library cases](../research/evidence.md).
 
-## 2. Can a host make a usable invitation?
+## Saturday at the library
 
-Start over with a librarian who already knows two organizers. Allow about ten minutes. Use one sheet per role. This case assumes the relationships that the first exercise had to find.
+Start over with a librarian who already knows two organizers. Allow about ten minutes. Use one sheet per role. This case assumes the relationships that the blank calendar exercise had to find.
 
 **Host.** You can staff one free activity on Saturday, 10 to 11 a.m., even if nobody comes. There’s a busy lobby, a separate side room, watercolors, a welcome desk, step-free access and an accessible toilet nearby. A separate room can still be noisy. You can safely host six visitors. Describe available conditions before requesting input. Decide whether a staffed drop-in with a door limit or a reservation would work. How would someone know before traveling whether there is room? If you cannot answer safely, leave the plan open.
 
@@ -49,7 +82,7 @@ If the host confirms the side room and a reservation route through each group, e
 
 Ask each organizer to write what they would confirm and to whom. Separate the offer from the reservation. Retain the actual decision even if it differs from the next case.
 
-## 3. Optional stress test for capacity and cancellations
+### Optional library stress test for capacity and cancellations
 
 Use the same roles and permissions. For this test only, give each group three identical paper slips, one per visitor, valid only for the stated session. No slip identifies a group, person or request. The host collects slips at entry and admits at most six visitors. Each group issues slips only for confirmed places. A visitor who cancels may still have a valid-looking slip. How could the host tell?
 

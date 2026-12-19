@@ -16,6 +16,14 @@ Before choosing dates, agree on a short observation window and which inquiries q
 
 This tells us about inquiries reaching those groups. People who never ask remain invisible. Keep this tally separate from the eight planned attempts below. If the obstacle is a lack of staff, try addressing staffing first.
 
+## Decide which question the study can answer
+
+The wider question is whether people can find company within a group, across groups or independently. The eight attempts below test one part of that question. They compare how organizers plan an offer. They cannot establish that people from different groups met or that a first conversation helped someone attend.
+
+Before each pair, agree who can participate and describe the invitation in plain language. For a joint gathering, people share the same activity and can sit together regardless of how they heard about it. For an open one, test a direct route for suggestions, replies and corrections. Keep a private gathering private. Never widen it for a comparison.
+
+Record whether people could request a greeting, hear a permitted expression of intent or exchange an optional hello. Keep these options the same across a pair. Test their effects separately using the [fictional invitations](../research/evidence.md). A person can skip every introduction and still participate.
+
 ## Compare two ways to plan the same kind of gathering
 
 **Primary question.** Did the host deliver a gathering meeting agreed access conditions by the deadline, within each role’s time budget and with participants’ choices respected?
@@ -52,6 +60,7 @@ If the host permanently adopts an improvement, keep it. Record when it began, en
 | What made it possible? | What the host could promise before and after each contribution. Distinguish new information, extra capacity, introductions and wider distribution. Record who lost access. |
 | Who did the work? | Minutes by role for search, preparation, coordination, corrections and follow-up, including failed outreach. Ask about caregiver effort, travel preparation and work shifted onto volunteers. Compare each role with its ceiling. |
 | Could adults participate? | Offer optional private feedback to those who opt in, including nonattenders. Ask “Could you realistically take part? What made that easier or harder?” Preserve missing answers. |
+| What was it like to arrive? | Ask privately and optionally, “Before you decided, did you expect to know anyone there? What, if anything, helped or put you off?” Include people who stayed home. Never ask for names, group affiliations or message contents. |
 | Was the contact welcome? | After attendance, optionally ask “Did you get to talk to another caregiver you hadn’t met? Did you have as much or as little interaction as you wanted?” |
 | Did people retain control? | Record actual occasions for corrections, withdrawal and failed delivery, how they were handled and any loss of control. Distinguish confirmed receipt from unknown delivery. No occasion means unobserved. Keep incident details local. |
 
