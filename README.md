@@ -2,83 +2,17 @@
 
 # The Missing Network
 
-**What if no one had to go first?**
+**What if you could join a gathering nobody had thought to organize yet?**
 
-A town can have a dozen event calendars. None of them can show you the gathering that *would* happen if the right people knew about each other.
+A walking club has a volunteer guide but nowhere accessible to start. A senior center has a level courtyard, benches and nobody to lead a walk. Neither has an outing on the calendar. Who would spot the possibility and make the first call?
 
-The Missing Network is a proposal for an **open coordination protocol**. The idea is to let community apps, local groups and public spaces turn separate requests into one invitation. People could participate through the groups they already trust. Each group would keep its own member list.
+The Missing Network is an **open research project** exploring how independent communities can discover and create opportunities for people to come together while keeping control of their own information.
 
-[**Try a Saturday at the library →**](https://themissing.network/#demo) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Run locally](#build)
+The first question is what people can do with a phone call and a shared guide. If their tools still disagree about decisions that matter to participants, could an existing standard or a new **open coordination protocol** help?
 
-**Project status** · Two interactive demos are live. The library scenario is fictional. The protocol and community pilot are still proposals.
+[**Try a Saturday at the library →**](https://themissing.network/#demo) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Try the paper exercise](practice/rehearsal.md)
 
-## The gathering nobody planned
-
-Three caregivers live near each other. One wants to meet other parents but needs to bring the kids. Another would love to paint with someone. The third is free on Saturday if there's somewhere quiet to meet. They belong to two different groups.
-
-Down the street, a library has a quiet room, a willing host and a box of watercolors. Nobody has asked for an art class.
-
-**Who knows enough to send this invitation?**
-
-> **Saturday, 10–11 a.m. · Riverbend Library**
->
-> We’re meeting in the quiet side room for coffee and watercolors. Come paint or just talk. Kids are welcome with you. We’ll bring the supplies. Would you like to join us?
-
-No single group had the whole picture. Together they could create a plan that none of the caregivers had to think up, post or host.
-
-## How separate networks could work together
-
-Imagine one caregiver using Our Circle, another replying to a nonprofit by email and a third using a neighborhood app. The library could offer a room through its own calendar. **The missing piece is a common way to ask, offer, confirm and change a plan.**
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 440
-    rankSpacing: 26
-    nodeSpacing: 24
-    padding: 12
----
-flowchart TD
-    A["Our Circle"] --> P
-    B["Public libraries"] --> P
-    C["Local nonprofits"] --> P
-    D["Independent<br/>community apps"] --> P
-    P["The Missing Network<br/>Proposed open coordination protocol"]
-    P --> I["Discover shared intentions<br/>Meet other caregivers on Saturday"]
-    I --> N["Identify what would make it possible<br/>A quiet space where kids are welcome"]
-    N --> H["A host confirms an offer<br/>A room, supplies and a greeter"]
-    H --> V["Each group invites its own members privately<br/>Join, pass or change your mind"]
-    V --> G["Saturday at the library<br/>People who had never met share a table"]
-    classDef source fill:#e8f5f5,stroke:#378082,color:#102f49
-    classDef protocol fill:#102f49,stroke:#102f49,color:#ffffff
-    classDef step fill:#f6fafc,stroke:#7895aa,color:#102f49
-    classDef gathering fill:#ffda80,stroke:#bf8316,color:#102f49
-    class A,B,C,D source
-    class P protocol
-    class I,N,H,V step
-    class G gathering
-```
-
-The arrows show contributions to a plan. **Member records stay with each group.** These are possible participants. No platforms are connected yet.
-
-| What could cross a group boundary | What stays local |
-| --- | --- |
-| A need someone approved, such as space for children | Who asked, their contact details and why they need it |
-| A host’s offer with time, capacity, cost and access details | Which members received the invitation |
-| A headcount when necessary and safe to share | Individual replies, declines and private conversations |
-
-Even a single request can identify someone in a small town. A group may need to generalize it or withhold it. If the quiet room falls through, the original yes expires. Each caregiver gets to decide again.
-
-## What would make this a network?
-
-A town should be able to add another group without moving everybody into a new database. A second town should be able to run the same process with different software, different venues and no account with us. An organizer with a phone and a printed guide should be able to participate, too.
-
-The long-term goal is to publish shared rules, examples and code that independent teams can implement. A first test of compatibility would be for two different tools to handle the same changed booking and agree on who still needs to give permission.
-
-Caregivers are where we’re starting. Imagine a veterans’ group and a senior center discovering enough interest for a neighborhood repair morning. Neither has to start a club. A volunteer with tools and a community workshop with an open bench could make one Saturday possible.
-
-**Where could AI help?** An optional assistant could suggest watercolors even if nobody typed “art morning.” A simple form would also work for stating preferences. The host confirms what’s available. Each adult decides what to share and whether to go.
+> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is no agreed specification, experimental protocol implementation, interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
 
 ## Why penguins?
 
@@ -88,34 +22,69 @@ Three penguins want to swim. Each would jump if a friend went first. [Give them 
 
 When my son turned four, he wished for a friend. We didn’t know anyone to invite. My wife and I started Our Circle to help families like ours find each other. Through connections we made there, 26 kids came to his fifth birthday.
 
-Finding each other was only part of the work.
+A family can want company without wanting to organize an outing. Another parent might be willing to organize but wait until a second family commits. A third might only know on Saturday whether they can come. A welcome from a host helps with some of these problems. It cannot promise a friend will be there.
 
-[Andrew Sampson](https://www.linkedin.com/in/andrew-r-sampson/) · The Missing Network is an independent project.
+My goal is for another town to try this under its own name, with its own tools, without relying on Our Circle, these websites or my involvement.
 
-## What we want to learn
+[Andrew Sampson](https://www.linkedin.com/in/andrew-r-sampson/)
 
-The proposed pilot is for parents and caregivers raising children with special needs. Adults are the participants. Kids are welcome, and there are no child profiles.
+## How a gathering could take shape
 
-Some caregivers might be waiting for someone else to go first. Others might only know that morning whether they can leave the house. A dependable weekly welcome could help more than any matching tool.
+In the [library illustration](https://themissing.network/#demo), three caregivers would like to meet. One needs to bring the kids. One would enjoy painting. One wants somewhere quiet.
 
-| Proposed pilot | What would we learn? |
+Here the librarian goes first. Imagine they already know two organizers, have a staffed hour and can offer a room even if nobody comes. They describe what the library can provide before anyone has to ask for an accommodation.
+
+```mermaid
+flowchart TD
+    H["Library shares available rooms and times"] --> A["Caregiver group<br/>Community app"]
+    H --> B["Neighborhood group<br/>Phone tree"]
+    A -->|"Painting with kids welcome?"| C["Librarian checks access, noise,<br/>staffing and capacity"]
+    B -->|"Somewhere quiet?"| C
+    C -->|"Feasible"| D["Host confirms one offer"]
+    C -->|"Needs conflict"| E["Try separate times or decline"]
+    D --> F["Group A invites privately<br/>Replies stay with A"]
+    D --> G["Group B invites privately<br/>Replies stay with B"]
+    classDef group fill:#e8f5f5,stroke:#378082,color:#102f49
+    classDef host fill:#102f49,stroke:#102f49,color:#ffffff
+    classDef choice fill:#ffda80,stroke:#bf8316,color:#102f49
+    class A,B,F,G group
+    class H,C host
+    class D,E choice
+```
+
+Each group keeps its member list. An organizer asks only a question the person has approved and only when it is safe. Even the timing of a call can reveal who asked. The arrows could be ordinary conversations.
+
+> **Saturday, 10 to 11 a.m. · Riverbend Library**
+>
+> A librarian will meet you at the welcome desk. Come paint or talk in the side room. You may hear other families painting. Supplies are free. Children stay with you. Would you like a place? Ask your group to confirm before traveling. It’s fine to pass.
+
+A separate room might still be too noisy. If the room closes, the host cancels that plan and each group handles corrections through agreed channels. A different offer needs a fresh choice.
+
+## What would make working together worthwhile?
+
+| Fictional situation | What to try first | What would change the decision? |
+| --- | --- | --- |
+| The walking club and senior center have never met. | Ask who can introduce them and who can authorize a start in the courtyard. | If one call settles it, document how they found each other. |
+| A library already offers a quiet, staffed hour. | Let both groups share the existing invitation privately. | If it works for families, keep the offer as it is. |
+| A repair group has tools and a veterans’ group has a workshop. | See if they can staff a mending table together. | If nobody can supervise, record where the plan stopped. |
+| A venue cancels while an old reply is on its way. | Ask the organizer and venue separately what they would tell the visitor. | If a clear guide and ordinary tools still leave visitors traveling to a closed room, investigate the disagreement. |
+
+## Help investigate
+
+The proposed first study focuses on parents and caregivers raising children with special needs. Adults would participate in the research. Children could come along without having profiles. Paid caregiver advisors would help set sharing rules and could pause the study. The plan includes publishing what failed and where ordinary practice worked just as well.
+
+| Start with a question | Read |
 | --- | --- |
-| Ask caregivers about the last outing they missed. Pay caregiver advisors to set sharing rules and give them authority to pause the pilot. | When did the plan fall apart? What would have helped? |
-| Plan gatherings by hand with two groups and a library. Record the host’s offer before and after hearing from the second group. | Did the library change the time, room or activity? Did the second group simply reach more people? |
-| Prototype the hardest step using fictional cases. After an independent privacy review, compare manual and software coordination across eight planned gatherings. | What fell through? How much work did each plan take? Did caregivers meet someone new? |
-| Hand both methods to another organizer with the same written guide. | Can they run it without calling the person who built it? |
+| Can an organizer find a willing host before a deadline? | [Blank calendar and library rehearsal](practice/rehearsal.md) |
+| Who already does this, and what could work more simply? | [Prior work and competing explanations](research/evidence.md) |
+| Could people take part, and who did the work? | [Proposed feasibility study](practice/pilot.md) |
+| Could a neighbor infer who asked? | [Privacy and permission](design/privacy.md) |
+| When would different tools need a common rule? | [Independent operation and compatibility cases](design/independence.md) |
+| Who can challenge a decision or pause a trial? | [Governance proposal](GOVERNANCE.md) |
 
-We plan to publish the guide, code and findings, including where a phone call works just as well.
+[Open an issue](https://github.com/Andrew-Sampson/missing-network/issues) with a fictional example of a plan that fails, the ordinary workaround and the step it cannot solve. Leave out names, real messages, personal histories and incident reports.
 
-## Help test the idea
-
-**Do you run a library program or community group?** [Try the invitation](https://themissing.network/#demo) and imagine the quiet room becomes unavailable after people accept. Who would know whom to contact? What would your organization need to do differently?
-
-**Building community software?** What if the same person replies through two groups? How could the host avoid counting them twice without asking for both lists?
-
-[Open an issue](https://github.com/Andrew-Sampson/missing-network/issues) with a fictional example. Tell us what you’d expect to happen and what should stay private. Please leave out names, contact details, health information and real participant stories.
-
-## What’s in this repository
+## Run the two illustrations locally
 
 | Experience | Source | What you can try |
 | --- | --- | --- |
@@ -144,6 +113,6 @@ Both builds use artwork from `site/assets` and include their own social preview 
 
 ## Tests
 
-Run `node tests/check.cjs` to build both sites and check social metadata and PNG dimensions. Open `tests/check.html` in a browser to test the walkthrough, story, link destinations, focus restoration and layout at widths from 320 to 1440 pixels.
+Run `node tests/check.cjs` to build both sites and check social metadata and PNG dimensions. Open `tests/check.html` in a browser to test the walkthrough, story, link destinations, focus restoration and layout at widths from 320 to 1920 pixels.
 
 For a manual keyboard check, use Tab, Enter, Space and Escape to navigate the main menu, dialogs and demo. Select all three penguins, give the signal, and continue to the library link. Repeat with reduced motion enabled.
