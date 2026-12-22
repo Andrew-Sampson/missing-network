@@ -1,6 +1,6 @@
 # What should independent organizers agree on?
 
-**Proposed design principles and fictional cases.** No interface, network topology or conformance test has been adopted.
+**Proposed design principles and fictional cases.** No interface, network topology or conformance test has been adopted. An unreviewed [Draft 0](../protocol/README.md) turns the cases below into messages and rules that people can test and challenge.
 
 Imagine a library using paper, a neighborhood group using a spreadsheet and an app maintained by a third party. All three can describe the same gathering. What happens if a confirmation reaches one of them after the room has been canceled?
 
@@ -70,6 +70,8 @@ A second town might run the guide perfectly without ever exchanging messages wit
 Ask each maintainer which repeated disagreement they would spend time or money to resolve. Try a better instruction and existing tools first. If a call reliably settles the matter at a cost the parties accept, publish the procedure and stop there. Investigate a new rule only when a consequential gap persists across settings and independent maintainers want to address it.
 
 ## If independent software is warranted
+
+**Draft 0 skipped ahead.** Step 1 hasn’t happened, and no repeated problem has been shown. The [draft](../protocol/README.md) is a guess at step 2, written early so there’s something concrete to criticize. It doesn’t count as evidence that a rule is needed. Run the paper cases with readers who haven’t seen it.
 
 1. Give two groups the paper cases separately. Compare decisions and revise ambiguous instructions. Preserve unresolved differences.
 2. If a repeated exchange problem remains, document the smallest proposed agreement with alternatives, privacy risks and counterexamples. Specify what a receiving party can observe. Decide on representation, delivery and identity only when the problem calls for them.

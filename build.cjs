@@ -11,15 +11,26 @@ const primary = project === 'site';
 const card = primary ? 'network-social.png' : 'penguins-social.png';
 fs.copyFileSync(card, path.join(out, 'assets', card));
 const files = primary ? ['site.js','style.css'] : ['story.js','story.css'];
-let html = fs.readFileSync(path.join(project, 'index.html'), 'utf8');
 // Refresh cached styles and scripts only when their contents change.
-for (const file of files) {
-  const bytes = fs.readFileSync(path.join(project, file));
-  const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
-  fs.writeFileSync(path.join(out, file), bytes);
-  html = html.replace('"' + file + '"', '"' + file + '?v=' + version + '"');
+function publish(folder, page, files) {
+  let html = fs.readFileSync(page, 'utf8');
+  for (const [file, bytes] of files) {
+    const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    fs.writeFileSync(path.join(folder, file), bytes);
+    html = html.replace('"' + file + '"', '"' + file + '?v=' + version + '"');
+  }
+  fs.writeFileSync(path.join(folder, 'index.html'), html);
 }
-fs.writeFileSync(path.join(out, 'index.html'), html);
+publish(out, path.join(project, 'index.html'), files.map(file => [file, fs.readFileSync(path.join(project, file))]));
+if (primary) {
+  // The simulator uses the shared stylesheet. Its cases and schema become a script so the page also opens from disk.
+  const folder = path.join(out, 'protocol');
+  fs.mkdirSync(folder);
+  const data = Object.entries({ draft0Schema: 'messages.schema.json', draft0Cases: 'cases.json' })
+    .map(([name, file]) => 'globalThis.' + name + ' = ' + JSON.stringify(JSON.parse(fs.readFileSync('protocol/' + file, 'utf8'))) + ';\n').join('');
+  publish(folder, 'protocol/index.html', [['../style.css', fs.readFileSync('site/style.css')], ['data.js', Buffer.from(data)],
+    ...['model.js', 'simulator.js', 'simulator.css'].map(file => [file, fs.readFileSync('protocol/' + file)])]);
+}
 const images = ['poppy','kit','pip'];
 if (primary) images.push('library','the-crossing','art-morning','mark');
 if (primary) images.push(...['people','organizations','places','apps','light'].map(name => 'network-' + name));

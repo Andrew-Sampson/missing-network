@@ -1,0 +1,427 @@
+{
+  "draft": "missing-network/draft-0",
+  "about": "Fictional cases for Draft 0. Every person, group, place and date is invented. Everything under \"people\" is private to that party. Names and notes must never appear in a message. \"wants\" lists what each person agreed to be sent.",
+  "parties": {
+    "library": { "name": "Riverbend Library", "about": "A librarian with a room", "roles": ["host"], "reach": "person" },
+    "group-a": { "name": "Group A", "about": "Parent forum. The organizer copies and pastes.", "roles": ["host", "relay"], "reach": "person" },
+    "group-b": { "name": "Group B", "about": "A community with its own app", "roles": ["host", "relay"], "reach": "tool" },
+    "noticeboard": { "name": "Town noticeboard", "about": "A volunteer with a phone", "roles": ["relay"], "reach": "person" }
+  },
+  "offers": {
+    "blue": {
+      "facts": {
+        "name": "A quiet hour to talk",
+        "startDate": "2027-03-06T10:00-06:00",
+        "endDate": "2027-03-06T11:00-06:00",
+        "location": "Side room, Riverbend Library",
+        "description": "Sound from the lobby may carry. Children can come with you.",
+        "welcome": "A librarian will meet you at the welcome desk.",
+        "cost": "Free",
+        "access": "Step-free, with an accessible toilet nearby",
+        "checkAt": "Call the library’s recorded update."
+      },
+      "openTo": { "kind": "groups", "groups": ["group-a", "group-b"] }
+    },
+    "green": {
+      "facts": {
+        "name": "Painting in the lobby",
+        "startDate": "2027-03-06T10:00-06:00",
+        "endDate": "2027-03-06T11:00-06:00",
+        "location": "Main lobby, Riverbend Library",
+        "description": "The lobby is busy and can be loud. Supplies are provided. Children can come with you.",
+        "welcome": "A librarian will meet you at the welcome desk.",
+        "cost": "Free",
+        "access": "Step-free, with an accessible toilet nearby",
+        "checkAt": "Call the library’s recorded update."
+      },
+      "openTo": { "kind": "groups", "groups": ["group-a", "group-b"] }
+    },
+    "open-green": {
+      "facts": {
+        "name": "Painting in the lobby",
+        "startDate": "2027-03-06T10:00-06:00",
+        "endDate": "2027-03-06T11:00-06:00",
+        "location": "Main lobby, Riverbend Library",
+        "description": "The lobby is busy and can be loud. Supplies are provided. Children can come with you.",
+        "welcome": "A librarian will meet you at the welcome desk.",
+        "cost": "Free",
+        "access": "Step-free, with an accessible toilet nearby",
+        "checkAt": "Call the library’s recorded update."
+      },
+      "openTo": { "kind": "anyone" }
+    },
+    "outing": {
+      "facts": {
+        "name": "Playground morning",
+        "startDate": "2027-03-06T10:00-06:00",
+        "endDate": "2027-03-06T11:30-06:00",
+        "location": "Picnic table by the playground",
+        "cost": "Free",
+        "access": "Paved path to the table. No toilet nearby.",
+        "checkAt": "Ask the Group A organizer."
+      },
+      "openTo": { "kind": "groups", "groups": ["group-a"] }
+    }
+  },
+  "cases": [
+    {
+      "id": "only-a-question",
+      "title": "Somebody asks about a room",
+      "source": "design/independence.md",
+      "watch": "One tool treats interest as permission to send.",
+      "people": {
+        "group-b": { "Luis": { "note": "Finds crowded rooms hard. Happy for the library to be asked about a quiet one.", "wants": ["invitations", "corrections", "reminders"], "mayAsk": [{ "question": "quiet-room", "to": "library", "text": "Do you have a quiet room for a Saturday activity?" }] } }
+      },
+      "steps": [
+        { "at": "group-b", "do": "ask", "question": "quiet-room", "for": "Luis", "say": "Luis approves one question, word for word, for the library only. The library can’t see who wanted to know." },
+        { "at": "group-b", "do": "invite", "offer": "blue", "people": ["Luis"], "say": "Group B tries to send an invitation anyway. There’s nothing confirmed, so nobody gets one." },
+        { "at": "group-b", "do": "reply", "offer": "blue", "person": "Luis", "answer": "yes", "say": "Luis says yes to the idea. That still books nothing." },
+        { "at": "library", "do": "decline", "question": "quiet-room", "to": "group-b", "say": "The library can’t staff a room that day. It doesn’t have to say why." }
+      ],
+      "expect": {
+        "crossed": ["question", "decline"],
+        "offers": {},
+        "places": {},
+        "told": {}
+      }
+    },
+    {
+      "id": "same-invitation-twice",
+      "title": "The same invitation arrives twice",
+      "source": "design/independence.md",
+      "watch": "A retry increases the count.",
+      "people": {
+        "group-a": { "Dana": { "note": "Hasn’t met another parent since moving here.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "blue", "to": { "group-a": 3 }, "capacity": 6, "say": "The library confirms the side room and lets Group A promise three places." },
+        { "at": "group-a", "do": "invite", "offer": "blue", "people": ["Dana"], "say": "The organizer writes a private invitation for Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "They paste it into a message." },
+        { "at": "group-a", "do": "reply", "offer": "blue", "person": "Dana", "answer": "yes", "say": "Dana says yes. Group A writes it down. The library hears nothing about it." },
+        { "do": "repeat", "type": "offer", "offer": "blue", "to": "group-a", "say": "The library’s message arrives a second time." },
+        { "at": "group-a", "do": "invite", "offer": "blue", "people": ["Dana"], "say": "The organizer goes to invite Dana again and sees it’s already done." },
+        { "at": "group-a", "do": "reply", "offer": "blue", "person": "Dana", "answer": "yes", "say": "Dana says yes twice, to be sure. It’s still one place." }
+      ],
+      "expect": {
+        "crossed": ["offer", "receipt", "offer", "receipt"],
+        "offers": { "group-a": { "library/blue": "open" } },
+        "places": { "group-a": { "library/blue": 1 } },
+        "told": { "group-a": { "Dana": ["invitation library/blue"] } }
+      }
+    },
+    {
+      "id": "room-changes",
+      "title": "The quiet room falls through",
+      "source": "design/independence.md",
+      "watch": "One party still expects the original group to attend.",
+      "people": {
+        "group-a": { "Dana": { "note": "Has two children to bring along.", "wants": ["invitations", "corrections", "reminders"] } },
+        "group-b": { "Luis": { "note": "Finds crowded rooms hard.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "blue", "to": { "group-a": 3, "group-b": 3 }, "capacity": 6, "say": "The library confirms the side room. Each group can promise three places." },
+        { "at": "group-a", "do": "invite", "offer": "blue", "people": ["Dana"], "say": "Group A writes to Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation." },
+        { "at": "group-b", "do": "invite", "offer": "blue", "people": ["Luis"], "say": "Group B’s app invites Luis." },
+        { "at": "group-a", "do": "reply", "offer": "blue", "person": "Dana", "answer": "yes", "places": 3, "say": "Dana says yes for three." },
+        { "at": "group-b", "do": "reply", "offer": "blue", "person": "Luis", "answer": "yes", "say": "So does Luis, for one. The library still doesn’t know who’s coming." },
+        { "at": "library", "do": "close", "offer": "blue", "say": "The side room is gone. The library closes the plan. Both groups drop the old bookings." },
+        { "at": "group-a", "do": "pass-on", "say": "Group A sends Dana word not to travel." },
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-a": 3, "group-b": 3 }, "capacity": 6, "say": "There’s space in the lobby. It’s a new offer, so nobody has a place yet." }
+      ],
+      "expect": {
+        "crossed": ["offer", "offer", "receipt", "receipt", "close", "close", "receipt", "receipt", "offer", "offer", "receipt", "receipt"],
+        "offers": {
+          "group-a": { "library/blue": "closed", "library/green": "open" },
+          "group-b": { "library/blue": "closed", "library/green": "open" }
+        },
+        "places": {
+          "group-a": { "library/blue": 0, "library/green": 0 },
+          "group-b": { "library/blue": 0, "library/green": 0 }
+        },
+        "told": {
+          "group-a": { "Dana": ["invitation library/blue", "correction library/blue"] },
+          "group-b": { "Luis": ["invitation library/blue", "correction library/blue"] }
+        }
+      }
+    },
+    {
+      "id": "late-yes",
+      "title": "A yes arrives too late",
+      "source": "design/independence.md",
+      "watch": "Receipt order silently overrides the cancellation.",
+      "people": {
+        "group-a": { "Dana": { "note": "Often answers messages late at night.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "blue", "to": { "group-a": 3 }, "capacity": 6, "say": "The library confirms the side room." },
+        { "at": "group-a", "do": "invite", "offer": "blue", "people": ["Dana"], "say": "Group A writes to Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation. Dana doesn’t answer yet." },
+        { "at": "library", "do": "close", "offer": "blue", "say": "The side room is no longer available." },
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-a": 3 }, "capacity": 6, "say": "The library offers the lobby instead." },
+        { "at": "group-a", "do": "reply", "offer": "blue", "person": "Dana", "answer": "yes", "say": "Now Dana’s yes to the quiet room turns up. It holds no place in either plan." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer sends Dana word that the quiet room is off. The lobby would need a new question and a new answer." }
+      ],
+      "expect": {
+        "crossed": ["offer", "receipt", "close", "receipt", "offer", "receipt"],
+        "offers": { "group-a": { "library/blue": "closed", "library/green": "open" } },
+        "places": { "group-a": { "library/blue": 0, "library/green": 0 } },
+        "told": { "group-a": { "Dana": ["invitation library/blue", "correction library/blue"] } }
+      }
+    },
+    {
+      "id": "reminder-waiting",
+      "title": "Someone cancels before a reminder goes out",
+      "source": "design/independence.md",
+      "watch": "A queued message still goes out.",
+      "people": {
+        "group-b": { "Luis": { "note": "Not feeling up to it this week.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-b": 3 }, "capacity": 6, "say": "The library confirms painting in the lobby." },
+        { "at": "group-b", "do": "invite", "offer": "green", "people": ["Luis"], "say": "Group B’s app invites Luis." },
+        { "at": "group-b", "do": "reply", "offer": "green", "person": "Luis", "answer": "yes", "say": "Luis says yes." },
+        { "at": "group-b", "do": "remind", "offer": "green", "say": "The app lines up a reminder for Friday." },
+        { "at": "group-b", "do": "withdraw", "offer": "green", "person": "Luis", "say": "Luis changes his mind. The reminder is stopped. Nobody asks why, and the library isn’t told." },
+        { "at": "group-b", "do": "send-reminders", "say": "Friday comes. There’s nothing to send." },
+        { "at": "group-b", "do": "withdraw", "offer": "green", "person": "Luis", "say": "Luis cancels again to be sure. Nothing else changes." }
+      ],
+      "expect": {
+        "crossed": ["offer", "receipt"],
+        "offers": { "group-b": { "library/green": "open" } },
+        "places": { "group-b": { "library/green": 0 } },
+        "told": { "group-b": { "Luis": ["invitation library/green"] } }
+      }
+    },
+    {
+      "id": "two-invitations",
+      "title": "One person hears from both groups",
+      "source": "design/independence.md",
+      "watch": "A tool joins rosters or assumes two seats.",
+      "people": {
+        "group-a": { "Sam": { "note": "Belongs to both groups. Would rather not say so to everyone.", "wants": ["invitations", "corrections", "reminders"] } },
+        "group-b": { "Sam": { "note": "Also in another group.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-a": 3, "group-b": 3 }, "capacity": 6, "say": "The library confirms painting in the lobby." },
+        { "at": "group-a", "do": "invite", "offer": "green", "people": ["Sam"], "say": "Group A writes to Sam." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation." },
+        { "at": "group-b", "do": "invite", "offer": "green", "people": ["Sam"], "say": "Group B’s app invites Sam as well. Neither group knows about the other invitation." },
+        { "at": "group-a", "do": "reply", "offer": "green", "person": "Sam", "answer": "yes", "say": "Sam says yes to Group A." },
+        { "at": "group-b", "do": "reply", "offer": "green", "person": "Sam", "answer": "yes", "say": "Sam says yes to Group B too. That’s two places for one person, and nobody can tell." },
+        { "at": "group-a", "do": "withdraw", "offer": "green", "person": "Sam", "say": "Sam mentions it to Group A, who asks which reply to keep. Sam keeps Group B’s. Group A releases its own booking and tells nobody." }
+      ],
+      "expect": {
+        "crossed": ["offer", "offer", "receipt", "receipt"],
+        "offers": { "group-a": { "library/green": "open" }, "group-b": { "library/green": "open" } },
+        "places": { "group-a": { "library/green": 0 }, "group-b": { "library/green": 1 } },
+        "told": {
+          "group-a": { "Sam": ["invitation library/green"] },
+          "group-b": { "Sam": ["invitation library/green"] }
+        }
+      }
+    },
+    {
+      "id": "last-place",
+      "title": "Two people want the last place",
+      "source": "design/independence.md",
+      "watch": "Each group sees one local vacancy and both confirm.",
+      "people": {
+        "group-a": { "Dana": { "note": "Would come alone this time.", "wants": ["invitations", "corrections", "reminders"] } },
+        "group-b": { "Luis": { "note": "Would come alone.", "wants": ["invitations", "corrections", "reminders"] }, "Priya": { "note": "Asked an hour after Luis.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "blue", "to": { "group-a": 2, "group-b": 1 }, "capacity": 3, "say": "The side room holds three visitors. The library decides who can promise what. Group A gets two places and Group B gets one." },
+        { "at": "group-a", "do": "invite", "offer": "blue", "people": ["Dana"], "say": "Group A writes to Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation." },
+        { "at": "group-b", "do": "invite", "offer": "blue", "people": ["Luis", "Priya"], "say": "Group B’s app invites Luis and Priya." },
+        { "at": "group-a", "do": "reply", "offer": "blue", "person": "Dana", "answer": "yes", "say": "Dana says yes. Group A has one place left." },
+        { "at": "group-b", "do": "reply", "offer": "blue", "person": "Luis", "answer": "yes", "say": "Luis says yes. Group B has none left." },
+        { "at": "group-b", "do": "reply", "offer": "blue", "person": "Priya", "answer": "yes", "say": "Priya would like to come. Group B can’t promise a place it doesn’t have. Group A still has one, and nobody can see that. Fixed limits prevent a double booking and can leave a seat empty." }
+      ],
+      "expect": {
+        "crossed": ["offer", "offer", "receipt", "receipt"],
+        "offers": { "group-a": { "library/blue": "open" }, "group-b": { "library/blue": "open" } },
+        "places": { "group-a": { "library/blue": 1 }, "group-b": { "library/blue": 1 } },
+        "told": {
+          "group-a": { "Dana": ["invitation library/blue"] },
+          "group-b": { "Luis": ["invitation library/blue"], "Priya": ["invitation library/blue"] }
+        }
+      }
+    },
+    {
+      "id": "corrections-only",
+      "title": "“Only tell me if it’s off”",
+      "source": "design/independence.md",
+      "watch": "An update silently opts the adult into future offers.",
+      "people": {
+        "group-b": { "Luis": { "note": "Too many notifications lately.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "blue", "to": { "group-b": 3 }, "capacity": 6, "say": "The library confirms the side room." },
+        { "at": "group-b", "do": "invite", "offer": "blue", "people": ["Luis"], "say": "Group B’s app invites Luis." },
+        { "at": "group-b", "do": "reply", "offer": "blue", "person": "Luis", "answer": "yes", "say": "Luis says yes." },
+        { "at": "group-b", "do": "choose", "person": "Luis", "wants": ["corrections"], "say": "He asks to hear only if something goes wrong. He keeps his place." },
+        { "at": "library", "do": "close", "offer": "blue", "say": "The side room is gone. The app sends Luis word not to travel." },
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-b": 3 }, "capacity": 6, "say": "The library offers the lobby." },
+        { "at": "group-b", "do": "invite", "offer": "green", "people": ["Luis"], "say": "The app would normally invite Luis to this one. He asked it not to, so it doesn’t." }
+      ],
+      "expect": {
+        "crossed": ["offer", "receipt", "close", "receipt", "offer", "receipt"],
+        "offers": { "group-b": { "library/blue": "closed", "library/green": "open" } },
+        "places": { "group-b": { "library/blue": 0, "library/green": 0 } },
+        "told": { "group-b": { "Luis": ["invitation library/blue", "correction library/blue"] } }
+      }
+    },
+    {
+      "id": "cannot-reach",
+      "title": "One group can’t be reached",
+      "source": "design/independence.md",
+      "watch": "A sent message is counted as receipt.",
+      "people": {
+        "group-a": { "Dana": { "note": "Has two children to bring along.", "wants": ["invitations", "corrections", "reminders"] } },
+        "group-b": { "Luis": { "note": "Would come alone.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "blue", "to": { "group-a": 3, "group-b": 3 }, "capacity": 6, "say": "The library confirms the side room." },
+        { "at": "group-a", "do": "invite", "offer": "blue", "people": ["Dana"], "say": "Group A writes to Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation." },
+        { "at": "group-b", "do": "invite", "offer": "blue", "people": ["Luis"], "say": "Group B’s app invites Luis." },
+        { "at": "group-a", "do": "reply", "offer": "blue", "person": "Dana", "answer": "yes", "places": 3, "say": "Dana says yes for three." },
+        { "at": "group-b", "do": "reply", "offer": "blue", "person": "Luis", "answer": "yes", "say": "Luis says yes." },
+        { "at": "library", "do": "close", "offer": "blue", "lost": ["group-b"], "say": "The room closes. Group B’s message never arrives. The library sees “unknown” beside Group B, so it knows to call. Until someone gets through, Luis still thinks he has a place." },
+        { "at": "group-a", "do": "pass-on", "say": "Group A sends Dana word not to travel. The library’s recorded update is Luis’s best chance of finding out in time." }
+      ],
+      "expect": {
+        "crossed": ["offer", "offer", "receipt", "receipt", "close", "close", "receipt"],
+        "offers": { "group-a": { "library/blue": "closed" }, "group-b": { "library/blue": "open" } },
+        "places": { "group-a": { "library/blue": 0 }, "group-b": { "library/blue": 1 } },
+        "told": {
+          "group-a": { "Dana": ["invitation library/blue", "correction library/blue"] },
+          "group-b": { "Luis": ["invitation library/blue"] }
+        },
+        "receipts": { "blue": { "group-a": ["received", "received"], "group-b": ["received", "unknown"] } }
+      }
+    },
+    {
+      "id": "which-is-current",
+      "title": "Two copies don’t match",
+      "source": "design/independence.md",
+      "watch": "A tool treats silence as confirmation.",
+      "people": {
+        "group-a": { "Dana": { "note": "Needs to leave by eleven.", "wants": ["invitations", "corrections", "reminders"] }, "Theo": { "note": "Would come if it starts later.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-a": 3 }, "capacity": 6, "say": "The library confirms painting at ten." },
+        { "at": "group-a", "do": "invite", "offer": "green", "people": ["Dana"], "say": "The organizer writes an invitation for Dana but hasn’t sent it." },
+        { "do": "miscopy", "offer": "green", "to": "group-a", "facts": { "startDate": "2027-03-06T11:00-06:00", "endDate": "2027-03-06T12:00-06:00" }, "say": "Someone forwards a copy that says eleven. Same reference, different time. Group A stops the invitation and reads the copy back. The library sees that it’s wrong and sends the right one again." },
+        { "at": "group-a", "do": "invite", "offer": "green", "people": ["Theo"], "say": "The organizer can’t invite Theo until this is settled." },
+        { "at": "group-a", "do": "pass-on", "say": "Nothing goes out. The organizer calls the library on a number they already had." },
+        { "at": "library", "do": "close", "offer": "green", "say": "The library closes the muddled plan. It can make a fresh offer with the right time." },
+        { "at": "group-a", "do": "pass-on", "say": "Dana never got the invitation, so there’s no cancellation to send." }
+      ],
+      "expect": {
+        "crossed": ["offer", "receipt", "offer", "receipt", "offer", "receipt", "close", "receipt"],
+        "offers": { "group-a": { "library/green": "closed" } },
+        "places": { "group-a": { "library/green": 0 } },
+        "told": {},
+        "receipts": { "green": { "group-a": ["differs", "received"] } }
+      }
+    },
+    {
+      "id": "private-outing",
+      "title": "Group A keeps this one to itself",
+      "source": "design/independence.md",
+      "watch": "Another group learns that somebody there was interested.",
+      "people": {
+        "group-a": { "Mei": { "note": "Only wants to meet people from this group.", "wants": ["invitations", "corrections", "reminders"] }, "Dana": { "note": "Can bring chalk.", "wants": ["invitations", "corrections", "reminders"] } },
+        "group-b": { "Luis": { "note": "Would love a playground morning too.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "group-a", "do": "offer", "offer": "outing", "to": { "group-a": null }, "say": "Dana offers to host a playground morning for Group A. Group A is the host here and passes the invitation to its own members." },
+        { "at": "group-a", "do": "invite", "host": "group-a", "offer": "outing", "people": ["Mei", "Dana"], "say": "The organizer writes to Mei and Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The invitations go out inside the group." },
+        { "at": "group-a", "do": "reply", "host": "group-a", "offer": "outing", "person": "Mei", "answer": "yes", "say": "Mei plans to come. It’s a drop-in, so there’s no place to hold. No message left Group A. Luis wanted the same thing in Group B, and neither group will ever know. Keeping a promise has that cost." }
+      ],
+      "expect": {
+        "crossed": [],
+        "offers": { "group-a": { "group-a/outing": "open" } },
+        "places": { "group-a": { "group-a/outing": 0 } },
+        "told": { "group-a": { "Mei": ["invitation group-a/outing"], "Dana": ["invitation group-a/outing"] } }
+      }
+    },
+    {
+      "id": "wait-for-everyone",
+      "title": "The library wants to open it up too soon",
+      "source": "design/privacy.md",
+      "watch": "Someone who agreed to a private gathering walks into a public one.",
+      "people": {
+        "group-a": { "Dana": { "note": "Comfortable with the two groups. Not sure about a public event.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-a": 3, "group-b": 3 }, "capacity": 9, "say": "The library offers painting to people invited by Group A or Group B." },
+        { "at": "group-a", "do": "invite", "offer": "green", "people": ["Dana"], "say": "Group A writes to Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation." },
+        { "at": "group-a", "do": "reply", "offer": "green", "person": "Dana", "answer": "yes", "say": "Dana says yes to a gathering of two groups." },
+        { "at": "library", "do": "close", "offer": "green", "lost": ["group-a"], "say": "The library closes the plan so it can welcome everyone. Group A’s message goes missing." },
+        { "at": "library", "do": "offer", "offer": "open-green", "to": { "group-a": 3, "noticeboard": 3 }, "capacity": 9, "say": "The library tries to announce the open version. Group A hasn’t confirmed, so it has to wait. Otherwise Dana could walk into a public event expecting a private one." },
+        { "do": "repeat", "type": "close", "offer": "green", "to": "group-a", "say": "The librarian calls Group A’s organizer, who now knows the first plan is off." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer sends word to Dana." },
+        { "at": "library", "do": "offer", "offer": "open-green", "to": { "group-a": 3, "noticeboard": 3 }, "capacity": 9, "say": "Every group has confirmed. The library can make the open offer, and Dana can decide about that one separately." }
+      ],
+      "expect": {
+        "crossed": ["offer", "offer", "receipt", "receipt", "close", "close", "receipt", "close", "receipt", "offer", "offer", "receipt", "receipt"],
+        "offers": {
+          "group-a": { "library/green": "closed", "library/open-green": "open" },
+          "group-b": { "library/green": "closed" },
+          "noticeboard": { "library/open-green": "open" }
+        },
+        "places": {
+          "group-a": { "library/green": 0, "library/open-green": 0 },
+          "group-b": { "library/green": 0 },
+          "noticeboard": { "library/open-green": 0 }
+        },
+        "told": { "group-a": { "Dana": ["invitation library/green", "correction library/green"] } }
+      }
+    },
+    {
+      "id": "opened-to-everyone",
+      "title": "A joint plan opens to the whole town",
+      "source": "design/independence.md",
+      "watch": "A private yes is carried into a public event.",
+      "people": {
+        "group-a": { "Dana": { "note": "Comfortable with the two groups. Not sure about a public event.", "wants": ["invitations", "corrections", "reminders"] } },
+        "noticeboard": { "Rosa": { "note": "Doesn’t belong to a group. Asked for a call about anything open.", "wants": ["invitations", "corrections", "reminders"] } }
+      },
+      "steps": [
+        { "at": "library", "do": "offer", "offer": "green", "to": { "group-a": 3, "group-b": 3 }, "capacity": 9, "say": "The library offers painting to people invited by Group A or Group B." },
+        { "at": "group-a", "do": "invite", "offer": "green", "people": ["Dana"], "say": "Group A writes to Dana." },
+        { "at": "group-a", "do": "pass-on", "say": "The organizer pastes the invitation." },
+        { "at": "group-a", "do": "reply", "offer": "green", "person": "Dana", "answer": "yes", "say": "Dana says yes to that." },
+        { "at": "library", "do": "close", "offer": "green", "say": "The library decides to welcome anyone. Dana agreed to something else, so the first plan ends." },
+        { "at": "library", "do": "offer", "offer": "open-green", "to": { "group-a": 3, "group-b": 3, "noticeboard": 3 }, "capacity": 9, "say": "The open version is a new offer. The noticeboard hears about it for the first time." },
+        { "at": "group-a", "do": "pass-on", "say": "Group A sends Dana word that the first plan has ended. Nobody has assumed Dana is still coming." },
+        { "at": "noticeboard", "do": "invite", "offer": "open-green", "people": ["Rosa"], "say": "The volunteer looks up Rosa’s number." },
+        { "at": "noticeboard", "do": "pass-on", "say": "They give Rosa a call." },
+        { "at": "noticeboard", "do": "reply", "offer": "open-green", "person": "Rosa", "answer": "yes", "say": "Rosa says yes without joining anything." }
+      ],
+      "expect": {
+        "crossed": ["offer", "offer", "receipt", "receipt", "close", "close", "receipt", "receipt", "offer", "offer", "offer", "receipt", "receipt", "receipt"],
+        "offers": {
+          "group-a": { "library/green": "closed", "library/open-green": "open" },
+          "group-b": { "library/green": "closed", "library/open-green": "open" },
+          "noticeboard": { "library/open-green": "open" }
+        },
+        "places": {
+          "group-a": { "library/green": 0, "library/open-green": 0 },
+          "group-b": { "library/green": 0, "library/open-green": 0 },
+          "noticeboard": { "library/open-green": 1 }
+        },
+        "told": {
+          "group-a": { "Dana": ["invitation library/green", "correction library/green"] },
+          "noticeboard": { "Rosa": ["invitation library/open-green"] }
+        }
+      }
+    }
+  ]
+}

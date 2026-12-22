@@ -7,7 +7,7 @@
 | Responsibility | Current position |
 | --- | --- |
 | Repository publication | Andrew Sampson maintains the discussion text. The family story describes his role in starting Our Circle. Record that interest when weighing any proposal involving the platform. |
-| Community review and independent technical review | Roles unfilled. No substantive rule has been adopted. |
+| Community review and independent technical review | Roles unfilled. No substantive rule has been adopted. [Draft 0](protocol/README.md) is one author’s unreviewed proposal. |
 | Local oversight, paid advisors and private incident response | To be established and tested locally before involving participants. Public issues are for fiction only. |
 | Open decisions | Whether repeated coordination helps, whether any technical rule is needed and what reuse terms should cover each kind of material. |
 
@@ -56,6 +56,8 @@ Do not put participant information, raw interviews, private disputes, incident r
 | Experimental implementation | Runnable software tied to a documented revision, with repeatable steps, limitations and synthetic inputs. |
 | Observation | A specific result with method, setting, date, scope and known uncertainty. External studies retain their original context. |
 | Validated finding | A bounded claim checked independently against stated criteria, with methods, limitations, contrary evidence and review recorded. If a claim needs replication and has none, retain the observation label. |
+
+For [Draft 0](protocol/README.md), the messages and rules are a proposal, the model and its tests are an experimental implementation, and the [walkthrough](https://themissing.network/protocol/) is an illustration. None of them is an observation about real groups.
 
 Apply labels to individual claims. A working demo does not validate a social outcome. An interoperability test can support a narrow technical claim about two versions while the usefulness of the underlying invitation remains unknown.
 

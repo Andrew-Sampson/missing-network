@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who would know what? | The Missing Network</title>
+<link rel="canonical" href="https://themissing.network/protocol/">
+<meta name="description" content="Step through a fictional Saturday and see which messages would cross between a library and local groups, and what would stay private.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Missing Network">
+<meta property="og:url" content="https://themissing.network/protocol/">
+<meta property="og:title" content="Who would know what?">
+<meta property="og:description" content="Step through a fictional Saturday and see which messages would cross between a library and local groups, and what would stay private.">
+<meta property="og:image" content="https://themissing.network/assets/network-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="A penguin in a red scarf faces two others across the water near a library. What if no one had to go first?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="simulator.css">
+<script defer src="data.js"></script>
+<script defer src="model.js"></script>
+<script defer src="simulator.js"></script>
+</head>
+<body class="simulator">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="">The Missing Network</a>
+<a class="draft-link" href="https://github.com/Andrew-Sampson/missing-network/tree/main/protocol">Read the draft</a>
+</header>
+<main id="main" class="wrap">
+<div class="opening">
+<h1>Who would know what?</h1>
+<p>A library confirms a room. Local groups invite their own people. Step through a fictional Saturday to see which messages cross the water between them, and what stays on each page.</p>
+</div>
+
+<form class="setup" id="setup">
+<label class="situation"><span>Situation</span><select id="situation"></select></label>
+<fieldset><legend>Whose page can you see?</legend><div id="seats"></div></fieldset>
+</form>
+
+<div class="controls">
+<button class="pill" id="next" type="button">Start</button>
+<button id="back" type="button">Back</button>
+<span id="count"></span>
+</div>
+<p class="narration" id="narration" aria-live="polite"></p>
+<noscript><p class="narration">This page needs JavaScript. You can <a href="https://github.com/Andrew-Sampson/missing-network/blob/main/protocol/cases.json">read the same situations on GitHub</a>.</p></noscript>
+
+<div class="water" id="water">
+<section class="crossing" aria-labelledby="crossing-title"><h2 id="crossing-title">In the water</h2><div id="messages"></div></section>
+<div class="floes" id="floes"></div>
+</div>
+<p class="small">Everyone here is fictional. Nothing is saved or sent.</p>
+
+<section class="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">Could the library tell?</h2>
+<p id="compare-lead"></p>
+<div id="answers"></div>
+<p class="verdict" id="verdict"></p>
+</section>
+
+<section class="kinds" aria-labelledby="kinds-title">
+<h2 id="kinds-title">Five things a group or host can say</h2>
+<dl>
+<div><dt>Question</dt><dd>Could this work? It books nothing.</dd></div>
+<div><dt>Offer</dt><dd>The host has confirmed a time, a place, the cost and who can come. An offer never changes.</dd></div>
+<div><dt>Close</dt><dd>That offer is over. If there’s another plan, it arrives as a new offer and everyone chooses again.</dd></div>
+<div><dt>Decline</dt><dd>We can’t take this one on. No reason needed.</dd></div>
+<div><dt>Receipt</dt><dd>The organizer has the message. For an offer, it reads back what arrived, so the host can catch a bad copy. It doesn’t say whether any member has seen it.</dd></div>
+</dl>
+<p>There’s no message for a name, a reply or a headcount. Every message also works as plain words, so a group can take part with an app, a pasted post, a phone or a sheet of paper.</p>
+</section>
+
+<section class="status" aria-labelledby="status-title">
+<h2 id="status-title">Can you break it?</h2>
+<p>Draft 0 is an unreviewed proposal. It was written before anyone tried the paper exercises, and nobody has shown that a shared rule is needed. No live integrations exist. A fictional situation that goes wrong would help more than agreement.</p>
+<div class="actions"><a class="pill" href="https://github.com/Andrew-Sampson/missing-network/issues">Describe a problem on GitHub</a>
+<a href="https://github.com/Andrew-Sampson/missing-network/tree/main/protocol">Read the draft</a></div>
+</section>
+</main>
+<footer class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="">The Missing Network</a>
+<span>An independent project by Andrew Sampson</span>
+<div class="footer-links"><a href="https://github.com/Andrew-Sampson/missing-network">GitHub</a></div>
+</footer>
+</body></html>

@@ -14,7 +14,7 @@ The idea behind the proposed **open coordination protocol** is simple. People co
 
 [**Try a Saturday at the library →**](https://themissing.network/#demo) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Try the paper exercise](practice/rehearsal.md)
 
-> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is no agreed specification, experimental protocol implementation, interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
+> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is an [early draft of the messages](protocol/README.md) with a small model for testing its rules. Nobody else has reviewed or adopted it. There is no interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
 
 ## One Saturday, one gathering
 
@@ -83,6 +83,8 @@ A phone call might bring four groups together. Now imagine that one uses an app,
 
 Those are questions for a **proposed open coordination protocol**. The first step is to try the work by hand, learn where it breaks down and check whether existing tools already solve the problem.
 
+To give people something specific to disagree with, there’s a [draft of five messages and six rules](protocol/README.md). It was written before that evidence exists. [Step through thirteen fictional situations](https://themissing.network/protocol/) to see what each group would learn, or read [how Facebook groups, apps, libraries and phones could take part](protocol/platforms.md).
+
 The [library illustration](https://themissing.network/#demo) explores one part of that work. A librarian asks two familiar groups about a staffed Saturday hour. Could a room work for parents who want to paint with their children and someone who needs quiet? If it’s still too noisy, separate activities may work better. If the room closes, an earlier yes cannot carry over to a different plan.
 
 ## What would make working together worthwhile?
@@ -105,18 +107,20 @@ The proposed first study focuses on parents and caregivers raising children with
 | Could people take part, and who did the work? | [Proposed feasibility study](practice/pilot.md) |
 | Could a neighbor infer who asked? | [Privacy and permission](design/privacy.md) |
 | When would different tools need a common rule? | [Independent operation and compatibility cases](design/independence.md) |
+| Can you find a situation the draft gets wrong? | [Draft 0 and its test cases](protocol/README.md) |
 | Who can challenge a decision or pause a trial? | [Governance proposal](GOVERNANCE.md) |
 
 [Open an issue](https://github.com/Andrew-Sampson/missing-network/issues) with a fictional example of a plan that fails, the ordinary workaround and the step it cannot solve. Leave out names, real messages, personal histories and incident reports.
 
-## Run the two illustrations locally
+## Run the illustrations locally
 
 | Experience | Source | What you can try |
 | --- | --- | --- |
 | [The Missing Network](https://themissing.network/) | [`site/`](site/) | Ask for a quiet room, decline the invitation or see what happens when Saturday doesn’t work. |
 | [The Penguin Problem](https://thepenguinproblem.org/) | [`penguins/`](penguins/) | Hear what each penguin is waiting for and give them a shared signal. |
+| [Who would know what?](https://themissing.network/protocol/) | [`protocol/`](protocol/) | Sit in the librarian’s seat. See what happens when a message goes missing, and whether the library could tell who said yes. |
 
-Both sites use HTML, CSS, JavaScript and SVG. The walkthrough uses local rules. It has no accounts, registration service, live matching, AI calls or analytics. It saves no preferences, books no rooms and sends no invitations.
+Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules. They have no accounts, registration service, live matching, AI calls or analytics. They save no preferences, book no rooms and send no invitations.
 
 ## Build
 
@@ -127,7 +131,7 @@ node build.cjs site
 node build.cjs penguins
 ```
 
-Each command replaces its own output folder. Open `dist/site/index.html` or `dist/penguins/index.html` in a browser. Links between the two sites open their public URLs.
+Each command replaces its own output folder. Open `dist/site/index.html`, `dist/site/protocol/index.html` or `dist/penguins/index.html` in a browser. Links between them open their public URLs.
 
 | Domain | Cloudflare Pages build command | Output |
 | --- | --- | --- |
@@ -138,6 +142,6 @@ Both builds use artwork from `site/assets` and include their own social preview 
 
 ## Tests
 
-Run `node tests/check.cjs` to build both sites and check social metadata and PNG dimensions. Open `tests/check.html` in a browser to test the walkthrough, story, link destinations, focus restoration and layout at widths from 320 to 1920 pixels.
+Run `node tests/check.cjs` to test the draft’s rules, build both sites and check social metadata and PNG dimensions. Use Node 22 or later. For the draft alone, run `node tests/protocol.cjs`. Open `tests/check.html` in a browser to test both walkthroughs, the story, link destinations, focus restoration and layout at widths from 320 to 1920 pixels.
 
 For a manual keyboard check, use Tab, Enter, Space and Escape to navigate the main menu, dialogs and demo. Select all three penguins, give the signal, and continue to the library link. Repeat with reduced motion enabled.

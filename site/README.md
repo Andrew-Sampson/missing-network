@@ -7,6 +7,7 @@ Open `index.html` locally to use the demo. For deployment, run `node build.cjs s
 - `index.html` contains the home page, network diagram, family story, proposed pilot and initial form.
 - `style.css` defines the layout and reduced-motion rules.
 - `site.js` handles the fictional invitation, network interactions, menu and dialogs.
+- `../protocol/` contains the message draft and its walkthrough. The site build publishes the walkthrough at `/protocol/` with this folder’s `style.css` and penguins.
 - `assets/` contains SVGs for the two sites. The five `network-*.svg` files belong to the main site.
 
 ## Illustrations

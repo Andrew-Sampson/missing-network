@@ -1,4 +1,5 @@
-// Run both production builds, then generate a self-contained browser test page.
+// Check the draft's rules, run both production builds, then generate a self-contained browser test page.
+require('./protocol.cjs');
 const { execFileSync } = require('node:child_process');
 const { readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
@@ -56,7 +57,20 @@ const storySource = read('index.html')
   .replace('</body>', () => '<script>' + read('story.js') + '</script></body>')
   .replace(/assets\/[\w-]+\.svg/g, file => 'data:image/svg+xml;base64,' + readFileSync(path.join(penguins, file)).toString('base64'));
 
-async function check(source, storySource, story, demo) {
+const protocol = path.join(root, 'dist/site/protocol');
+const readDraft = file => readFileSync(path.join(protocol, file), 'utf8');
+const draftPage = readDraft('index.html');
+for (const file of ['../style.css', 'simulator.css', 'data.js', 'model.js', 'simulator.js']) {
+  const version = require('node:crypto').createHash('sha256').update(readFileSync(path.join(protocol, file))).digest('hex').slice(0, 12);
+  assert(draftPage.includes('"' + file + '?v=' + version + '"'), 'Missing asset version for ' + file);
+}
+const draftSource = draftPage
+  .replace(/<link rel="stylesheet" href="([\w./]+)\?v=[a-f0-9]+">/g, (_, file) => '<style>' + readDraft(file) + '</style>')
+  .replace(/<script defer src="[\w.]+\?v=[a-f0-9]+"><\/script>\n/g, '')
+  .replace('</body>', () => ['data.js', 'model.js', 'simulator.js'].map(file => '<script>' + readDraft(file) + '</script>').join('') + '</body>')
+  .replace(/\.\.\/assets\/[\w-]+\.svg/g, file => 'data:image/svg+xml;base64,' + readFileSync(path.join(protocol, file)).toString('base64'));
+
+async function check(source, storySource, draftSource, story, demo) {
   const output = document.querySelector('pre');
   const frame = document.querySelector('iframe');
   const viewports = [
@@ -110,6 +124,7 @@ async function check(source, storySource, story, demo) {
       expect(get('#demo + #network + #story') && d.querySelectorAll('#demo details').length === 3, 'network placement');
       expect(get('nav a[href="#demo"] + a[href="#network"] + a[href="#story"]'), 'network navigation');
       expect(get('#network a[href="https://github.com/Andrew-Sampson/missing-network"]'), 'network project link');
+      expect(get('#network a[href="https://themissing.network/protocol/"]'), 'draft link');
       expect(get('#network .network-status').textContent.includes('No live integrations exist yet.'), 'proposal disclosure');
       if (width <= 800) {
         get('.menu').focus();
@@ -192,6 +207,69 @@ async function check(source, storySource, story, demo) {
       expect(d.activeElement === get('#visit') && get('#visit').href === demo, 'demo focus and link');
       click('#reset');
       expect(d.activeElement === get('h1') && get('#visit').hidden, 'restart focus');
+      // Step through every situation in the draft, then sit in one seat.
+      const drafted = new Promise(resolve => frame.onload = resolve);
+      frame.srcdoc = draftSource;
+      await drafted;
+      d = frame.contentDocument;
+      const { cases, parties } = frame.contentWindow.draft0Cases;
+      const crossed = () => get('#messages').textContent;
+      const choose = id => {
+        get('#situation').value = id;
+        get('#situation').dispatchEvent(new frame.contentWindow.Event('change'));
+      };
+      expect([...d.images].every(img => img.naturalWidth), 'draft illustrations');
+      expect(get('#main .status').textContent.includes('No live integrations exist.'), 'draft disclosure');
+      for (const { id, watch, steps, people } of cases) {
+        choose(id);
+        get('#next').focus();
+        const top = Math.round(get('#next').getBoundingClientRect().top + frame.contentWindow.scrollY);
+        for (let i = 1; i <= steps.length; i++) {
+          click('#next');
+          expect(get('#count').textContent === i + ' of ' + steps.length, id + ' step count');
+          expect(get('#narration').textContent === steps[i - 1].say, id + ' narration');
+          expect(d.activeElement === get('#next'), id + ' keeps focus');
+          expect(Math.round(get('#next').getBoundingClientRect().top + frame.contentWindow.scrollY) === top, id + ' moves the button');
+          expect(!/\b(false|undefined|null|NaN)\b/.test(get('#main').textContent), id + ' stray text');
+          for (const name of Object.values(people).flatMap(Object.keys)) expect(!crossed().includes(name), id + ' names ' + name);
+        }
+        expect(get('.compare').hidden || get('#verdict').textContent.includes('same either way'), id + ' comparison');
+        click('#back');
+        expect(get('#count').textContent === steps.length - 1 + ' of ' + steps.length, id + ' back');
+        // From one seat, nothing on the page may show another party's people.
+        for (const seat of Object.keys(parties)) {
+          click('[name=seat][value=' + seat + ']');
+          const mine = Object.keys(people[seat] || {});
+          const theirs = Object.entries(people).filter(([party]) => party !== seat).flatMap(([, group]) =>
+            Object.entries(group).flatMap(([name, { note }]) => mine.includes(name) ? [note] : [name, note]));
+          choose(id);
+          for (let i = 0; i <= steps.length; i++) {
+            const shown = get('#main').textContent;
+            expect(!shown.includes(watch), id + ' gives the story away to ' + seat);
+            for (const secret of theirs) expect(!shown.split(/\b/).includes(secret) && !(secret.includes(' ') && shown.includes(secret)), id + ' shows ' + seat + ' “' + secret + '”');
+            expect(!/\b(false|undefined|null|NaN)\b/.test(shown), id + ' stray text from ' + seat);
+            expect([...d.querySelectorAll('.plan-title')].every(title => title.querySelector('strong')?.textContent), id + ' names every plan for ' + seat);
+            if (i < steps.length) click('#next');
+          }
+        }
+        click('[name=seat][value=all]');
+      }
+      choose('which-is-current');
+      for (let i = 0; i < 3; i++) click('#next');
+      const read = [...d.querySelectorAll('#messages details')];
+      expect(read.length === 2 && read[0].open && !read[1].open, 'only the bad copy is opened');
+      choose('cannot-reach');
+      expect(!get('.compare').hidden, 'comparison');
+      for (let i = 0; i < 7; i++) click('#next');
+      expect(crossed().includes('This never arrived.'), 'a lost message is marked');
+      for (const seat of Object.keys(parties)) {
+        click('[name=seat][value=' + seat + ']');
+        expect(d.querySelectorAll('.floe[data-covered=true]').length === 3, 'covers the other pages');
+        expect(get('.compare').hidden, 'no comparison from one seat');
+        expect(!crossed().includes('This never arrived.'), 'nobody can see a message go missing');
+        expect(get('#floes').textContent.includes('Luis') === (seat === 'group-b'), 'only Group B knows Luis');
+        expect(get('#floes').textContent.includes('Dana') === (seat === 'group-a'), 'only Group A knows Dana');
+      }
       output.textContent += size + ' passed\n';
     } catch (error) {
       output.textContent += size + ' FAILED ' + error.message + '\n';
@@ -202,4 +280,4 @@ async function check(source, storySource, story, demo) {
 }
 writeFileSync(path.join(__dirname, 'check.html'),
   '<!doctype html><meta charset="utf-8"><title>Walkthrough checks</title><pre></pre><iframe></iframe><script>(' +
-  check.toString() + ')(...' + JSON.stringify([source, storySource, story, demo]).replaceAll('<', '\\u003c') + ')</script>');
+  check.toString() + ')(...' + JSON.stringify([source, storySource, draftSource, story, demo]).replaceAll('<', '\\u003c') + ')</script>');
