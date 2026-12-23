@@ -3,7 +3,7 @@ const path=(f,d)=>'<path fill="'+f+'" d="'+d+'"/>', group=(x,y,s,g,flip=1)=>'<g 
 let seed=34562;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),R=(n)=>Math.floor(n*rnd())
 const navy='#102f49',a='#ffac31',white='#fffef9',teal='#008e89',red='#f55740'
 function bird(style=0){
-const c=[red,teal,'#ffb726'][style],d=['#cf382a','#006b71','#ec8d1b'][style]
+const c=[red,teal,'#ffb726','#8468bd'][style],d=['#cf382a','#006b71','#ec8d1b','#654b9b'][style]
 return E(19,-4,20,6,'#eb881c')+E(-10,-4,21,7,a)+
 path(navy,'M-39-90C-38-146 41-143 42-94C42-69 62-26 32-10C12 1-25 0-39-16C-55-32-40-64-39-90Z')+
 path(white,'M-21-46C-17-58-5-69-5-85C-5-110 37-113 41-86C44-62 58-27 29-14C-1-2-34-18-21-46Z')+
@@ -12,15 +12,15 @@ E(22,-89,5.3,6.3,navy)+E(23.5,-91,1.7,1.9,white)+E(12,-77,7.5,4.2,'#ffb699')+
 path('#ee8125','M39-89Q54-87 64-80Q50-74 39-75Z')+path(a,'M39-89Q54-87 64-80L39-81Z')+
 path('#0a243c','M-27-66Q-59-58-57-26Q-56-17-46-23Q-30-30-19-58Z')+
 path('#173b58','M-28-66Q-51-61-56-28Q-44-28-20-61Z')+
-(style===3?
-E(-6,-141,17,14,'#8fa6b8')+path('#8fa6b8','M-38-104Q-37-141-2-141Q28-140 39-111Q18-128-4-126Q-26-122-38-104Z')+
-'<g fill="none" stroke="'+a+'" stroke-width="3.4"><circle cx="22" cy="-89" r="11"/><path d="M11-91L-27-99M33-91L41-93"/></g>':style===0?
+(style===0?
 path(d,'M-37-67Q-46-59-80-49L-72-34Q-56-42-33-55Z')+
 path(c,'M-36-64C-60-94-73-62-98-76L-94-55C-72-45-60-75-39-50Z')+
 path('#ff9a6a','M-88-71L-83-53L-79-54L-84-71Z')+
 path(d,'M-40-66Q-4-50 44-66L44-56Q4-41-43-56Z')+
 path(c,'M-42-75Q-6-62 42-73Q47-74 46-59Q3-46-43-60Q-47-70-42-75') :
-'<g transform="rotate(6 0 -112)">'+E(-8,-153,12,12,c)+path(c,'M-44-110Q-35-148-2-147Q29-147 41-111Z')+
+// Joan wears glasses, tucked under the hat.
+(style===3?'<g fill="none" stroke="'+a+'" stroke-width="3.2"><circle cx="22" cy="-88" r="10.5"/><path d="M12-91L-30-104M32-91L41-94"/></g>':'')+
+'<g transform="'+(style===3?'translate(0 -2) ':'')+'rotate(6 0 -112)">'+E(-8,-153,12,12,c)+path(c,'M-44-110Q-35-148-2-147Q29-147 41-111Z')+
 path(d,'M-44-110Q-35-148-2-147Q-21-139-23-111Z')+
 '<rect x="-48" y="-119" width="93" height="19" rx="8" fill="'+c+'"/>'+rep(11,i=>'<rect x="'+(-40+7.6*i)+'" y="-115" width="3" height="10" rx="1.5" fill="'+white+'" opacity=".55"/>')+'</g>')}
 for(let i=0;i<3;i++)write(['poppy','pip','kit'][i],bird(i),i?'-61 -168 128 174':'-102 -135 170 142')

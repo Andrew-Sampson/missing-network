@@ -13,7 +13,7 @@ Open `index.html` locally to see the site, or `saturday/index.html` to play the 
 
 ## Illustrations
 
-Poppy wears the red scarf, Kit the yellow hat and Pip the teal hat. In One Saturday, Poppy is you, Kit is Sam, Pip is Priya and Joan wears glasses. From this directory, run `node illustrations.cjs` to regenerate the SVGs, including the islands and lighthouse drawn in `network-art.cjs`. This overwrites manual edits to those files.
+Poppy wears the red scarf, Kit the yellow hat and Pip the teal hat. In One Saturday, Poppy is you, Kit is Sam, Pip is Priya and Joan wears a purple hat and glasses. From this directory, run `node illustrations.cjs` to regenerate the SVGs, including the islands and lighthouse drawn in `network-art.cjs`. This overwrites manual edits to those files.
 
 ## Offline copy
 
