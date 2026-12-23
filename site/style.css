@@ -14,7 +14,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 img{display:block}
 [hidden]{display:none!important}
 .sky{position:relative;isolation:isolate;overflow:hidden;height:54.1vw;background:#fff}
-.scene{width:100%;position:absolute;bottom:-1px;z-index:-1}
+.scene{width:100%;aspect-ratio:1440/780;position:absolute;bottom:-1px;z-index:-1}
 header,footer,nav,.brand,.actions,.pill,.play,.little{display:flex;align-items:center}
 header{margin:auto;width:88%;height:7.7vw;justify-content:space-between;position:relative;z-index:2}
 .brand{font-size:1.58vw;letter-spacing:-.033em;line-height:1.1;font-weight:700;gap:.6vw}
@@ -47,7 +47,7 @@ h2{font-size:clamp(35px,3.48vw,60px);text-wrap:balance}
 .demo{padding:88px 0;background:var(--pale)}
 .lead{max-width:760px}
 .tonight{position:relative;max-width:1040px;margin:42px auto 16px;border-radius:30px;overflow:hidden;background:#0a1540;text-align:left}
-.tonight>img{width:100%}
+.tonight>img{width:100%;aspect-ratio:1100/560}
 .unsent{position:absolute;right:4.5%;bottom:8%;width:43%;color:#fff}
 .unsent>span{font-weight:600;color:#c3d2f3;font-size:16px}
 .unsent .post{background:#fff;color:var(--ink);border-radius:18px;padding:15px 18px;margin:8px 0 18px;font-size:19px;line-height:1.4}
