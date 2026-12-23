@@ -126,7 +126,7 @@ The proposed first study focuses on parents and caregivers raising children with
 
 The [example app](example/README.md) isn’t on either website. To try it, run `node example/demo.js`.
 
-Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules, and the AI’s replies in One Saturday were written ahead of time. They have no accounts, registration service, live matching, AI calls or analytics. They save no preferences, book no rooms and send no invitations.
+Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules, and the AI’s replies in One Saturday were written ahead of time. They have no accounts, registration service, live matching or AI calls. They save no preferences, book no rooms and send no invitations. On the live sites, Cloudflare counts visits and measures page speed. It isn’t told which answers people pick.
 
 ## Build
 

@@ -12,7 +12,7 @@
 
   async function tell(ui) {
     ui.look('home', 'night');
-    await ui.say({ title: 'What if no one had to go first?', text: 'Spend a few days as a parent who could use some company. It takes about three minutes.', note: 'The story is made up, and the AI’s replies were written ahead of time. Nothing you tap is saved or sent.' }, { go: 'Start on Tuesday night' });
+    await ui.say({ title: 'What if no one had to go first?', text: 'Spend a few days as a parent who could use some company. It takes about three minutes.', note: 'The story is made up, and the AI’s replies were written ahead of time. Your answers aren’t saved or sent, though we do count visits.' }, { go: 'Start on Tuesday night' });
 
     // Tuesday. The post you never send.
     const tapped = await ui.write({ name: 'Riverbend Parents', about: 'Facebook group', faces: ['group'] }, 'Tuesday, 9:47 p.m.', words, { erase: 'Delete', post: 'Post' });
