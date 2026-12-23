@@ -1,12 +1,13 @@
-// Check the draft's rules, run both production builds, then generate a self-contained browser test page.
+// Check the draft's rules and the example app, run both production builds, then generate a self-contained browser test page.
 require('./protocol.cjs');
 const { execFileSync } = require('node:child_process');
 const { readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const site = path.join(root, 'site');
+for (const test of ['story.cjs', 'example.cjs']) execFileSync(process.execPath, [path.join(__dirname, test)], { stdio: 'inherit' });
 const assert = require('node:assert/strict');
-const demo = 'https://themissing.network/#demo';
+const demo = 'https://themissing.network/saturday/';
 const story = 'https://thepenguinproblem.org/';
 const previews = [];
 for (const [project, url] of [['site', new URL(demo).origin + '/'], ['penguins', story]]) {
@@ -70,7 +71,23 @@ const draftSource = draftPage
   .replace('</body>', () => ['data.js', 'model.js', 'simulator.js'].map(file => '<script>' + readDraft(file) + '</script>').join('') + '</body>')
   .replace(/\.\.\/assets\/[\w-]+\.svg/g, file => 'data:image/svg+xml;base64,' + readFileSync(path.join(protocol, file)).toString('base64'));
 
-async function check(source, storySource, draftSource, story, demo) {
+const week = path.join(root, 'dist/site/saturday');
+const readWeek = file => readFileSync(path.join(week, file), 'utf8');
+const weekPage = readWeek('index.html');
+for (const file of ['style.css', 'story.js', 'scene.js', 'stage.js']) {
+  const version = require('node:crypto').createHash('sha256').update(readFileSync(path.join(week, file))).digest('hex').slice(0, 12);
+  assert(weekPage.includes('"' + file + '?v=' + version + '"'), 'Missing asset version for ' + file);
+}
+const weekCard = readFileSync(path.join(root, 'dist/site/assets/saturday-social.png'));
+assert.deepEqual([weekCard.readUInt32BE(16), weekCard.readUInt32BE(20)], [1200, 627]);
+// The checks don't wait for typing, and measure things where they come to rest.
+const weekSource = weekPage
+  .replace(/<link rel="stylesheet" href="style\.css\?v=[a-f0-9]+">/, () => '<style>' + readWeek('style.css') + '*{animation:none!important;transition:none!important}</style>')
+  .replace(/<script defer src="[\w.]+\?v=[a-f0-9]+"><\/script>\n/g, '')
+  .replace('</body>', () => '<script>globalThis.pace = 0</script>' + ['story.js', 'scene.js', 'stage.js'].map(file => '<script>' + readWeek(file) + '</script>').join('') + '</body>')
+  .replace(/\.\.\/assets\/[\w-]+\.svg/g, file => 'data:image/svg+xml;base64,' + readFileSync(path.join(week, file)).toString('base64'));
+
+async function check(source, storySource, draftSource, weekSource, story, demo) {
   const output = document.querySelector('pre');
   const frame = document.querySelector('iframe');
   const viewports = [
@@ -109,13 +126,13 @@ async function check(source, storySource, draftSource, story, demo) {
       }
     };
     const click = selector => { get(selector).click(); fits(); };
-    const panel = text => expect(get('#panel').textContent.includes(text), text);
     try {
       fits();
       expect([...d.images].every(img => img.naturalWidth), 'illustrations');
       expect([...d.links].every(a => !a.hash || d.getElementById(a.hash.slice(1))), 'anchors');
-      expect(get('.intro .actions a:first-child').getAttribute('href') === '#demo', 'primary action');
+      expect(get('.intro .actions a:first-child').getAttribute('href') === 'https://themissing.network/saturday/', 'primary action');
       expect(get('.intro .play').href === story, 'story link');
+      expect(get('#demo .unsent .pill').href === 'https://themissing.network/saturday/', 'way into the story');
       expect(get('.byline a').getAttribute('aria-label').includes('LinkedIn'), 'profile label');
       expect(get('.byline a').href === 'https://www.linkedin.com/in/andrew-r-sampson/', 'profile destination');
       expect(get('.byline a').href === get('footer a[href*="linkedin.com"]').href, 'footer profile');
@@ -125,6 +142,7 @@ async function check(source, storySource, draftSource, story, demo) {
       expect(get('nav a[href="#demo"] + a[href="#network"] + a[href="#story"]'), 'network navigation');
       expect(get('#network a[href="https://github.com/Andrew-Sampson/missing-network"]'), 'network project link');
       expect(get('#network a[href="https://themissing.network/protocol/"]'), 'draft link');
+      expect(get('#your-town h3'), 'where the story ends up');
       expect(get('#network .network-status').textContent.includes('No live integrations exist yet.'), 'proposal disclosure');
       if (width <= 800) {
         get('.menu').focus();
@@ -143,28 +161,6 @@ async function check(source, storySource, draftSource, story, demo) {
       click('#penguins .close');
       expect(!get('#penguins').open, 'close penguins');
       expect(d.activeElement === get('.explain'), 'explanation focus');
-      click('[name=time]');
-      click('#next');
-      panel('Saturday won’t work');
-      click('#next');
-      click('[name=time]');
-      click('[name=quiet]');
-      click('#next');
-      panel('quiet side room');
-      click('#back');
-      panel('passed');
-      click('#next');
-      click('#next');
-      click('#next');
-      panel('Quiet side room');
-      expect(!get('.painting').hidden, 'art');
-      click('#next');
-      click('[name=kids]');
-      click('[name=quiet]');
-      click('#next');
-      panel('Come on your own');
-      click('#next');
-      panel('Children’s wing');
       const parts = d.querySelectorAll('#network [data-part]');
       const detail = get('#network-detail');
       const hint = detail.textContent;
@@ -270,6 +266,51 @@ async function check(source, storySource, draftSource, story, demo) {
         expect(get('#floes').textContent.includes('Luis') === (seat === 'group-b'), 'only Group B knows Luis');
         expect(get('#floes').textContent.includes('Dana') === (seat === 'group-a'), 'only Group A knows Dana');
       }
+      // Live the week three times, always taking the first, last or middle reply.
+      for (const [route, choose] of Object.entries({ first: () => 0, last: n => n - 1, middle: n => n >> 1 })) {
+        const begun = new Promise(resolve => frame.onload = resolve);
+        frame.srcdoc = weekSource;
+        await begun;
+        d = frame.contentDocument;
+        const shown = selector => [...d.querySelectorAll(selector)].filter(el => el.getClientRects().length && !el.disabled);
+        const ready = async () => {
+          for (let i = 0; i < 600; i++) {
+            if (shown('#replies button,#bank .go,#lights button:not(.seen)').length) return;
+            await new Promise(resolve => setTimeout(resolve, 5));
+          }
+          throw Error(route + ' story got stuck');
+        };
+        const bank = get('#bank'), chat = get('#chat'), sideways = height <= 520 && width > height;
+        for (let stop = 0; ; stop++) {
+          expect(stop < 60, route + ' story never ended');
+          await ready();
+          const at = route + ' story at “' + (bank.hidden ? chat.lastElementChild : bank.querySelector('h1,h2')).textContent.slice(0, 32) + '” ';
+          expect(d.documentElement.scrollWidth <= width, at + 'overflows');
+          expect(!/undefined|null|NaN|\[object/.test(d.body.innerText), at + 'stray text');
+          const snow = bank.hidden ? null : bank.getBoundingClientRect(), head = get('header').getBoundingClientRect().bottom;
+          // The ending may scroll on a very short screen.
+          if (!(sideways && bank.scrollHeight > bank.clientHeight)) for (const el of shown('#replies button,#bank button,#bank a,#again,#lights span')) {
+            const box = el.getBoundingClientRect();
+            expect(box.left >= -1 && box.right <= width + 1 && box.top >= 0 && box.bottom <= height + 1, at + 'cuts off ' + el.textContent);
+          }
+          if (snow && !sideways) expect(snow.top > head + 50, at + 'hides the scene');
+          if (!snow) expect(chat.clientHeight > 64, at + 'hides the messages');
+          const labels = shown('#lights span').map(el => el.getBoundingClientRect());
+          for (const label of labels) {
+            expect(sideways ? label.right < snow.left + 10 : label.bottom < snow.top + 14, at + 'covers a name');
+            expect(labels.every(other => other === label || other.left >= label.right || other.right <= label.left || other.top >= label.bottom || other.bottom <= label.top), at + 'overlaps names');
+          }
+          if (bank.classList.contains('end') && !bank.hidden) break;
+          const light = shown('#lights button:not(.seen)')[0];
+          const options = shown('#replies button').length ? shown('#replies button') : shown('#bank button');
+          (light || options[choose(options.length)]).click();
+          await new Promise(resolve => setTimeout(resolve, 0));
+        }
+        expect(bank.textContent.includes('no AI was running'), 'story disclosure');
+        expect([...d.images].every(img => img.naturalWidth), 'story pictures');
+      }
+      click('#again');
+      expect(d.activeElement === get('h1') && get('#again').hidden && get('#phone').hidden, 'start the week over');
       output.textContent += size + ' passed\n';
     } catch (error) {
       output.textContent += size + ' FAILED ' + error.message + '\n';
@@ -280,4 +321,4 @@ async function check(source, storySource, draftSource, story, demo) {
 }
 writeFileSync(path.join(__dirname, 'check.html'),
   '<!doctype html><meta charset="utf-8"><title>Walkthrough checks</title><pre></pre><iframe></iframe><script>(' +
-  check.toString() + ')(...' + JSON.stringify([source, storySource, draftSource, story, demo]).replaceAll('<', '\\u003c') + ')</script>');
+  check.toString() + ')(...' + JSON.stringify([source, storySource, draftSource, weekSource, story, demo]).replaceAll('<', '\\u003c') + ')</script>');

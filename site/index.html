@@ -31,13 +31,13 @@
 <header>
 <a class="brand" href="#idea"><img src="assets/mark.svg" alt="">The Missing Network</a>
 <button class="menu" aria-label="Navigation menu" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
-<nav id="links" aria-label="Main"><a href="#why">The problem</a><a href="#demo">How it works</a><a href="#network">The network</a><a href="#story">Our story</a><button class="mobile-pilot" data-open="pilot">Explore the pilot ↗</button></nav>
+<nav id="links" aria-label="Main"><a href="#why">The problem</a><a href="#demo">One Saturday</a><a href="#network">The network</a><a href="#story">Our story</a><button class="mobile-pilot" data-open="pilot">Explore the pilot ↗</button></nav>
 <button class="pill navy" data-open="pilot">Explore the pilot <span aria-hidden="true">↗</span></button>
 </header>
 <div class="intro" id="main">
 <h1>What if no one<br>had to go first?</h1>
 <p>A way for local groups to bring caregivers together in person, without sharing member lists or asking one family to plan it all.</p>
-<div class="actions"><a class="pill" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+<div class="actions"><a class="pill" href="saturday/index.html">Find out <span aria-hidden="true">→</span></a>
 <a class="play" href="https://thepenguinproblem.org/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M13 10.5V22L22 16Z" fill="currentColor"/></svg>Play The Penguin Problem</a></div>
 </div>
 <img class="scene" src="assets/the-crossing.svg" alt="A penguin in a red scarf faces two friends on another ice floe. A library overlooks the water.">
@@ -53,32 +53,25 @@
 </section>
 <section class="demo" id="demo">
 <div class="wrap">
-<div class="little"><b></b>Interactive demo<b></b></div>
+<div class="little"><b></b>Interactive story<b></b></div>
 <h2>One Saturday at the library</h2>
-<p class="lead">Two local groups. Three caregivers who haven’t met. One room with art supplies.</p>
-<div class="experiment">
-<div class="picture">
-<div class="characters"><img src="assets/poppy.svg" alt=""><img src="assets/kit.svg" alt=""><img src="assets/pip.svg" alt=""></div>
-<img src="assets/art-morning.svg" alt="Penguins painting together outside the library." class="painting" hidden>
-<div class="caption" id="caption">You’re the penguin in the red scarf.</div>
-</div>
-<div class="steps">
-<div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="panel" aria-live="polite">
-<h3>What works for you?</h3>
-<p>Pick what matters to you. Your group keeps your name and contact details.</p>
-</div>
-<form id="choices">
-<label><input checked type="checkbox" name="kids">I need to bring my kids.</label>
-<label><input type="checkbox" name="quiet">I’d like a quieter space.</label>
-<label><input checked type="checkbox" name="time">Saturday morning works for me.</label>
-</form>
-<div class="actions"><button class="pill" id="next">Look for a plan <span aria-hidden="true">→</span></button><button id="back" hidden>Start over</button></div>
-<noscript>This example needs JavaScript. The proposed pilot and story are available below.</noscript>
+<p class="lead">Spend a few days as a parent who could use some company. You text an AI, and it goes looking for the people you can’t see from your window.</p>
+<div class="tonight">
+<img src="assets/tonight.svg" alt="At night, a penguin in a red scarf looks at a phone by a lit window. Across the water, a few other lights are on.">
+<div class="unsent">
+<span>Tuesday, 9:47 p.m.</span>
+<p class="post">Would anybody want to get together this Saturday? Nothing fancy.</p>
+<h3>You keep deleting this.</h3>
+<a class="pill" href="saturday/index.html">Live the rest of the week <span aria-hidden="true">→</span></a>
 </div></div>
-<p class="small">This is a fictional example. Nothing is saved or sent, and no real invitation is created.</p>
+<p class="small">The story is fictional, and the AI’s replies were written ahead of time. It takes about three minutes. Nothing you tap is saved or sent.</p>
+<div class="helper" id="your-town">
+<img src="assets/joan.svg" alt="">
+<div><h3>It doesn’t have to be an AI.</h3>
+<p>In the story, an AI texts back. In your town, it could be the librarian, someone at parks and rec or a volunteer from your own group. Somebody just has to ask everyone at once, so nobody has to go first.</p></div>
+</div>
 <details><summary>What would the groups share?</summary><p>In the proposed pilot, each group would keep its own member list. With permission, a group could tell the host that a Saturday meetup needs a quiet room, without attaching a name. Even a small detail can identify someone in a small group. Paid caregiver advisors would decide what can be shared and could pause the pilot.</p></details>
-<details><summary>Where would AI come in?</summary><p>An optional AI assistant could turn a conversation into preferences you can check and suggest activities nobody asked for by name. A plain form would work, too. The host would confirm the room, and you’d decide whether to accept. This demo uses simple rules and runs entirely on your device.</p></details>
+<details><summary>What could an AI add?</summary><p>An optional AI assistant could turn a conversation into preferences you can check and suggest activities nobody asked for by name. A plain form would work, too. The host would confirm the room, and you’d decide whether to accept. In this story, the replies were written ahead of time and no AI is running.</p></details>
 <details><summary>Who would the gatherings be for?</summary><p>We’re starting with caregivers raising children with special needs. The adults are the ones meeting each other. Kids are welcome, stay with their caregivers and don’t need to be identified. There are no child profiles.</p></details>
 </div>
 </section>
@@ -169,7 +162,7 @@
 <h2 id="pengtitle">The Penguin Problem</h2>
 <p>Picture three penguins at the water’s edge. Every one of them is ready to jump. Every one of them is waiting for someone else to go first.</p>
 <p>Now picture three caregivers on a Friday night, each wishing they had plans for tomorrow. They belong to different groups. None knows the others are free.</p>
-<p>What if a library could invite all three?</p><a href="#demo" class="pill">Try their Saturday <span aria-hidden="true">↓</span></a>
+<p>What if a library could invite all three?</p><a href="saturday/index.html" class="pill">Find out <span aria-hidden="true">→</span></a>
 </dialog>
 <dialog id="pilot" aria-labelledby="plantitle">
 <button class="close" aria-label="Close">×</button>

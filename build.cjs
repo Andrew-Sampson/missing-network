@@ -31,7 +31,14 @@ if (primary) {
   publish(folder, 'protocol/index.html', [['../style.css', fs.readFileSync('site/style.css')], ['data.js', Buffer.from(data)],
     ...['model.js', 'simulator.js', 'simulator.css'].map(file => [file, fs.readFileSync('protocol/' + file)])]);
 }
+if (primary) {
+  fs.copyFileSync('saturday-social.png', path.join(out, 'assets/saturday-social.png'));
+  // The story at /saturday/ has its own stylesheet and the site's illustrations.
+  const folder = path.join(out, 'saturday');
+  fs.mkdirSync(folder);
+  publish(folder, 'site/saturday/index.html', ['style.css', 'story.js', 'scene.js', 'stage.js'].map(file => [file, fs.readFileSync('site/saturday/' + file)]));
+}
 const images = ['poppy','kit','pip'];
-if (primary) images.push('library','the-crossing','art-morning','mark');
+if (primary) images.push('joan','chick','chick-blue','chick-red','table','tonight','library','the-crossing','art-morning','mark');
 if (primary) images.push(...['people','organizations','places','apps','light'].map(name => 'network-' + name));
 for (const image of images) fs.copyFileSync('site/assets/'+image+'.svg',path.join(out,'assets',image+'.svg'));

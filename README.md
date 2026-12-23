@@ -12,9 +12,9 @@ They could all be at the same picnic table on Saturday. How would they ever find
 
 The idea behind the proposed **open coordination protocol** is simple. People could find each other for one Saturday without having to find, join and follow every group in town.
 
-[**Try a Saturday at the library →**](https://themissing.network/#demo) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Try the paper exercise](practice/rehearsal.md)
+[**Live one Saturday →**](https://themissing.network/saturday/) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Try the paper exercise](practice/rehearsal.md)
 
-> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is an [early draft of the messages](protocol/README.md) with a small model for testing its rules. Nobody else has reviewed or adopted it. There is no interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
+> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is an [early draft of the messages](protocol/README.md) and an [example app](example/README.md) that runs on your own computer. Nobody else has reviewed or adopted either one. There is no interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
 
 ## One Saturday, one gathering
 
@@ -85,7 +85,9 @@ Those are questions for a **proposed open coordination protocol**. The first ste
 
 To give people something specific to disagree with, there’s a [draft of five messages and six rules](protocol/README.md). It was written before that evidence exists. [Step through thirteen fictional situations](https://themissing.network/protocol/) to see what each group would learn, or read [how Facebook groups, apps, libraries and phones could take part](protocol/platforms.md).
 
-The [library illustration](https://themissing.network/#demo) explores one part of that work. A librarian asks two familiar groups about a staffed Saturday hour. Could a room work for parents who want to paint with their children and someone who needs quiet? If it’s still too noisy, separate activities may work better. If the room closes, an earlier yes cannot carry over to a different plan.
+An [example app](example/README.md) shows how it could run. A library, a group on Facebook, a group with its own app and a neighbor who belongs to neither all hear about one plan, with nobody running a network in the middle.
+
+[One Saturday](https://themissing.network/saturday/) shows what it could feel like. You’re a parent who keeps deleting the same post. You text an AI instead, and it suggests something you didn’t think to ask for. Then you get to see who else was awake that night, waiting for somebody to go first. In a real town, the one texting back could be a librarian or someone at parks and rec. The story is scripted. It shows the experience we’re hoping for, and proves nothing about whether it would work.
 
 ## What would make working together worthwhile?
 
@@ -108,6 +110,7 @@ The proposed first study focuses on parents and caregivers raising children with
 | Could a neighbor infer who asked? | [Privacy and permission](design/privacy.md) |
 | When would different tools need a common rule? | [Independent operation and compatibility cases](design/independence.md) |
 | Can you find a situation the draft gets wrong? | [Draft 0 and its test cases](protocol/README.md) |
+| Could you run it, or connect an app of your own? | [Example app](example/README.md) |
 | Who can challenge a decision or pause a trial? | [Governance proposal](GOVERNANCE.md) |
 
 [Open an issue](https://github.com/Andrew-Sampson/missing-network/issues) with a fictional example of a plan that fails, the ordinary workaround and the step it cannot solve. Leave out names, real messages, personal histories and incident reports.
@@ -116,11 +119,14 @@ The proposed first study focuses on parents and caregivers raising children with
 
 | Experience | Source | What you can try |
 | --- | --- | --- |
-| [The Missing Network](https://themissing.network/) | [`site/`](site/) | Ask for a quiet room, decline the invitation or see what happens when Saturday doesn’t work. |
+| [The Missing Network](https://themissing.network/) | [`site/`](site/) | Read about the idea and explore how communities could work together. |
+| [One Saturday](https://themissing.network/saturday/) | [`site/saturday/`](site/saturday/) | Text the AI, say no, stay home or show up in one shoe. |
 | [The Penguin Problem](https://thepenguinproblem.org/) | [`penguins/`](penguins/) | Hear what each penguin is waiting for and give them a shared signal. |
 | [Who would know what?](https://themissing.network/protocol/) | [`protocol/`](protocol/) | Sit in the librarian’s seat. See what happens when a message goes missing, and whether the library could tell who said yes. |
 
-Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules. They have no accounts, registration service, live matching, AI calls or analytics. They save no preferences, book no rooms and send no invitations.
+The [example app](example/README.md) isn’t on either website. To try it, run `node example/demo.js`.
+
+Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules, and the AI’s replies in One Saturday were written ahead of time. They have no accounts, registration service, live matching, AI calls or analytics. They save no preferences, book no rooms and send no invitations.
 
 ## Build
 
@@ -138,10 +144,10 @@ Each command replaces its own output folder. Open `dist/site/index.html`, `dist/
 | themissing.network | `node build.cjs site` | `dist/site` |
 | thepenguinproblem.org | `node build.cjs penguins` | `dist/penguins` |
 
-Both builds use artwork from `site/assets` and include their own social preview image. For a single HTML file containing the library demo, run `node site/standalone.cjs`. See [source notes](site/README.md) for the illustration generator.
+Both builds use artwork from `site/assets` and include their own social preview image. To make single HTML files of the home page and One Saturday, run `node site/standalone.cjs`. See [source notes](site/README.md) for the illustration generator.
 
 ## Tests
 
-Run `node tests/check.cjs` to test the draft’s rules, build both sites and check social metadata and PNG dimensions. Use Node 22 or later. For the draft alone, run `node tests/protocol.cjs`. Open `tests/check.html` in a browser to test both walkthroughs, the story, link destinations, focus restoration and layout at widths from 320 to 1920 pixels.
+Run `node tests/check.cjs` to test the draft’s rules, every route through One Saturday and the example app, build both sites and check social metadata and PNG dimensions. Use Node 22.13 or later. For one part alone, run `node tests/protocol.cjs`, `node tests/story.cjs` or `node tests/example.cjs`. Open `tests/check.html` in a browser to test both sites, One Saturday, the draft’s walkthrough, link destinations, focus restoration and layout at widths from 320 to 1920 pixels.
 
-For a manual keyboard check, use Tab, Enter, Space and Escape to navigate the main menu, dialogs and demo. Select all three penguins, give the signal, and continue to the library link. Repeat with reduced motion enabled.
+For a manual keyboard check, use Tab, Enter, Space and Escape to navigate the main menu and dialogs, then play One Saturday to the end. Select all three penguins, give the signal, and continue to One Saturday. Repeat with reduced motion enabled.

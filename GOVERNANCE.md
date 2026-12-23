@@ -57,7 +57,7 @@ Do not put participant information, raw interviews, private disputes, incident r
 | Observation | A specific result with method, setting, date, scope and known uncertainty. External studies retain their original context. |
 | Validated finding | A bounded claim checked independently against stated criteria, with methods, limitations, contrary evidence and review recorded. If a claim needs replication and has none, retain the observation label. |
 
-For [Draft 0](protocol/README.md), the messages and rules are a proposal, the model and its tests are an experimental implementation, and the [walkthrough](https://themissing.network/protocol/) is an illustration. None of them is an observation about real groups.
+For [Draft 0](protocol/README.md), the messages and rules are a proposal, the model, the [example app](example/README.md) and their tests are an experimental implementation, and the [walkthrough](https://themissing.network/protocol/) is an illustration. None of them is an observation about real groups.
 
 Apply labels to individual claims. A working demo does not validate a social outcome. An interoperability test can support a narrow technical claim about two versions while the usefulness of the underlying invitation remains unknown.
 

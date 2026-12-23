@@ -2,7 +2,7 @@
 
 **Draft 0 · Unreviewed proposal.** No one has adopted it, and no live integrations exist. It was written ahead of the evidence this project asks for. The [paper exercises](../practice/rehearsal.md) haven’t been tried with fresh readers, and nobody has shown that a shared rule is needed. It’s here to be argued with.
 
-[**Step through it →**](https://themissing.network/protocol/) &nbsp; · &nbsp; [Which tools could take part?](platforms.md) &nbsp; · &nbsp; [Describe a problem](https://github.com/Andrew-Sampson/missing-network/issues)
+[**Step through it →**](https://themissing.network/protocol/) &nbsp; · &nbsp; [Which tools could take part?](platforms.md) &nbsp; · &nbsp; [Run an example](../example/README.md) &nbsp; · &nbsp; [Describe a problem](https://github.com/Andrew-Sampson/missing-network/issues)
 
 A library has a quiet room on Saturday. Group A is a parent forum whose organizer copies and pastes. Group B has its own app. The library tells both groups about the room, and each group invites its own people.
 
@@ -91,6 +91,8 @@ If a profile of one of these covers the same cases, use it and drop this.
 - Should plain words mention the time zone? They give the local time. If two copies differ only in their offset from UTC, software would notice and a person wouldn’t.
 - When do offers and records expire? The fields exist. The model has no clock.
 - How could two adults [say hello first](../design/privacy.md)? That sends one person’s words to another group, so it needs its own rules.
+
+The [example app](../example/README.md) had to pick an answer to some of these. Its choices aren’t part of the draft.
 
 Matching people, suggesting activities and using AI are outside this draft.
 

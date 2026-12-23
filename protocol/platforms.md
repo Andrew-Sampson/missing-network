@@ -29,6 +29,8 @@ The answer is meant to be “whichever one the group already uses.” A group ta
 
 ## Before writing an integration
 
+The [example app](../example/README.md) shows a pasted invitation, a stand-in for a group’s own app and someone in neither. It uses pretend people.
+
 1. Try the plain words first. Count what gets retyped, missed or sent to the wrong person.
 2. Check that the tool can stop a queued reminder and show when a notice wasn’t delivered.
 3. List everything the platform would learn. A bot in a private group can see more than an organizer pasting text.

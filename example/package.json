@@ -1,0 +1,12 @@
+{
+  "name": "missing-network-example",
+  "private": true,
+  "description": "An example of Draft 0 running between real desks. No packages needed.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "demo": "node demo.js",
+    "start": "node server.js",
+    "test": "node ../tests/example.cjs"
+  }
+}
