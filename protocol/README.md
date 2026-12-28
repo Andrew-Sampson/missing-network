@@ -44,7 +44,7 @@ Where a [schema.org Event](https://schema.org/Event) property fits, the draft bo
 2. **Closed stays closed.** A late or repeated message can’t reopen a plan, whatever order messages arrive in.
 3. **Each relay gets its own limit.** The host decides how many places each group may promise. Two groups can’t promise the same last seat, and neither reports a count. A place that comes back isn’t handed out again. Leaving out the limit makes it a drop-in, where nobody is promised a place.
 4. **If two copies disagree, stop.** Pause invitations and check with the host through a contact you already had. The receipt shows the host what you were sent. If it’s wrong, the host sends the right one again, and the two copies pause the plan. Someone who already said yes may be relying on the wrong copy. As advice for now, show that it’s being checked wherever they agreed to look, and tell them if they’ve agreed to hear about problems like this. No message tells the host whether you did.
-5. **No receipt means unknown.** Sent never means delivered. The host should try another route. A host closes one plan before offering another in the same place at the same time, and waits until every group has confirmed. Otherwise someone could arrive expecting a private gathering and find a public one.
+5. **No receipt means unknown.** Sent never means delivered. The host should try another route. When a new plan would overlap an earlier one, the host closes the earlier one first and waits until every group has confirmed. Otherwise someone could arrive expecting a private gathering and find a public one. Both can go ahead only if the host has checked that nobody following one could end up at the other, or mistake it for the plan they said yes to. Two plans in the same place never can, and a different name for the place isn’t enough. The host keeps trying to reach any group that hasn’t confirmed.
 6. **Every message works as plain words.** It should make sense read over the phone or pasted into a post, with a short reference to match it by.
 
 ## The connector
@@ -66,7 +66,8 @@ The model includes one connector for software and one for a person. In these cas
 - **A receipt repeats what it was sent.** If someone added a private note to a copy, reading it back passes that note to the host. Check a forwarded copy before answering it.
 - **A bad copy can stall a good plan.** Rule 4 lets one mistyped message pause an offer until the host sorts it out.
 - **Fixed limits leave gaps.** A family of four can’t use two groups’ spare pairs of places. Some seats may stay empty.
-- **One silent group can hold everyone up.** Rule 5 blocks a replacement until each group answers. A phone call counts, but the draft doesn’t say what to do if nobody picks up.
+- **One silent group can hold a room up.** Rule 5 blocks a replacement that people could mix up with the old plan until each group answers. A phone call counts, but the draft doesn’t say what to do if nobody picks up.
+- **A host can misjudge an overlap.** Rule 5 takes the host’s word that nobody could mix two plans up. Blocking every overlap would be simpler, and would push hosts to reach the silent group. It would also close a second building because of a problem in the first.
 - **An organizer can still talk.** No format prevents a person from sharing what they know.
 
 ## What already exists

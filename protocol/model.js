@@ -80,6 +80,10 @@ function termsOf(message) {
 const isOpenTo = (openTo, party) => openTo.kind === 'anyone' || openTo.groups.includes(party);
 const samePlace = (a, b) => a.location.trim().toLowerCase() === b.location.trim().toLowerCase();
 const overlap = (a, b) => Date.parse(a.startDate) < Date.parse(b.endDate) && Date.parse(b.startDate) < Date.parse(a.endDate);
+// The host's plans that somebody could still be following when this one happens. "here" means the host wrote the same place.
+const clashes = (party, facts) => Object.values(party.made)
+  .filter(({ state, terms, sent }) => overlap(terms.facts, facts) && (state === 'open' || Object.values(sent).some(({ close }) => close === 'unknown')))
+  .map(({ offer, state, terms }) => ({ offer, state, facts: terms.facts, here: samePlace(terms.facts, facts) }));
 const say = (party, text) => { party.log.push(text); };
 
 const needs = { invitation: 'invitations', correction: 'corrections', reminder: 'reminders' };
@@ -218,7 +222,8 @@ const actions = {
     heard.state = 'passed';
     send({ type: 'decline', to: host, offer });
   },
-  offer(party, { offer, terms, to, capacity }, send) {
+  // "apart" lists earlier plans that the host has checked nobody could mix up with this one.
+  offer(party, { offer, terms, to, capacity, apart = [] }, send) {
     const key = keyOf(party.id, offer), limits = Object.values(to), { facts, openTo, replyBy, ...extra } = terms;
     if (!party.roles.includes('host')) return say(party, 'Only a host can confirm an offer.');
     if (party.made[key]) return say(party, 'An offer never changes. Close it and make another.');
@@ -234,12 +239,11 @@ const actions = {
       return say(party, 'Those limits add up to more places than the room has.');
     }
     // Someone may still expect the earlier plan. Meeting a different one unannounced could expose or strand them.
-    for (const earlier of Object.values(party.made)) {
-      if (!overlap(earlier.terms.facts, facts)) continue;
-      if (earlier.state === 'open' && samePlace(earlier.terms.facts, facts)) return say(party, 'There’s already a plan there at that time. Close it first.');
-      if (Object.values(earlier.sent).some(({ close }) => close === 'unknown')) {
-        return say(party, 'Someone hasn’t confirmed that the last plan is off. Reach them before offering another for that time.');
-      }
+    // One room can have two names, so different words for the place aren't enough. The host has to say.
+    const clash = clashes(party, facts).find(({ offer, here }) => here || !Array.isArray(apart) || !apart.includes(offer));
+    if (clash) {
+      return say(party, clash.state === 'closed' ? 'Someone hasn’t confirmed that the last plan is off. Reach them before offering another for that time.'
+        : clash.here ? 'There’s already a plan there at that time. Close it first.' : 'There’s another plan at that time. Check that nobody could mix them up, or close it first.');
     }
     party.made[key] = made;
     messages.forEach(send);
@@ -429,7 +433,7 @@ function play(before, step) {
 }
 const run = (book, kase, options) => kase.steps.reduce(play, start(book, kase, options));
 
-const model = { DRAFT, fits, isValid, createParty, receive, act, asText, asInvitation, when, wasInvited, readsBack, start, play, run };
+const model = { DRAFT, fits, isValid, createParty, receive, act, asText, asInvitation, when, wasInvited, readsBack, clashes, start, play, run };
 if (inNode) module.exports = model;
 else root.Draft0 = model;
 })(globalThis);

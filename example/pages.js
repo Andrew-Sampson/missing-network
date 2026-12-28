@@ -170,7 +170,7 @@ export function formFrom(desk, { terms, sent }) {
   for (const [id, { places }] of Object.entries(sent)) { form.append('to', id); if (places !== null) form.set('places-' + id, places); }
   return form;
 }
-export function newOffer(view, form, problem = null) {
+export function newOffer(view, form, problem = null, clashes = []) {
   const { desk, base } = view, chosen = form.getAll('to');
   const field = (name, label, { hint = '', ...more } = {}) => html`<label>${label}${hint && html`<small>${hint}</small>`}<input name="${name}" value="${form.get(name) || ''}" maxlength="300"${Object.entries(more).map(([key, value]) => html` ${key}="${value}"`)}></label>`;
   const radio = (name, value, label, usual) => html`<label class="pick"><input type="radio" name="${name}" value="${value}"${(form.get(name) || usual) === value && html` checked`}><span>${label}</span></label>`;
@@ -180,6 +180,8 @@ export function newOffer(view, form, problem = null) {
 <p class="lead">Only offer what you’ve confirmed. A plan can’t be edited once it’s sent. If something changes, you close it and offer another, so nobody is moved into a plan they didn’t choose.</p>
 ${problem && html`<p class="problem" role="alert">${problem}</p>`}
 <form method="post" action="${base}/do" class="card"><input type="hidden" name="do" value="offer">
+${clashes.length > 0 && html`<fieldset><legend>Could anyone mix these up?</legend><p>People may still be following a plan you made for that time. Only tick it if the new plan has a different place, a different way in and its own directions. If you’re not sure, wait.</p>
+${clashes.map(({ offer, facts }) => html`<label class="pick"><input type="checkbox" name="apart" value="${offer}"${form.getAll('apart').includes(offer) && html` checked`}><span>Nobody could mix it up with ${facts.name}<small>${facts.location}. ${when(facts.startDate, facts.endDate)}</small></span></label>`)}</fieldset>`}
 <h2>What’s happening?</h2>
 ${field('name', 'Name', { required: '', placeholder: 'Quiet art morning' })}
 <div class="trio">${field('date', 'Date', { type: 'date', required: '' })}${field('start', 'Starts', { type: 'time', required: '' })}${field('end', 'Ends', { type: 'time', required: '' })}</div>
@@ -220,7 +222,7 @@ ${id === desk.id ? html`<a href="${base}/plan/${keyOf(desk.id, reference)}">See 
 <p>You won’t see who’s coming from a group, or how many of its places are taken.</p></section>
 <section><h2>What you sent</h2>${facts(terms)}<p>Before traveling: ${linked(terms.facts.checkAt)}</p><p>Reference: ${reference}</p></section>
 ${open ? html`<details class="card"><summary>Something changed, or it’s off</summary><p>Close this plan. Each group will hear that it’s over and tell its own people. If there’s another plan, offer it next. Nobody’s yes carries over.</p>${button('Close this plan', { do: 'close', offer: reference }, base, 'stop')}</details>` :
-    html`<p><a class="button" href="${base}/new?from=${reference}">Offer another plan with these details</a></p>${unreached.length > 0 && html`<p>You can’t offer another plan for the same time until every group has confirmed.</p>`}`}`);
+    html`<p><a class="button" href="${base}/new?from=${reference}">Offer another plan with these details</a></p>${unreached.length > 0 && html`<p>Keep trying to reach them. Until every group has confirmed, only offer another plan for that time if nobody could mix the two up.</p>`}`}`);
 }
 
 export function plan(view, key) {

@@ -39,11 +39,12 @@ function checkStep(before, world, step, secrets) {
     const text = JSON.stringify(message) + asText(message, names);
     for (const secret of secrets) assert(!text.includes(secret), 'a message reveals ' + secret);
     if (message.type === 'offer' && !copied && step.do === 'offer') {
-      for (const { state, terms, sent } of Object.values(before.parties[message.from].made)) {
+      for (const { offer, state, terms, sent } of Object.values(before.parties[message.from].made)) {
         const overlaps = Date.parse(terms.facts.startDate) < Date.parse(message.facts.endDate) &&
           Date.parse(message.facts.startDate) < Date.parse(terms.facts.endDate);
-        assert(!overlaps || Object.values(sent).every(({ close }) => close !== 'unknown'), 'a new offer went out before the last one was settled');
-        assert(!overlaps || state === 'closed' || terms.facts.location !== message.facts.location, 'two plans in one place at one time');
+        const settled = state === 'closed' && Object.values(sent).every(({ close }) => close !== 'unknown');
+        assert(!overlaps || settled || step.apart?.includes(offer), 'a new offer went out before the last one was settled');
+        assert(!overlaps || settled || terms.facts.location !== message.facts.location, 'two plans in one place at one time');
       }
     }
   }
@@ -226,7 +227,7 @@ function invent(next) {
     const to = some(offers[offer].openTo.kind === 'anyone' ? Object.keys(members) : offers[offer].openTo.groups), dropIn = next() < 0.2;
     const limits = to.map(() => dropIn ? null : 1 + Math.floor(next() * 4)), total = limits.reduce((sum, places) => sum + places, 0);
     return { at: 'library', do: 'offer', offer, to: Object.fromEntries(to.map((id, i) => [id, limits[i]])),
-      ...(dropIn ? {} : { capacity: total + pick([-1, 0, 0, 2]) }), lost: to.filter(() => next() < 0.2) };
+      ...(dropIn ? {} : { capacity: total + pick([-1, 0, 0, 2]) }), lost: to.filter(() => next() < 0.2), apart: next() < 0.15 ? Object.keys(offers) : [] };
   };
   // Begin sensibly, then let anything happen in any order.
   const first = pick(['blue', 'green', 'open-green']), steps = [announce(first)];
@@ -255,7 +256,7 @@ function invent(next) {
   }
   return { people, steps };
 }
-const stories = 1500, reached = { booked: 0, closed: 0, paused: 0, corrected: 0, reminded: 0, waited: 0 };
+const stories = 1500, reached = { booked: 0, closed: 0, paused: 0, corrected: 0, reminded: 0, waited: 0, overlapped: 0 };
 for (let seed = 1; seed <= stories; seed++) {
   const next = random(seed), story = invent(next);
   try {
@@ -266,6 +267,7 @@ for (let seed = 1; seed <= stories; seed++) {
     reached.corrected += relays.some(({ notices }) => notices.some(({ kind, state }) => kind === 'correction' && state === 'handed off'));
     reached.reminded += relays.some(({ notices }) => notices.some(({ kind, state }) => kind === 'reminder' && state === 'handed off'));
     reached.waited += world.parties.library.log.some(line => line.includes('Reach them'));
+    reached.overlapped += Object.values(world.parties.library.made).some(({ offer, terms }) => model.clashes(world.parties.library, terms.facts).some(other => other.offer !== offer));
 
     // Change everything the members of one group decided.
     const group = Object.keys(members)[seed % 3], other = structuredClone(story);
@@ -302,6 +304,25 @@ assert.equal(promised(world.parties['group-b'], 'library/blue'), 0, 'a maybe cou
 const opened = find('opened-to-everyone');
 world = tell(from('opened-to-everyone', 4, opened.steps[5]));
 assert.equal(world.parties['group-a'].heard['library/open-green'], undefined, 'a private plan was opened while people still had places');
+// When two plans overlap, the host has to say that nobody could mix them up. Saying so about one room does nothing.
+{
+  const [offerBlue, ...rest] = find('cannot-reach').steps, closeLost = rest.at(-2), green = { ...offerBlue, offer: 'green' };
+  const renamed = { ...book.offers, alias: { ...book.offers.blue, facts: { ...book.offers.blue.facts, location: 'The side room' } }, again: book.offers.blue };
+  assert(closeLost.do === 'close' && closeLost.lost.length);
+  for (const [why, steps, offer, more, goes] of [
+    ['another name for the room', [offerBlue], 'alias', {}, false], ['another room, not checked', [offerBlue], 'green', {}, false],
+    ['another room, checked', [offerBlue], 'green', { apart: ['blue'] }, true], ['a different plan was checked', [offerBlue], 'green', { apart: ['outing'] }, false],
+    ['a name that contains another', [offerBlue], 'green', { apart: 'blue-room' }, false],
+    ['the same room, whatever they say', [offerBlue], 'again', { apart: ['blue'] }, false],
+    ['a silent group, not checked', [offerBlue, closeLost], 'green', {}, false], ['a silent group, checked', [offerBlue, closeLost], 'green', { apart: ['blue'] }, true],
+    ['a silent group and the same room', [offerBlue, closeLost], 'again', { apart: ['blue'] }, false], ['everyone knows', [offerBlue, { ...closeLost, lost: [] }], 'again', {}, true]
+  ]) {
+    const { parties } = tell({ ...find('cannot-reach'), steps: [...steps, { ...green, offer, ...more }] }, { offers: renamed });
+    assert.equal(has(parties.library.made, 'library/' + offer), goes, why);
+    // Going ahead somewhere else doesn't settle the first plan.
+    if (goes && steps.includes(closeLost)) assert.equal(parties.library.made['library/blue'].sent['group-b'].close, 'unknown', why);
+  }
+}
 // A place that has gone still has to be mentioned after someone changes what they receive.
 const choose = wants => ({ at: 'group-a', do: 'choose', person: 'Dana', wants }), passOn = { at: 'group-a', do: 'pass-on' };
 const corrections = ({ parties }, id, name) => parties[id].notices.filter(({ person, kind, state }) => person === name && kind === 'correction' && state === 'handed off').length;

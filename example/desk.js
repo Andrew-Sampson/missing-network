@@ -1,7 +1,7 @@
 // One group's or host's records. The rules come from Draft 0. This file adds what a real desk needs around them:
 // contacts, a clock, an outbox, and people who arrive through a link. Nothing here touches the network.
 import Draft0 from '../protocol/model.js';
-const { DRAFT, isValid, createParty, receive, act, asText } = Draft0;
+const { DRAFT, isValid, createParty, receive, act, asText, clashes } = Draft0;
 
 export const DAY = 864e5;
 // Everything about a plan, including who was coming, is deleted this long after it ends.
@@ -127,7 +127,7 @@ export function ask(desk, { to, text, reference }, now) {
   if (said.length) refuse(said.join(' '));
 }
 
-export function offer(desk, { reference, facts, openTo, to, replyBy, capacity }, now) {
+export function offer(desk, { reference, facts, openTo, to, replyBy, capacity, apart = [] }, now) {
   const terms = { facts, openTo: openTo === 'anyone' ? { kind: 'anyone' } : { kind: 'groups', groups: Object.keys(to) }, ...(replyBy ? { replyBy } : {}) };
   if (!Object.keys(to).length) refuse('Choose at least one group, or people who come to you directly.');
   if (Object.keys(to).some(id => id !== desk.id && !own(desk.contacts, id))) refuse('One of those groups isn’t in your connections.');
@@ -135,8 +135,9 @@ export function offer(desk, { reference, facts, openTo, to, replyBy, capacity },
   if (Date.parse(facts.endDate) > now + AHEAD) refuse('That’s more than a year away.');
   if (replyBy && Date.parse(replyBy) > Date.parse(facts.startDate)) refuse('The reply date is after the plan starts.');
   if (Object.values(to).some(places => places !== null && places < 1)) refuse('Give each group at least one place, or leave it out.');
-  const said = run(desk, { do: 'offer', offer: reference, terms, to, ...(capacity === null ? {} : { capacity }) }, now);
-  if (!desk.party.made[keyOf(desk.id, reference)]) refuse(said.join(' '));
+  const said = run(desk, { do: 'offer', offer: reference, terms, to, apart, ...(capacity === null ? {} : { capacity }) }, now);
+  // The form asks about each plan at that time that isn't plainly in the same place.
+  if (!desk.party.made[keyOf(desk.id, reference)]) throw Object.assign(new Problem(said.join(' ')), { clashes: clashes(desk.party, facts).filter(({ here }) => !here) });
 }
 
 export function close(desk, reference, now) {

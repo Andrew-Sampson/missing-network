@@ -130,7 +130,7 @@ export function createApp({ store, post, origin, assets = {}, title = 'Missing N
     return {
       facts, to, openTo: form.get('open') === 'anyone' ? 'anyone' : 'groups', phone: oneLine(form.get('phone'), 60),
       replyBy: get('replyBy') ? time(get('replyBy'), 'the reply date') : null,
-      capacity: dropIn ? null : number(get('capacity'), 'the whole space')
+      capacity: dropIn ? null : number(get('capacity'), 'the whole space'), apart: form.getAll('apart')
     };
   }
 
@@ -247,7 +247,7 @@ export function createApp({ store, post, origin, assets = {}, title = 'Missing N
       try { return go(base + await task(id, form)); } catch (error) {
         if (!(error instanceof Problem)) throw error;
         // Keep what they typed.
-        if (form.get('do') === 'offer') return show(pages.newOffer(mine, form, error.message), 422);
+        if (form.get('do') === 'offer') return show(pages.newOffer(mine, form, error.message, error.clashes), 422);
         return show(pages.message('That didn’t go through', error.message, base), 422);
       }
     }

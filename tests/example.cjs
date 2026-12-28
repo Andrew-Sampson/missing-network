@@ -204,6 +204,11 @@ async function main() {
       for (const places of ['0', '-1', '1.5', '21', 'x']) assert.equal((await visit(host, invite, { answer: 'yes', places, way: 'check' })).status, 422, places + ' places');
       for (const answer of [{ answer: 'yes', places: 1, way: 'tell', contact: ' ' }, { answer: 'yes', places: 1 }, { places: 1, way: 'check' }]) assert.equal((await visit(host, invite, answer)).status, 422, 'a yes needs an answer and a way to hear');
       assert.equal(JSON.stringify(await host.read()), before, 'nothing is saved');
+      // Two plans for one time, sent at once. One goes out, and the other asks about it.
+      const other = town({ makeStore: () => slow }), venue = await other.desk('https://three.example', { name: 'Hall' });
+      const both = await Promise.all(['Hall A', 'Hall B'].map(location => venue.act('offer', { ...saturday, location, open: 'anyone', limit: 'none', to: venue.id })));
+      assert.deepEqual(both.map(({ status }) => status).sort(), [303, 422]);
+      assert(both.find(({ status }) => status === 422).text.includes('name="apart"'), 'the form asks about a plan that was only just made');
       const answers = await Promise.all(Array.from({ length: 12 }, () => visit(host, invite, { answer: 'yes', places: 1, name: '<script>alert(1)</script>', way: 'check' })));
       assert.equal(answers.filter(({ status }) => status === 303).length, 5, 'five places, five people');
       assert(!(await host.get('/plan/' + key)).text.includes('<script>alert'));
@@ -236,6 +241,15 @@ async function main() {
       assert.equal((await host.read()).outbox.length, 0);
       const again = await host.act('offer', { ...plan, location: 'Garden' });
       assert.equal(again.status, 303);
+      // Another plan at that time goes ahead only once the host says that nobody could mix them up. Two names for one place don't count.
+      const first = again.to.split('/').at(-1), nearby = { ...plan, name: 'Chess', location: 'The garden' };
+      for (const [change, status, asks] of [[{}, 422, true], [{ apart: 'wxyz-wxyz' }, 422, true], [{ location: 'garden ', apart: first }, 422, false]]) {
+        const { status: got, text } = await host.act('offer', { ...nearby, ...change });
+        assert.deepEqual([got, text.includes('name="apart" value="' + first + '"')], [status, asks], JSON.stringify(change));
+      }
+      const chess = await host.act('offer', { ...nearby, location: 'Town hall', apart: first });
+      assert.equal(chess.status, 303, chess.text);
+      await host.act('close', { offer: chess.to.split('/').at(-1) });
       // Offered to a named group, so it stays off the public page.
       assert(!(await (await host.app.fetch(new Request(host.base))).text()).includes('Quiet art morning'));
       // A phone call counts as a confirmation too.
