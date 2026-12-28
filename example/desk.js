@@ -104,7 +104,8 @@ export function take(desk, message, now) {
   }
   // One noisy neighbor can't fill this desk.
   const { heard, questions } = desk.party, theirs = [...Object.values(heard), ...Object.values(questions)].filter(({ from }) => from === message.from).length;
-  if (theirs >= 300 && message.from !== desk.id && !own(heard, planOf(message)) && ['offer', 'close', 'question'].includes(message.type)) return false;
+  const already = message.type === 'question' ? own(questions, keyOf(message.from, message.question)) : own(heard, planOf(message));
+  if (theirs >= 300 && message.from !== desk.id && !already && ['offer', 'close', 'question'].includes(message.type)) return false;
   follow(desk, receive(desk.party, message), now);
   return true;
 }

@@ -490,6 +490,9 @@ async function main() {
       // A full desk says so. The host sees that nobody has confirmed, and the plan arrives once there’s room.
       const { world, host, group, offer, state, deliver } = await pair(), { keys } = await host.read();
       for (let i = 0; i < 300; i++) await deliver(await seal(keys, 'message', { draft: 'missing-network/draft-0', type: 'question', from: host.id, to: group.id, question: reference(), text: 'Is anyone free?' }));
+      // A question it already has isn't refused, or its sender would keep trying for nothing.
+      const [{ question, text }] = Object.values((await group.read()).party.questions), ask = question => seal(keys, 'message', { draft: 'missing-network/draft-0', type: 'question', from: host.id, to: group.id, question, text });
+      assert.deepEqual([(await deliver(await ask(question))).status, (await deliver(await ask(reference()))).status], [202, 503]);
       const plan = await offer({ date: '2027-06-12' });
       assert.equal(await state(plan.key), undefined);
       assert((await host.get('/hosting/' + plan.offer)).text.includes('Not confirmed. They may not have it.'));
