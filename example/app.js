@@ -87,8 +87,9 @@ export function createApp({ store, post, origin, assets = {}, title = 'Missing N
     const sender = own(desk.contacts, opened.value.from);
     // Only desks the organizer has added can reach this one. Their key was checked against their ID when they were added.
     if (!sender?.key || sender.key !== opened.key) return plain(403);
-    await change(id, desk => records.take(desk, opened.value, now()));
-    return plain(202);
+    const { kept } = await change(id, desk => ({ kept: records.take(desk, opened.value, now()) }));
+    // Anything but a 2xx means the sender keeps trying, and its organizer keeps seeing “not confirmed”.
+    return plain(kept ? 202 : 503);
   }
 
   async function createDesk({ name, zone = 'UTC', app = null }) {

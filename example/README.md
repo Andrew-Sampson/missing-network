@@ -82,6 +82,7 @@ These are this example’s answers. Another app could make different ones and wo
 - **How do you know who sent it?** Each desk has a key, and its ID contains a fingerprint of that key. It signs its own address, so nobody can pass around a real desk’s name with a different server. Organizers swap addresses in a way they already trust. A desk ignores anyone its organizer hasn’t added.
 - **How do messages travel?** As signed JSON over HTTPS. A desk keeps trying until the plan is deleted. Until a receipt comes back, the host sees “not confirmed.”
 - **What if two copies disagree?** The draft pauses invitations. This app also asks the organizer to tell anyone who already said yes not to travel yet, because the copy they saw may be the wrong one. They hear again when the plan closes.
+- **What if a desk is full?** It keeps up to 300 plans and questions from any one sender. After that it answers 503, so the sender keeps trying and its organizer sees “not confirmed.” It does the same with a plan more than a year ahead.
 - **When is it deleted?** Plans, replies and contact details go two weeks after the plan ends. A “no” is never saved. Plans can’t be more than a year ahead.
 
 ## What it doesn’t do

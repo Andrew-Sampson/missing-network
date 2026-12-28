@@ -438,7 +438,9 @@ async function main() {
       for (let i = 0; i < 8; i++) await deliver(once);
       await world.quiet();
       assert.equal((await group.read()).outbox.length, 1);
-      for (let i = 0; i < 310; i++) await deliver(await close(reference()));
+      const answers = [];
+      for (let i = 0; i < 310; i++) answers.push((await deliver(await close(reference()))).status);
+      assert.deepEqual([answers.filter(status => status === 202).length, answers.filter(status => status === 503).length], [299, 11], 'a sender hears that its message wasn’t kept');
       await world.quiet();
       assert.equal(Object.keys((await group.read()).party.heard).length, 300);
       await world.pass(500 * DAY);
@@ -483,6 +485,18 @@ async function main() {
         }
         for (const { url, envelope } of world.wire) for (const secret of ['Dana', 'Kai', 'Messenger', 'Luis']) assert(!envelope.includes(secret), secret + ' crossed to ' + url);
       }
+    }
+    {
+      // A full desk says so. The host sees that nobody has confirmed, and the plan arrives once there’s room.
+      const { world, host, group, offer, state, deliver } = await pair(), { keys } = await host.read();
+      for (let i = 0; i < 300; i++) await deliver(await seal(keys, 'message', { draft: 'missing-network/draft-0', type: 'question', from: host.id, to: group.id, question: reference(), text: 'Is anyone free?' }));
+      const plan = await offer({ date: '2027-06-12' });
+      assert.equal(await state(plan.key), undefined);
+      assert((await host.get('/hosting/' + plan.offer)).text.includes('Not confirmed. They may not have it.'));
+      assert.equal((await host.read()).outbox.length, 1, 'it’s still waiting to be sent');
+      await world.pass(61 * DAY);
+      assert.equal(await state(plan.key), 'open', 'it arrives once old questions have gone');
+      assert((await host.get('/hosting/' + plan.offer)).text.includes('read it back correctly'));
     }
   } finally {
     files.forEach(store => store.close());

@@ -94,13 +94,19 @@ export function run(desk, step, now) {
   follow(desk, act(desk.party, step), now);
   return desk.party.log.slice(before);
 }
+// Returns false if it can't be kept yet. The sender has to hear that, or both sides would think it arrived.
 export function take(desk, message, now) {
-  // The record of an old plan may be gone. An ancient copy must not bring it back.
-  if (message.type === 'offer' && (Date.parse(message.facts.endDate) < now || Date.parse(message.facts.endDate) > now + AHEAD)) return;
+  if (message.type === 'offer') {
+    const end = Date.parse(message.facts.endDate);
+    // The record of an old plan may be gone. An ancient copy must not bring it back.
+    if (end < now) return true;
+    if (end > now + AHEAD) return false;
+  }
   // One noisy neighbor can't fill this desk.
   const { heard, questions } = desk.party, theirs = [...Object.values(heard), ...Object.values(questions)].filter(({ from }) => from === message.from).length;
-  if (theirs >= 300 && message.from !== desk.id && !own(heard, planOf(message)) && ['offer', 'close', 'question'].includes(message.type)) return;
+  if (theirs >= 300 && message.from !== desk.id && !own(heard, planOf(message)) && ['offer', 'close', 'question'].includes(message.type)) return false;
   follow(desk, receive(desk.party, message), now);
+  return true;
 }
 
 export function connect(desk, { id, name, key = null, inbox = null }) {
