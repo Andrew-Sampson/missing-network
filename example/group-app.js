@@ -66,7 +66,7 @@ export function createGroupApp({ name, members, origin, assets = {}, now = Date.
 <p class="sign ${{ on: 'on', off: 'off', paused: 'wait' }[state]}"><strong>${{ on: 'This meetup is on', off: 'This meetup is off', paused: 'Details are being checked' }[state]}</strong></p>
 ${state === 'on' && html`<p>${when(facts.startDate, facts.endDate)}<br>${facts.location}<br>Cost: ${facts.cost}<br>Access: ${facts.access}</p>
 ${mine > 0 && html`<p>You said ${mine} ${mine === 1 ? 'person is' : 'people are'} coming.</p>`}
-${late(plan) ? html`<p>The time to reply has passed.</p>` : html`<form method="post">${hidden}<label>How many of you are coming?<input name="count" type="number" min="1" max="20" value="${mine || 1}"></label><button>${mine ? 'Change my reply' : 'Count us in'}</button></form>`}
+${late(plan) ? html`<p>The time to reply has passed.</p>` : html`<form method="post">${hidden}<label>How many of you are coming?<input name="count" type="number" min="1" max="20" value="${mine || 1}"></label><p>If you’re coming, we’ll tell you here if it’s off or the details are in doubt.</p><button>${mine ? 'Change my reply' : 'Count us in'}</button></form>`}
 ${mine > 0 && html`<form method="post">${hidden}<button name="count" value="0" class="quiet">We can’t come</button></form>`}`}</article>`;
   };
   async function handle(request) {

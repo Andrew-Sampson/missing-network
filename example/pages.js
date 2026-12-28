@@ -207,7 +207,7 @@ export function hosting(view, reference) {
     if (id === desk.id) return open ? 'You answer these people yourself.' : 'Check that you’ve told everyone who asked to be told.';
     if (declined) return 'They can’t take this one on.';
     if (!open) return close === 'received' ? 'They know it’s off.' : 'Not confirmed. They may still think it’s on.';
-    return { received: 'They have it, and read it back correctly.', differs: 'Their copy was wrong. The right one has gone out again, which pauses the plan there. Call them, then close this plan and offer it again.', unknown: 'Not confirmed. They may not have it.' }[offer];
+    return { received: 'They have it, and read it back correctly.', differs: 'Their copy was wrong. They may still be using it, so call them. Then close this plan and offer it again.', unknown: 'Not confirmed. They may not have it.' }[offer];
   };
   const unreached = waitingOn(made).filter(([id]) => id !== desk.id), byHand = desk.byHand.filter(({ message }) => message.offer === reference);
   return frame(view, terms.facts.name, html`
@@ -244,7 +244,7 @@ ${link && html`<section><h2>${state === 'closed' ? 'Who was coming' : 'Who’s c
 <p>${terms.places === undefined ? many(people.length, 'reply', 'replies') + '.' : given + ' of ' + many(terms.places, 'place') + ' promised.'} ${ours ? '' : nameOf(desk, from) + ' can’t see this.'}</p>
 ${people.length > 0 && html`<ul class="rows">${people.map(([person, { note, contact, about }]) => html`<li><strong>${note || 'Someone who didn’t leave a name'}</strong><span>${about[key].reply === 'yes' ? (terms.places === undefined ? 'Coming.' : many(about[key].places, 'place') + '.') : 'Was coming.'} ${contact ? 'Tell them about changes: ' + contact : 'Will check their page before traveling.'}</span>${about[key].reply === 'yes' && html`<details><summary>Remove</summary><p>Their page will stop working. The place isn’t given to anyone else.</p>${button('Remove this reply', { do: 'remove-person', person, ...plan }, base, 'stop')}</details>`}</li>`)}</ul>`}
 ${!closed && html`<details class="card"><summary>Someone told you another way</summary><form method="post" action="${base}/do"><input type="hidden" name="do" value="add-person"><input type="hidden" name="plan" value="${key}"><input type="hidden" name="once" value="${once}">
-<label>What you call them<input name="name" required maxlength="60"></label><label>How many people<input name="places" type="number" min="1" max="20" value="1" required></label><label>How you’ll reach them if it’s off<input name="contact" required maxlength="120" placeholder="Messenger"></label><button>Write it down</button></form></details>`}</section>`}
+<label>What you call them<input name="name" required maxlength="60"></label><label>How many people<input name="places" type="number" min="1" max="20" value="1" required></label><label>How you’ll reach them if it’s off or in doubt<input name="contact" required maxlength="120" placeholder="Messenger"></label><button>Write it down</button></form></details>`}</section>`}
 <section><h2>The plan</h2>${facts(terms)}<p>From ${nameOf(desk, from)}. Before traveling: ${linked(terms.facts.checkAt)}</p><p>Reference: ${offer}</p></section>`);
 }
 
@@ -262,7 +262,7 @@ ${closed ? state === 'open' && html`<p class="lead">${closed}</p>` : html`<form 
 <h2>Would you like to come?</h2>
 <label>How many people, including you?<input name="places" type="number" min="1" max="20" required value="${form.get('places') || 1}"></label>
 <label>What should ${desk.name} call you?<small>Optional. A first name is plenty. Leave out children’s names.</small><input name="name" maxlength="60" value="${form.get('name') || ''}" autocomplete="off"></label>
-<fieldset><legend>If it’s called off, how will you find out?</legend>
+<fieldset><legend>If it’s called off, or the details are in doubt, how will you find out?</legend>
 <label class="pick"><input type="radio" name="way" value="check"${form.get('way') !== 'tell' && html` checked`}><span>I’ll check my page before I leave</span></label>
 <label class="pick"><input type="radio" name="way" value="tell"${form.get('way') === 'tell' && html` checked`}><span>Please tell me</span></label>
 <label>Where they can reach you<small>Only if you’d like to be told.</small><input name="contact" maxlength="120" value="${form.get('contact') || ''}" placeholder="Text 555 0142"></label></fieldset>
@@ -277,7 +277,7 @@ export function mine({ desk, heard, person, key, link }) {
 <h1>${terms?.facts.name || 'Your plan'}</h1>
 ${open ? sign(['on', 'It’s on'], places ? 'You have ' + many(places, 'place') + '.' : 'It’s a drop-in, so no place is held for you.') : state === 'closed' ? sign(['off', 'It’s off'], 'Please don’t travel. If there’s another plan, you’d be asked again.') : sign(['wait', 'The details are being checked'], 'Please don’t travel. Look here again later.')}
 ${open && facts(terms)}
-${open && html`<p class="lead">${person.contact ? desk.name + ' will tell you if it’s off. It’s still worth checking this page before you leave.' : 'Nobody will message you, so check this page before you leave.'}</p>
+${open && html`<p class="lead">${person.contact ? desk.name + ' will tell you if it’s off or in doubt. It’s still worth checking this page before you leave.' : 'Nobody will message you, so check this page before you leave.'}</p>
 <p>You can also check with the host: ${linked(terms.facts.checkAt)}</p>`}
 ${copyBox('mine', 'Your private page. Save this link.', link)}
 <details class="card"><summary>${open ? 'I can’t come after all' : 'Delete my reply'}</summary><p>Your reply will be deleted. You don’t need to give a reason.</p><form method="post"><button class="stop" name="do" value="leave">${open ? 'Take me off the list' : 'Delete it'}</button></form></details>`);

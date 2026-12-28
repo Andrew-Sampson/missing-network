@@ -298,7 +298,7 @@ export function createApp({ store, post, origin, assets = {}, title = 'Missing N
       const once = form.get('once'), way = form.get('way'), contact = oneLine(form.get('contact'), 120), again = problem => show(pages.invitation({ ...view, form, problem }), 422);
       if (view.closed) return again(view.closed);
       if (form.get('answer') !== 'yes' || !isOnce(once)) return again('Please choose yes or no.');
-      if (!['check', 'tell'].includes(way)) return again('How will you find out if it’s off?');
+      if (!['check', 'tell'].includes(way)) return again('How will you find out if something’s wrong?');
       if (way === 'tell' && !contact) return again('Where can they reach you? Or choose to check your page instead.');
       const person = await personFor(once), mine = { desk: desk.id, plan: found.plan, person };
       if (!await link(once, mine, until(heard.terms.facts))) {

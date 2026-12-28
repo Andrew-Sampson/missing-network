@@ -456,7 +456,7 @@ async function main() {
         await group.act('share', { plan: plan.key });
         if (app) await member('Luis', { plan: plan.key, count: 2 });
         const invite = app ? null : linkIn((await group.get('/plan/' + plan.key)).text, 'i');
-        const kai = app ? null : group.origin + (await visit(group, invite, { answer: 'yes', places: 1, name: 'Kai', way: 'check' })).to;
+        const kai = app ? null : group.origin + (await visit(group, invite, { answer: 'yes', places: 1, name: 'Kai N.', way: 'check' })).to;
         if (!app) await visit(group, invite, { answer: 'yes', places: 2, name: 'Dana', way: 'tell', contact: 'Messenger' });
         assert(!(await group.get()).text.includes('Tell Dana'), 'nobody is told while nothing is wrong');
         world.down.clear();
@@ -483,7 +483,7 @@ async function main() {
           await group.act('told', { person, plan: plan.key, kind: 'correction' });
           assert(!(await group.get()).text.includes('Tell Dana'));
         }
-        for (const { url, envelope } of world.wire) for (const secret of ['Dana', 'Kai', 'Messenger', 'Luis']) assert(!envelope.includes(secret), secret + ' crossed to ' + url);
+        for (const { url, value } of world.wire) for (const secret of ['Dana', 'Kai N.', 'Messenger', 'Luis']) assert(!JSON.stringify(value).includes(secret), secret + ' crossed to ' + url);
       }
     }
     {

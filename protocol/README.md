@@ -43,7 +43,7 @@ Where a [schema.org Event](https://schema.org/Event) property fits, the draft bo
 1. **An offer never changes.** If the room, time, cost or audience changes, the host closes it and makes another. An old yes has nothing to attach to, so nobody is moved into a plan they didn’t choose.
 2. **Closed stays closed.** A late or repeated message can’t reopen a plan, whatever order messages arrive in.
 3. **Each relay gets its own limit.** The host decides how many places each group may promise. Two groups can’t promise the same last seat, and neither reports a count. A place that comes back isn’t handed out again. Leaving out the limit makes it a drop-in, where nobody is promised a place.
-4. **If two copies disagree, stop.** Pause invitations and check with the host through a contact you already had. The receipt shows the host what you were sent. If it’s wrong, the host sends the right one again, and the two copies pause the plan.
+4. **If two copies disagree, stop.** Pause invitations and check with the host through a contact you already had. The receipt shows the host what you were sent. If it’s wrong, the host sends the right one again, and the two copies pause the plan. Someone who already said yes may be relying on the wrong copy. As advice for now, show that it’s being checked wherever they agreed to look, and tell them if they’ve agreed to hear about problems like this. No message tells the host whether you did.
 5. **No receipt means unknown.** Sent never means delivered. The host should try another route. A host closes one plan before offering another in the same place at the same time, and waits until every group has confirmed. Otherwise someone could arrive expecting a private gathering and find a public one.
 6. **Every message works as plain words.** It should make sense read over the phone or pasted into a post, with a short reference to match it by.
 
@@ -86,6 +86,7 @@ If a profile of one of these covers the same cases, use it and drop this.
 - How do messages travel? Email, a web request and a phone call would all do.
 - Should fixing a typo require everyone to answer again? Rule 1 says yes. That may be too strict.
 - Can a host raise a group’s limit, or can a group hand places back?
+- Should a group have to warn people who’ve already said yes when a plan is paused? Rule 4 only advises it. A warning can save a wasted trip. If one person forwarded a bad copy, it can also worry everyone for nothing.
 - What if a group never confirms that a plan is off?
 - Should an organizer wait to confirm a cancellation until their members have heard? Here the receipt goes out at once and says nothing about members. A replacement can open while someone still expects the old plan.
 - Should plain words mention the time zone? They give the local time. If two copies differ only in their offset from UTC, software would notice and a person wouldn’t.
