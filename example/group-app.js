@@ -28,6 +28,7 @@ export function createGroupApp({ name, members, origin, assets = {}, now = Date.
       plan.shown = true;
       for (const member of members) notices[member].push('New meetup: ' + plan.facts.name);
     }
+    if (state === 'paused') for (const member of Object.keys(plan.replies)) notices[member].push('The details of ' + plan.facts.name + ' are being checked. Please don’t travel yet.');
     if (state === 'off') {
       // Being told not to travel can't wait for quiet hours.
       for (const member of Object.keys(plan.replies)) notices[member].push(plan.facts.name + ' is off. Please don’t travel.');

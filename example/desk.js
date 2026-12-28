@@ -184,10 +184,19 @@ export function leave(desk, person) {
   desk.party.notices = desk.party.notices.filter(notice => notice.person !== person);
 }
 
-// People who asked to be told, and haven’t been yet.
-export const toTell = desk => desk.party.notices.flatMap((notice, n) =>
-  notice.kind === 'correction' && notice.state === 'waiting' ? [{ n, ...notice, ...desk.party.people[notice.person] }] : []);
-export function told(desk, person, key) {
+// People who asked to be told, and haven’t been yet. A paused plan can’t be trusted, so they hear about that as well as about the end.
+export const toTell = ({ party }) => [
+  ...party.notices.flatMap((notice, n) => notice.kind === 'correction' && notice.state === 'waiting' ? [{ n, ...notice, ...party.people[notice.person] }] : []),
+  ...Object.entries(party.people).flatMap(([person, details]) => Object.entries(details.about)
+    .filter(([key, { reply }]) => reply === 'yes' && details.contact && !details.warned && party.heard[key].state === 'check')
+    .map(([key]) => ({ n: person, person, key, kind: 'pause', ...details })))
+];
+export function told(desk, person, key, kind) {
+  // The plan may have closed while they were being told about the pause. That’s still to come.
+  if (kind === 'pause') {
+    if (own(desk.party.people, person)) desk.party.people[person].warned = true;
+    return;
+  }
   for (const notice of desk.party.notices) {
     if (notice.person === person && notice.key === key && notice.kind === 'correction' && notice.state === 'waiting') notice.state = 'handed off';
   }

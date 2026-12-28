@@ -200,7 +200,7 @@ export function createApp({ store, post, origin, assets = {}, title = 'Missing N
       return '';
     },
     async told(id, form) {
-      await change(id, desk => { records.told(desk, form.get('person'), form.get('plan')); });
+      await change(id, desk => { records.told(desk, form.get('person'), form.get('plan'), form.get('kind')); });
       return form.get('back') === 'plan' ? '/plan/' + form.get('plan') : '';
     },
     async confirmed(id, form) {

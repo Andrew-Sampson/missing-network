@@ -42,7 +42,7 @@ If your app already has group meetups, it needs one web address that takes an up
 | `state` | What your app does |
 | --- | --- |
 | `on` | Show the meetup to the group. Stop at `places`, counting people rather than families. `null` means there’s no limit. |
-| `paused` | Stop taking replies. Two copies of the plan disagree, so nobody should travel yet. |
+| `paused` | Stop taking replies, and tell everyone who said yes not to travel yet. Two copies of the plan disagree. It won’t come back on. The host closes it and offers another. |
 | `off` | Tell everyone who said yes, even during quiet hours. Clear their replies. It never comes back on. |
 
 Each update has a `plan`, which stays the same, and a `number`, which goes up. Ignore a number you’ve already passed. Every update also has the whole plan, in `facts`, `places`, `openTo`, `replyBy`, `host` and `reference`, because an earlier one may not have arrived. `off` can be the first thing you hear.
@@ -81,6 +81,7 @@ These are this example’s answers. Another app could make different ones and wo
 
 - **How do you know who sent it?** Each desk has a key, and its ID contains a fingerprint of that key. It signs its own address, so nobody can pass around a real desk’s name with a different server. Organizers swap addresses in a way they already trust. A desk ignores anyone its organizer hasn’t added.
 - **How do messages travel?** As signed JSON over HTTPS. A desk keeps trying until the plan is deleted. Until a receipt comes back, the host sees “not confirmed.”
+- **What if two copies disagree?** The draft pauses invitations. This app also asks the organizer to tell anyone who already said yes not to travel yet, because the copy they saw may be the wrong one. They hear again when the plan closes.
 - **When is it deleted?** Plans, replies and contact details go two weeks after the plan ends. A “no” is never saved. Plans can’t be more than a year ahead.
 
 ## What it doesn’t do

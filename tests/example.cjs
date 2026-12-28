@@ -444,6 +444,46 @@ async function main() {
       await world.pass(500 * DAY);
       assert.deepEqual([(await group.read()).outbox, (await group.read()).party.heard], [[], {}]);
     }
+    {
+      // People say yes to a wrong copy, and then the right one turns up. Everyone who asked to be told hears not to travel, and hears again when it closes.
+      for (const app of [false, true]) {
+        const { world, host, group, circle, offer, state, deliver, member } = await pair({ app });
+        world.down.add(group.origin);
+        const plan = await offer(), right = world.wire.find(({ value }) => value.type === 'offer').value;
+        await deliver(await seal((await host.read()).keys, 'message', { ...right, facts: { ...right.facts, startDate: '2027-03-06T09:00-06:00' } }));
+        await group.act('share', { plan: plan.key });
+        if (app) await member('Luis', { plan: plan.key, count: 2 });
+        const invite = app ? null : linkIn((await group.get('/plan/' + plan.key)).text, 'i');
+        const kai = app ? null : group.origin + (await visit(group, invite, { answer: 'yes', places: 1, name: 'Kai', way: 'check' })).to;
+        if (!app) await visit(group, invite, { answer: 'yes', places: 2, name: 'Dana', way: 'tell', contact: 'Messenger' });
+        assert(!(await group.get()).text.includes('Tell Dana'), 'nobody is told while nothing is wrong');
+        world.down.clear();
+        await world.pass(DAY / 24);
+        assert.equal(await state(plan.key), 'check');
+        assert((await host.get('/hosting/' + plan.offer)).text.includes('close this plan and offer it again'), 'the host knows what to do');
+        if (app) {
+          assert(circle.notices.Luis.at(-1).includes('Please don’t travel yet') && !circle.notices.Mei.some(text => text.includes('travel')), 'only people who were coming are told');
+        } else {
+          for (const page of ['', '/plan/' + plan.key]) {
+            const { text } = await group.get(page), words = text.match(/<textarea id="tell-[^>]*>([^<]*)/)[1];
+            assert(text.includes('Tell Dana not to travel yet') && text.includes('Messenger') && !text.includes('Tell Kai'), 'the organizer has someone to tell');
+            assert(words.includes('Quiet art morning') && !/9 a\.m\.|10 a\.m\./.test(words), 'a time that may be wrong isn’t repeated');
+          }
+          const { text } = await visit(group, kai);
+          assert(text.includes('Please don’t travel') && !text.includes('says it’s on'), 'a paused plan doesn’t promise to come back');
+          const [person] = Object.entries((await group.read()).party.people).find(([, { note }]) => note === 'Dana'), press = () => group.act('told', { person, plan: plan.key, kind: 'pause' });
+          await press();
+          assert(!(await group.get()).text.includes('Tell Dana'));
+          await host.act('close', plan);
+          // Pressing the old button again, from a page left open, doesn’t count as telling Dana that it’s off.
+          await press();
+          assert((await group.get()).text.includes('Tell Dana that Quiet art morning is off'));
+          await group.act('told', { person, plan: plan.key, kind: 'correction' });
+          assert(!(await group.get()).text.includes('Tell Dana'));
+        }
+        for (const { url, envelope } of world.wire) for (const secret of ['Dana', 'Kai', 'Messenger', 'Luis']) assert(!envelope.includes(secret), secret + ' crossed to ' + url);
+      }
+    }
   } finally {
     files.forEach(store => store.close());
     rmSync(folder, { recursive: true });

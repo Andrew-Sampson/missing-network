@@ -90,15 +90,17 @@ ${copyBox('address', 'Address', address)}`);
 const frame = ({ desk, base }, title, body) => page(title + ' | ' + desk.name, body, { home: { path: base, name: desk.name, links: html`<nav><a href="${base}/new">Offer a plan</a><a href="${base}/connections">Connections</a></nav>` } });
 
 const waitingOn = made => Object.entries(made.sent).filter(([, { offer, close, declined }]) => made.state === 'closed' ? close === 'unknown' : !declined && offer !== 'received');
-const tellBox = (desk, base, { n, person, key, note, contact }, back = '') => html`<article class="slip">
-<h3>Tell ${note || 'someone'} that ${desk.party.heard[key]?.terms?.facts.name || 'a plan'} is off</h3>
+const tellBox = (desk, base, { n, person, key, kind, note, contact }, back = '') => html`<article class="slip">
+<h3>Tell ${note || 'someone'} ${kind === 'pause' ? 'not to travel yet for ' : 'that '}${desk.party.heard[key]?.terms?.facts.name || 'a plan'}${kind !== 'pause' && ' is off'}</h3>
 <p>They asked you to reach them here: <strong>${contact}</strong></p>
-${copyBox('tell-' + n, 'You could say', offWords(desk, key))}
-${button('I’ve told them', { do: 'told', person, plan: key, back }, base)}</article>`;
+${copyBox('tell-' + n, 'You could say', kind === 'pause' ? pauseWords(desk, key) : offWords(desk, key))}
+${button('I’ve told them', { do: 'told', person, plan: key, kind, back }, base)}</article>`;
 function offWords(desk, key) {
   const terms = desk.party.heard[key]?.terms;
   return terms ? terms.facts.name + ' on ' + when(terms.facts.startDate) + ' is off. Please don’t travel. If there’s another plan, I’ll ask you again.' : 'The plan is off. Please don’t travel.';
 }
+// It doesn’t repeat the time, because that may be the part that’s wrong.
+const pauseWords = (desk, key) => 'I’m checking the details of ' + desk.party.heard[key].terms.facts.name + ' with the host. Please don’t travel unless you hear from me.';
 const handBox = (desk, base, { n, message }) => html`<article class="slip"><h3>${message.type === 'close' ? 'Tell ' + nameOf(desk, message.to) + ' it’s off' : 'Give ' + nameOf(desk, message.to) + ' this ' + message.type}</h3>
 ${copyBox('hand-' + n, 'Read this out, print it or send it', inWords(desk, message))}
 <p>${message.type === 'offer' ? 'Ask them to read it back. If anything is different, send it again.' : 'Wait until they confirm.'}</p>
@@ -121,7 +123,7 @@ export function desk(view) {
 ${telling.map(item => tellBox(desk, base, item))}
 ${desk.byHand.filter(({ message }) => message.offer).map(item => handBox(desk, base, item))}
 ${unsure.map(([key, { terms, state }]) => html`<article class="slip"><h3>Your app may still say ${terms.facts.name} is on</h3><p>It ${state === 'closed' ? 'is off' : 'has to be checked'}, and your app hasn’t confirmed that it knows. We’ll keep trying. Until this goes away, tell people yourself.</p><p><a href="${base}/plan/${key}">See the plan</a></p></article>`)}
-${paused.map(([key, { from, terms }]) => html`<article class="slip"><h3>Check ${terms.facts.name} with ${nameOf(desk, from)}</h3><p>Two copies disagree, so replies are paused. Call them on a number you already had.</p><p><a href="${base}/plan/${key}">See the plan</a></p></article>`)}
+${paused.map(([key, { from, terms }]) => html`<article class="slip"><h3>Check ${terms.facts.name} with ${nameOf(desk, from)}</h3><p>Two copies disagree, so replies are paused. Call them on a number you already had. They’ll need to close this plan and offer it again.</p><p><a href="${base}/plan/${key}">See the plan</a></p></article>`)}
 ${fresh.map(([key, { from, terms }]) => html`<article class="slip"><h3>${nameOf(desk, from)} has a plan for your group</h3><p>${terms.facts.name}, ${when(terms.facts.startDate, terms.facts.endDate)}</p><p><a class="button" href="${base}/plan/${key}">Look at it</a></p></article>`)}
 ${questions.map(({ from, question, text }) => html`<article class="slip"><h3>${nameOf(desk, from)} asks</h3><p>${text}</p><p>Nothing is booked. If you can do it, offer a plan.</p><div class="actions"><a class="button" href="${base}/new?to=${from}">Offer a plan</a>${button('We can’t take this on', { do: 'decline-question', from, question }, base, 'quiet')}</div></article>`)}
 </section>
@@ -205,7 +207,7 @@ export function hosting(view, reference) {
     if (id === desk.id) return open ? 'You answer these people yourself.' : 'Check that you’ve told everyone who asked to be told.';
     if (declined) return 'They can’t take this one on.';
     if (!open) return close === 'received' ? 'They know it’s off.' : 'Not confirmed. They may still think it’s on.';
-    return { received: 'They have it, and read it back correctly.', differs: 'Their copy was wrong. The right one has gone out again. Call to check.', unknown: 'Not confirmed. They may not have it.' }[offer];
+    return { received: 'They have it, and read it back correctly.', differs: 'Their copy was wrong. The right one has gone out again, which pauses the plan there. Call them, then close this plan and offer it again.', unknown: 'Not confirmed. They may not have it.' }[offer];
   };
   const unreached = waitingOn(made).filter(([id]) => id !== desk.id), byHand = desk.byHand.filter(({ message }) => message.offer === reference);
   return frame(view, terms.facts.name, html`
@@ -231,7 +233,7 @@ export function plan(view, key) {
   const plan = { plan: key };
   return frame(view, terms.facts.name, html`
 <h1>${terms.facts.name}</h1>
-${sign(states[state], state === 'check' ? 'Replies are paused. Call ' + nameOf(desk, from) + ' on a number you already had.' : '')}
+${sign(states[state], state === 'check' ? 'Replies are paused. Call ' + nameOf(desk, from) + ' on a number you already had. They’ll need to close this plan and offer it again.' : '')}
 ${telling.map(item => tellBox(desk, base, item, 'plan'))}
 ${state === 'open' && !shared && html`<section class="slip"><h2>Would this suit your people?</h2><p>${terms.places === undefined ? 'It’s a drop-in, so nobody is promised a place.' : 'You can promise ' + many(terms.places, 'place') + '.'} ${nameOf(desk, from)} won’t be told who you invite.</p>
 <div class="actions">${button(desk.app ? 'Show it in our app' : 'Get the invitation', { do: 'share', ...plan }, base)}${!ours && button('Pass on this one', { do: 'pass', ...plan }, base, 'quiet')}</div></section>`}
@@ -273,7 +275,7 @@ export function mine({ desk, heard, person, key, link }) {
   return page(open ? 'You’re coming' : 'Please don’t travel', html`
 <p class="from">From ${desk.name}</p>
 <h1>${terms?.facts.name || 'Your plan'}</h1>
-${open ? sign(['on', 'It’s on'], places ? 'You have ' + many(places, 'place') + '.' : 'It’s a drop-in, so no place is held for you.') : state === 'closed' ? sign(['off', 'It’s off'], 'Please don’t travel. If there’s another plan, you’d be asked again.') : sign(['wait', 'The details are being checked'], 'Please don’t travel until this page says it’s on.')}
+${open ? sign(['on', 'It’s on'], places ? 'You have ' + many(places, 'place') + '.' : 'It’s a drop-in, so no place is held for you.') : state === 'closed' ? sign(['off', 'It’s off'], 'Please don’t travel. If there’s another plan, you’d be asked again.') : sign(['wait', 'The details are being checked'], 'Please don’t travel. Look here again later.')}
 ${open && facts(terms)}
 ${open && html`<p class="lead">${person.contact ? desk.name + ' will tell you if it’s off. It’s still worth checking this page before you leave.' : 'Nobody will message you, so check this page before you leave.'}</p>
 <p>You can also check with the host: ${linked(terms.facts.checkAt)}</p>`}
