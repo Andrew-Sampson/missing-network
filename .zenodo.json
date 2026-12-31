@@ -1,0 +1,20 @@
+{
+  "title": "The Missing Network",
+  "upload_type": "software",
+  "description": "<p>An open research project exploring how people in different local groups could find each other for in-person gatherings without pooling member lists. Includes an unreviewed draft protocol with fictional test cases, an example app, two interactive stories, a paper exercise and a proposed pilot.</p><p>This is a research proposal by one author. Nobody else has reviewed or adopted it, no live networks are connected, and there are no pilot results.</p><p>Code is licensed under Apache 2.0. Writing and illustrations are licensed under CC BY 4.0. LICENSING.md explains how to credit the work and what isn't included.</p><p>Website: <a href=\"https://themissing.network/\">https://themissing.network/</a></p>",
+  "creators": [
+    {
+      "name": "Sampson, Andrew",
+      "orcid": "0009-0006-5455-4561"
+    }
+  ],
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "keywords": [
+    "community coordination",
+    "local groups",
+    "social connection",
+    "open protocol",
+    "privacy"
+  ]
+}
