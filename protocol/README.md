@@ -128,4 +128,4 @@ From the repository root, run `node tests/protocol.cjs` with Node 22 or later. I
 
 A fictional case that breaks a rule is the most useful thing you could send. Leave out real names, messages and incidents.
 
-No reuse terms have been chosen, so publishing this draft doesn’t grant permission to build on it. [Governance](../GOVERNANCE.md) explains what has to be settled first.
+You can build on this draft under your own name. [Reuse and credit](../LICENSING.md) has the terms.

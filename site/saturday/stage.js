@@ -253,7 +253,9 @@
         heading.tabIndex = -1;
         const link = (text, href, className) => Object.assign(make('a', className, text), { href });
         actions.append(link('Picture it in your town', '../index.html#your-town', 'go'), link('Why we’re building this', '../index.html#story', 'plain'));
-        bank.replaceChildren(heading, make('p', 'text', text), make('p', 'last', last), actions, make('p', 'note', note));
+        const credit = make('p', 'note', note + ' ');
+        credit.append(link('Reuse and credit', '../license.txt'));
+        bank.replaceChildren(heading, make('p', 'text', text), make('p', 'last', last), actions, credit);
         bank.hidden = false;
         bank.classList.add('end');
         heading.focus({ preventScroll: true });

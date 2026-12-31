@@ -64,7 +64,7 @@ In these exercises **Blue** means a quiet room on Saturday. **Green** means a no
 A second town might run the guide perfectly without ever exchanging messages with the first. That shows the instructions can travel. Test three distinct claims.
 
 - **Operational independence.** Can a fresh organizer handle a closure and a late reply with an unfamiliar host, without coaching? Identify where a personal introduction still matters.
-- **Institutional independence.** Once [reuse terms](../GOVERNANCE.md) are settled, can a community use its own name, replace a venue, refuse a feature, budget the work and resolve a complaint without Andrew or Our Circle?
+- **Institutional independence.** Under the [reuse terms](../LICENSING.md), can a community use its own name, replace a venue, refuse a feature, budget the work and resolve a complaint without Andrew or Our Circle?
 - **Technical independence.** Can unrelated teams agree on what happens to a changed offer without shared project services? First identify two parties in one real workflow who need that agreement.
 
 Ask each maintainer which repeated disagreement they would spend time or money to resolve. Try a better instruction and existing tools first. If a call reliably settles the matter at a cost the parties accept, publish the procedure and stop there. Investigate a new rule only when a consequential gap persists across settings and independent maintainers want to address it.

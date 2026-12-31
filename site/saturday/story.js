@@ -166,7 +166,7 @@
     title: 'How many other lights are on tonight?',
     text: 'Someone near you is probably awake and wishing for company. A few streets away, there may be an empty room and a box of paint. They just can’t see each other yet.',
     last: 'That’s the missing network.',
-    note: 'You’ve been reading a story. The replies were written ahead of time, no AI was running, and no real apps or groups were connected. In a real town, a librarian or someone at parks and rec could be the one texting back.'
+    note: 'You’ve been reading a story by Andrew Sampson. The replies were written ahead of time, no AI was running, and no real apps or groups were connected. In a real town, a librarian or someone at parks and rec could be the one texting back.'
   });
 
   globalThis.saturday = { tell, words, lights };

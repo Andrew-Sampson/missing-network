@@ -22,6 +22,17 @@ for (const [project, url] of [['site', new URL(demo).origin + '/'], ['penguins',
     const version = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0, 12);
     assert(html.includes('"' + file + '?v=' + version + '"'), 'Missing asset version for ' + file);
   }
+  // Every published page names its author and links to the terms, and the terms travel with it.
+  const terms = readFileSync(path.join(dir, 'license.txt'), 'utf8');
+  for (const file of ['LICENSING.md', 'NOTICE', 'LICENSE', 'LICENSE-CC-BY-4.0.txt']) {
+    assert(terms.includes(readFileSync(path.join(root, file), 'utf8').trim()), 'Missing terms from ' + file);
+  }
+  for (const page of project === 'site' ? ['index.html', 'protocol/index.html', 'saturday/index.html'] : ['index.html']) {
+    const text = readFileSync(path.join(dir, page), 'utf8');
+    assert(text.includes('<meta name="author" content="Andrew Sampson">'), 'Missing author on ' + page);
+    const [, link] = text.match(/<link rel="license" href="([^"]+)">/) || [];
+    assert(link && path.join(dir, path.dirname(page), link) === path.join(dir, 'license.txt'), 'Missing terms link on ' + page);
+  }
   const tags = Object.fromEntries([...html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)"/g)]
     .map(match => match.slice(1)));
   assert.equal(tags['og:url'], url);
@@ -307,6 +318,7 @@ async function check(source, storySource, draftSource, weekSource, story, demo) 
           await new Promise(resolve => setTimeout(resolve, 0));
         }
         expect(bank.textContent.includes('no AI was running'), 'story disclosure');
+        expect(bank.textContent.includes('Andrew Sampson') && get('#bank .note a').getAttribute('href') === '../license.txt', 'story credit');
         expect([...d.images].every(img => img.naturalWidth), 'story pictures');
       }
       click('#again');

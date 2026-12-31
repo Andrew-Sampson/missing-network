@@ -110,4 +110,4 @@ Run `node ../tests/example.cjs` to check it. That covers a full Saturday between
 
 **What passing shows.** One author’s app follows one author’s draft. A second app by someone else, written from the draft alone, would show much more. See [independent operation](../design/independence.md).
 
-No reuse terms have been chosen yet, so publishing this doesn’t give permission to build on it. [Governance](../GOVERNANCE.md) explains what has to be settled first.
+You can build on this app. The code is under Apache 2.0, and [Reuse and credit](../LICENSING.md) explains how to credit it.

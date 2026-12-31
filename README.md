@@ -14,7 +14,7 @@ The idea behind the proposed **open coordination protocol** is simple. People co
 
 [**Live one Saturday →**](https://themissing.network/saturday/) &nbsp; · &nbsp; [**Play The Penguin Problem →**](https://thepenguinproblem.org/) &nbsp; · &nbsp; [Try the paper exercise](practice/rehearsal.md)
 
-> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is an [early draft of the messages](protocol/README.md) and an [example app](example/README.md) that runs on your own computer. Nobody else has reviewed or adopted either one. There is no interoperability result or validated pilot finding. [Evidence labels and reuse terms](GOVERNANCE.md)
+> **Project status · Research proposal.** Both websites are fictional illustrations. No live networks are connected. There is an [early draft of the messages](protocol/README.md) and an [example app](example/README.md) that runs on your own computer. Nobody else has reviewed or adopted either one. There is no interoperability result or validated pilot finding. [Evidence labels](GOVERNANCE.md) · [Reuse and credit](LICENSING.md)
 
 ## One Saturday, one gathering
 
@@ -128,6 +128,10 @@ The [example app](example/README.md) isn’t on either website. To try it, run `
 
 Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules, and the AI’s replies in One Saturday were written ahead of time. They have no accounts, registration service, live matching or AI calls. They save no preferences, book no rooms and send no invitations. On the live sites, Cloudflare counts visits and measures page speed. It isn’t told which answers people pick.
 
+## Reuse and credit
+
+The Missing Network is by Andrew Sampson ([ORCID](https://orcid.org/0009-0006-5455-4561)). You can use and change it under your own name, as long as you credit it. Code is under [Apache 2.0](LICENSE), and writing and illustrations are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The project names and my family’s story aren’t included. [How to credit it](LICENSING.md)
+
 ## Build
 
 Run these commands from the repository root with Node.js. No packages or environment variables are required.
@@ -144,7 +148,7 @@ Each command replaces its own output folder. Open `dist/site/index.html`, `dist/
 | themissing.network | `node build.cjs site` | `dist/site` |
 | thepenguinproblem.org | `node build.cjs penguins` | `dist/penguins` |
 
-Both builds use artwork from `site/assets` and include their own social preview image. To make single HTML files of the home page and One Saturday, run `node site/standalone.cjs`. See [source notes](site/README.md) for the illustration generator.
+Both builds use artwork from `site/assets` and include their own social preview image and a `license.txt` with the credit and reuse terms. To make single HTML files of the home page and One Saturday, run `node site/standalone.cjs`. See [source notes](site/README.md) for the illustration generator.
 
 ## Tests
 

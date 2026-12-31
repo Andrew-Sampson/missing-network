@@ -1,6 +1,6 @@
 # The main site
 
-Open `index.html` locally to see the site, or `saturday/index.html` to play the story. For deployment, run `node build.cjs site` from the repository root and serve `dist/site`. This includes the social preview PNGs.
+Open `index.html` locally to see the site, or `saturday/index.html` to play the story. For deployment, run `node build.cjs site` from the repository root and serve `dist/site`. This includes the social preview PNGs and `license.txt`.
 
 ## Source files
 

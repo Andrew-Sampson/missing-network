@@ -1,6 +1,7 @@
 {
   "name": "missing-network-example",
   "private": true,
+  "license": "Apache-2.0",
   "description": "An example of Draft 0 running between real desks. No packages needed.",
   "type": "module",
   "engines": { "node": ">=22.13" },

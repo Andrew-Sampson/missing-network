@@ -9,7 +9,7 @@
 | Repository publication | Andrew Sampson maintains the discussion text. The family story describes his role in starting Our Circle. Record that interest when weighing any proposal involving the platform. |
 | Community review and independent technical review | Roles unfilled. No substantive rule has been adopted. [Draft 0](protocol/README.md) is one author’s unreviewed proposal. |
 | Local oversight, paid advisors and private incident response | To be established and tested locally before involving participants. Public issues are for fiction only. |
-| Open decisions | Whether repeated coordination helps, whether any technical rule is needed and what reuse terms should cover each kind of material. |
+| Open decisions | Whether repeated coordination helps and whether any technical rule is needed. |
 
 **While review roles are unfilled**, the author may publish clearly labeled, unreviewed proposals and correct factual or editorial mistakes. Log objections and alternative interpretations alongside them. Substantive rules stay proposed until the review described below is possible. No author-only decision counts as independent review, community approval or permission to start a trial.
 
@@ -63,4 +63,4 @@ Apply labels to individual claims. A working demo does not validate a social out
 
 ## Reuse and independence
 
-This draft does not grant new rights to reproduce, translate, modify or distribute these materials. Before inviting reuse, document explicit terms for text, examples, test materials and any code. Distinguish branding and third-party assets. Public visibility alone does not supply the intended permissions. The goal is for an independent group to implement and maintain compatible behavior under its own name without project infrastructure. See the [independence cases](design/independence.md).
+Anyone can reuse the code under Apache 2.0, and the writing and illustrations under CC BY 4.0. [Reuse and credit](LICENSING.md) covers files that hold both, how to credit the work, and what isn’t included. Permission to reuse the draft doesn’t mean anyone has reviewed or adopted it. The goal is for an independent group to implement and maintain compatible behavior under its own name without project infrastructure. See the [independence cases](design/independence.md).

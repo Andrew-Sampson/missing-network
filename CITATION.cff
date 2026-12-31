@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please cite it as below."
+type: software
+title: "The Missing Network"
+abstract: "An open research project exploring how people in different local groups could find each other for in-person gatherings without pooling member lists. Includes fictional walkthroughs, an unreviewed draft protocol and an example app."
+authors:
+  - family-names: Sampson
+    given-names: Andrew
+    orcid: "https://orcid.org/0009-0006-5455-4561"
+url: "https://themissing.network/"
+repository-code: "https://github.com/Andrew-Sampson/missing-network"
+license-url: "https://github.com/Andrew-Sampson/missing-network/blob/main/LICENSING.md"

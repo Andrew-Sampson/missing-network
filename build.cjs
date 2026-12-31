@@ -10,6 +10,9 @@ fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
 const primary = project === 'site';
 const card = primary ? 'network-social.png' : 'penguins-social.png';
 fs.copyFileSync(card, path.join(out, 'assets', card));
+// Every published copy carries the credit and reuse terms. The leading mark keeps curly quotes readable in plain text.
+fs.writeFileSync(path.join(out, 'license.txt'), '\ufeff' + ['LICENSING.md', 'NOTICE', 'LICENSE', 'LICENSE-CC-BY-4.0.txt']
+  .map(file => fs.readFileSync(file, 'utf8').trim()).join('\n\n' + '='.repeat(72) + '\n\n') + '\n');
 const files = primary ? ['site.js','style.css'] : ['story.js','story.css'];
 // Refresh cached styles and scripts only when their contents change.
 function publish(folder, page, files) {
