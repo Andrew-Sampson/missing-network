@@ -19,7 +19,7 @@ Some files hold both. In `site/saturday/story.js`, the dialogue is writing and t
 
 **If you share the code or something built from it,** include `LICENSE` and `NOTICE`, keep the copyright notices and mark the files you changed.
 
-**If you mention it in a paper, talk or proposal,** please cite it. `CITATION.cff` has the details, and GitHub shows them under "Cite this repository."
+**If you mention it in a paper, talk or proposal,** please cite it with https://doi.org/10.5281/zenodo.25840289, which always leads to the latest release. `CITATION.cff` has the details, and GitHub shows them under "Cite this repository."
 
 **If you write your own version from the ideas alone,** these licenses don't apply. I'd still appreciate a line such as "Based on a draft from The Missing Network by Andrew Sampson."
 

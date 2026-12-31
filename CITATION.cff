@@ -5,6 +5,11 @@ title: "The Missing Network"
 abstract: "An open research project exploring how people in different local groups could find each other for in-person gatherings without pooling member lists. Includes fictional walkthroughs, an unreviewed draft protocol and an example app."
 version: 0.1.0
 date-released: 2026-12-31
+doi: 10.5281/zenodo.25840289
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25840290
+    description: "Version 0.1.0"
 authors:
   - family-names: Sampson
     given-names: Andrew

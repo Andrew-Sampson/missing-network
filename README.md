@@ -132,6 +132,8 @@ Everything uses HTML, CSS, JavaScript and SVG. The walkthroughs use local rules,
 
 The Missing Network is by Andrew Sampson ([ORCID](https://orcid.org/0009-0006-5455-4561)). You can use and change it under your own name, as long as you credit it. Code is under [Apache 2.0](LICENSE), and writing and illustrations are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The project names and my family’s story aren’t included. [How to credit it](LICENSING.md)
 
+To cite it, use [doi.org/10.5281/zenodo.25840289](https://doi.org/10.5281/zenodo.25840289). That link always leads to the latest release.
+
 ## Build
 
 Run these commands from the repository root with Node.js. No packages or environment variables are required.
